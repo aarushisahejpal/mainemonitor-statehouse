@@ -571,7 +571,13 @@ function renderCommittees(me, profile) {
     var el = $('committees');
     if (me.status === 'new_member' || me.is_returning !== 'yes') return;
     if (!profile || !profile.committees) return;
-    var list = profile.committees.split('; ').filter(function(c) { return c.trim(); });
+    var skip = ['bills in the second reading', 'engrossed bills', 'leaves of absence',
+        'rules and business of the house', 'joint select committee on joint rules',
+        'elections', 'ethics', 'house committees', 'senate committees',
+        'committees', 'legislative committees', 'committee hearings & work sessions'];
+    var list = profile.committees.split('; ').filter(function(c) {
+        return c.trim() && skip.indexOf(c.trim().toLowerCase()) === -1;
+    });
     if (!list.length) return;
 
     loadCSV('../data/csv/committees_133rd.csv').then(function(rows) {
@@ -579,6 +585,13 @@ function renderCommittees(me, profile) {
         rows.forEach(function(r) {
             if (r.icon_file) iconMap[r.committee.toLowerCase()] = r.icon_file;
         });
+        // 132nd → 133rd name aliases so old profile data still gets icons
+        var aliases = {
+            'state and local government': 'governance',
+            'veterans and legal affairs': 'veterans',
+            'housing and economic development': 'housing'
+        };
+        Object.keys(aliases).forEach(function(k) { iconMap[k] = aliases[k]; });
         el.innerHTML = list.map(function(name) {
             var key = name.trim().toLowerCase();
             var icon = iconMap[key];
