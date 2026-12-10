@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lawmaker Profile — The Maine Monitor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <style>
+        :root {
+            --heading: #19345B;
+            --orange: #F15A29;
+            --link: #D04416;
+            --text: #1a1a1a;
+            --text-muted: #595959;
+            --border: #e5e5e5;
+            --field: #bbb;
+            --rule: #f0f0f0;
+            --bg: #fff;
+            --surface: #fff;
+            --bg-hover: #fafafc;
+            --yea: #1e7e45;
+            --nay: #b3261e;
+            --serif: 'Lora', Georgia, serif;
+            --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        [data-scheme="dark"] {
+            color-scheme: dark;
+            --heading: #9fc5e8;
+            --link: #F1875A;
+            --text: #ececec;
+            --text-muted: #a8a8a8;
+            --border: #444;
+            --field: #555;
+            --rule: #333;
+            --bg: #1c1c1c;
+            --surface: #1e1e1e;
+            --bg-hover: #2a2a2a;
+            --yea: #6fcf97;
+            --nay: #f28b82;
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--sans);
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+            -webkit-text-size-adjust: 100%;
+        }
+        .container { max-width: 780px; margin: 0 auto; padding: 0 20px 10px; }
+        :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+        /* ── PROFILE HEADER ── */
+        .district-label {
+            font-family: var(--serif);
+            font-size: 1.1em;
+            font-weight: 700;
+            color: var(--heading);
+            letter-spacing: 0.5px;
+            padding-top: 32px;
+        }
+        .profile-header {
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+            padding: 18px 0 24px;
+            border-bottom: 1px solid var(--border);
+        }
+        .profile-photo {
+            width: 140px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+        .profile-info { flex: 1; min-width: 0; }
+        .profile-name {
+            font-family: var(--serif);
+            font-size: 1.9em;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+        }
+        .party-label {
+            display: inline-block;
+            font-family: var(--sans);
+            font-size: 0.95rem;
+            font-weight: 400;
+            letter-spacing: 0;
+        }
+        .party-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            top: -3px;
+            width: 30px;
+            height: 30px;
+            margin-right: 10px;
+            border-radius: 50%;
+            font-family: var(--sans);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0;
+            color: #fff;
+            vertical-align: middle;
+        }
+        .profile-subtitle { font-size: 0.9em; margin-top: 5px; }
+        .leadership-label { font-size: 0.85em; font-weight: 600; color: var(--heading); margin-top: 3px; }
+        .profile-contact { font-size: 0.85em; line-height: 1.9; margin-top: 10px; overflow-wrap: anywhere; }
+        .profile-contact a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--field); }
+        .profile-contact a:hover { border-color: var(--text); }
+        .profile-contact .sep { color: var(--text-muted); margin: 0 8px; }
+
+        /* ── BIO ── */
+        .bio-text { font-size: 0.9em; line-height: 1.65; }
+        .bio-text + .section-note { margin-top: 8px; }
+
+        /* ── VOTER REGISTRATION ── */
+        .voter-reg-wrap { margin-top: 14px; }
+        .voter-reg-select, .vote-search input {
+            padding: 6px 12px;
+            font-family: var(--sans);
+            font-size: 0.85em;
+            color: var(--text);
+            background: var(--bg);
+            border: 1px solid var(--field);
+            border-radius: 4px;
+        }
+        .voter-reg-select { min-width: 220px; max-width: 100%; margin-bottom: 12px; cursor: pointer; }
+        #vr-display > div:first-child { font-weight: 600; }
+        .voter-reg-bar {
+            display: flex;
+            height: 20px;
+            margin: 6px 0 8px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .voter-reg-bar span { min-width: 2px; }
+        .voter-reg-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 18px;
+            font-size: 0.8em;
+            font-variant-numeric: tabular-nums;
+        }
+        .voter-reg-legend > span { display: flex; align-items: center; gap: 6px; }
+        .voter-reg-legend .dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+        /* ── VOTE SEARCH ── */
+        .vote-search { margin: 10px 0; }
+        .vote-search input { width: 220px; max-width: 100%; }
+        .vote-search input::placeholder { color: var(--text-muted); }
+
+        /* ── SECTION HEADERS (matches voter guide) ── */
+        .ribbon-header-wrapper { margin: 38px 0 18px; }
+        .ribbon-main {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+        }
+        .ribbon-text {
+            font-family: var(--serif);
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--heading);
+            line-height: 1.2;
+        }
+        .ribbon-main::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(to right, var(--orange), transparent);
+            margin-top: 4px;
+        }
+
+        /* ── COMMITTEES / DISTRICT ── */
+        .committee-list, .district-info { font-size: 0.9em; line-height: 1.7; }
+        .committee-pending { font-style: italic; }
+
+        /* ── DATA TABLES ── */
+        .table-scroll { max-height: 400px; margin-top: 10px; overflow: auto; -webkit-overflow-scrolling: touch; }
+        .data-table { width: 100%; min-width: 520px; border-collapse: collapse; }
+        .data-table th, .data-table td { text-align: left; }
+        .data-table th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            padding: 8px;
+            background: var(--bg);
+            box-shadow: inset 0 -2px 0 var(--border);
+            font-size: 0.7em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+        .data-table td {
+            padding: 10px 8px;
+            font-size: 0.82em;
+            line-height: 1.45;
+            vertical-align: top;
+            border-bottom: 1px solid var(--rule);
+        }
+        .data-table tbody tr:hover td { background: var(--bg-hover); }
+        .data-table a { color: var(--link); font-weight: 600; text-decoration: none; }
+        .data-table a:hover { text-decoration: underline; }
+        .vote-y { color: var(--yea); font-weight: 600; }
+        .vote-n { color: var(--nay); font-weight: 600; }
+        .vote-x { color: var(--text-muted); }
+        .table-note { font-size: 0.75em; margin-top: 8px; }
+        .section-note { font-size: 0.85em; font-style: italic; line-height: 1.5; }
+        .table-note:empty, .section-note:empty { display: none; }
+
+        /* ── FINANCE SUMMARY ── */
+        .finance-totals {
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .finance-totals .figure {
+            font-family: var(--serif);
+            font-size: 1.9em;
+            font-weight: 700;
+            color: var(--heading);
+            line-height: 1.1;
+        }
+        .finance-totals .label { font-size: 0.85em; margin-top: 2px; }
+        .finance-type-note { font-size: 0.82em; font-style: italic; margin-bottom: 10px; }
+        .finance-link {
+            display: inline-block;
+            font-size: 0.9em;
+            font-weight: 600;
+            color: var(--heading);
+            text-decoration: none;
+            border-bottom: 2px solid var(--orange);
+            padding-bottom: 2px;
+        }
+        .finance-link:hover { color: var(--link); }
+        /* ── ELECTION ── */
+        .election-year { font-size: 0.72em; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+        #election-results iframe { display: block; max-width: 100%; border: 0; }
+
+        /* ── ACTION LINKS ── */
+        .action-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 28px;
+            margin-top: 40px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+        }
+        .action-row a {
+            padding: 6px 0 3px;
+            font-size: 0.9em;
+            font-weight: 600;
+            color: var(--heading);
+            text-decoration: none;
+            border-bottom: 2px solid var(--orange);
+        }
+        .action-row a:hover { color: var(--link); }
+
+        /* ── FOOTER (matches voter guide) ── */
+        .page-footer {
+            margin-top: 56px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 0.75em;
+            line-height: 1.7;
+        }
+        .page-footer strong { font-weight: 600; }
+        .page-credit { font-size: 0.8em; margin-top: 16px; padding-bottom: 24px; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .container { padding: 0 14px 10px; }
+            .ribbon-header-wrapper { margin: 32px 0 14px; }
+            .ribbon-main { flex-wrap: wrap; }
+            .ribbon-text { flex-shrink: 0; font-size: 1.3rem; }
+            .ribbon-main::after { flex: 1 1 100px; min-width: 60px; }
+        }
+        @media (max-width: 600px) {
+            .district-label { padding-top: 22px; text-align: center; }
+            .profile-header { flex-direction: column; align-items: center; text-align: center; gap: 14px; padding-top: 12px; }
+            .profile-info { width: 100%; }
+            .profile-photo { width: 120px; }
+            .profile-name { font-size: 1.5em; }
+            .donors-grid { grid-template-columns: 1fr; gap: 16px; }
+            .donor-block { padding: 16px; }
+            .voter-reg-select, .vote-search input { width: 100%; min-height: 44px; font-size: 16px; }
+            .voter-reg-legend { flex-direction: column; gap: 5px; font-size: 0.85em; }
+            .action-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+            .action-row a { padding-top: 10px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- DISTRICT LABEL (top of page) -->
+    <div class="district-label" id="district-label"></div>
+
+    <!-- PROFILE HEADER -->
+    <div class="profile-header" id="profile-header">
+        <img id="photo" class="profile-photo" style="display:none" alt="">
+        <div class="profile-info">
+            <h1 class="profile-name" id="lawmaker-name">Loading...</h1>
+            <div class="profile-subtitle" id="lawmaker-subtitle"></div>
+            <div id="leadership-role" style="display:none"></div>
+            <div class="profile-contact" id="contact-line"></div>
+        </div>
+    </div>
+
+    <!-- COMMITTEES -->
+    <div class="ribbon-header-wrapper">
+        <div class="ribbon-main"><h2 class="ribbon-text">Committee Assignments</h2></div>
+    </div>
+    <div class="committee-list" id="committees">
+        <span class="committee-pending">Pending — 133rd session starts January 2027</span>
+    </div>
+
+    <!-- BIO -->
+    <div class="ribbon-header-wrapper" id="bio-wrapper" style="display:none">
+        <div class="ribbon-main"><h2 class="ribbon-text">Bio</h2></div>
+    </div>
+    <div id="bio-section" style="display:none">
+        <p class="bio-text" id="bio-text"></p>
+        <p class="section-note">This bio has been compiled from party websites, candidate websites and the Maine Legislature.</p>
+    </div>
+
+    <!-- DISTRICT -->
+    <div class="ribbon-header-wrapper">
+        <div class="ribbon-main"><h2 class="ribbon-text">District</h2></div>
+    </div>
+    <div class="district-info" id="district-info"></div>
+    <div class="voter-reg-wrap" id="voter-reg-wrap" style="display:none"></div>
+
+    <!-- BILLS SPONSORED -->
+    <div class="ribbon-header-wrapper">
+        <div class="ribbon-main"><h2 class="ribbon-text">Bills Sponsored</h2></div>
+    </div>
+    <div id="bills-section">
+        <p class="section-note" id="bills-note"></p>
+        <div class="table-scroll" id="bills-scroll" style="display:none">
+            <table class="data-table">
+                <thead><tr><th>Bill</th><th>Title</th><th>Committee</th><th>Status</th></tr></thead>
+                <tbody id="bills-body"></tbody>
+            </table>
+        </div>
+        <div class="table-note" id="bills-count"></div>
+    </div>
+
+    <!-- COSPONSORED BILLS -->
+    <div class="ribbon-header-wrapper" id="cosponsor-wrapper" style="display:none">
+        <div class="ribbon-main"><h2 class="ribbon-text">Cosponsored Bills</h2></div>
+    </div>
+    <div id="cosponsor-section" style="display:none">
+        <p class="section-note" id="cosponsor-note"></p>
+        <div class="table-scroll" id="cosponsor-scroll" style="display:none">
+            <table class="data-table">
+                <thead><tr><th>Bill</th><th>Title</th><th>Committee</th><th>Status</th></tr></thead>
+                <tbody id="cosponsor-body"></tbody>
+            </table>
+        </div>
+        <div class="table-note" id="cosponsor-count"></div>
+    </div>
+
+    <!-- RECENT VOTES -->
+    <div class="ribbon-header-wrapper">
+        <div class="ribbon-main"><h2 class="ribbon-text">Recent Votes</h2></div>
+    </div>
+    <div id="votes-section">
+        <p class="section-note" id="votes-note"></p>
+        <div class="vote-search" id="vote-search" style="display:none">
+            <input type="text" id="vote-filter" placeholder="Search by L.D. number...">
+        </div>
+        <div class="table-scroll" id="votes-scroll" style="display:none">
+            <table class="data-table">
+                <thead><tr><th>Date</th><th>Bill</th><th>Motion</th><th>Vote</th><th>Result</th></tr></thead>
+                <tbody id="votes-body"></tbody>
+            </table>
+        </div>
+        <div class="table-note" id="votes-count"></div>
+    </div>
+
+    <!-- ELECTION RESULTS -->
+    <div class="ribbon-header-wrapper">
+        <div class="ribbon-main"><h2 class="ribbon-text">Election Results</h2></div>
+    </div>
+    <div id="election-section">
+        <div class="election-year">November 2026 General Election</div>
+        <div id="election-results"></div>
+    </div>
+
+    <!-- CAMPAIGN FINANCE -->
+    <div class="ribbon-header-wrapper">
+        <div class="ribbon-main"><h2 class="ribbon-text">Campaign Finance</h2></div>
+    </div>
+    <div id="finance-section">
+        <div id="finance-summary"></div>
+    </div>
+
+    <!-- FINANCIAL DISCLOSURES -->
+    <div class="ribbon-header-wrapper">
+        <div class="ribbon-main"><h2 class="ribbon-text">Financial Disclosures</h2></div>
+    </div>
+    <p class="section-note">Disclosure filings will be available when the 133rd Legislature is seated.</p>
+
+    <!-- ACTION LINKS -->
+    <div class="action-row">
+        <a href="https://legislature.maine.gov/testimony/" target="_blank" rel="noopener">Submit testimony &rarr;</a>
+        <a href="https://www.themainemonitor.org/contact" target="_blank" rel="noopener">Send a news tip &rarr;</a>
+    </div>
+
+    <footer class="page-footer">
+        <strong>Source:</strong> Maine Legislature, Maine Commission on Governmental Ethics and Election Practices, Federal Election Commission. Legislative data from the 132nd Legislature.<br>
+        <strong>Last updated:</strong> <span id="last-updated">November 6, 2026</span>. Data is refreshed weekly.
+    </footer>
+    <div class="page-credit">Developed in partnership with Aarushi Sahejpal and Hannah Bensen of the Investigative Reporting Workshop, a nonprofit newsroom based at American University.</div>
+</div>
+
+<script>
+var $ = function(id) { return document.getElementById(id); };
+var fmt = function(n) { return '$' + Math.round(Number(n)).toLocaleString(); };
+var pct = function(n, t) { return t > 0 ? Math.round(n / t * 100) : 0; };
+
+var urlParams = new URLSearchParams(window.location.search);
+var CHAMBER = urlParams.get('chamber') || 'House';
+var DISTRICT = parseInt(urlParams.get('district') || '0', 10);
+
+function setDarkMode(dark) {
+    document.documentElement.setAttribute('data-scheme', dark ? 'dark' : 'light');
+}
+if (urlParams.get('theme') === 'dark') setDarkMode(true);
+else if (urlParams.get('theme') === 'light') setDarkMode(false);
+else if (window.matchMedia('(prefers-color-scheme: dark)').matches) setDarkMode(true);
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) { setDarkMode(e.matches); });
+
+var DATA_BASE = '../data/csv/';
+var FINANCE_BASE = 'https://raw.githubusercontent.com/aarushisahejpal/maine-monitor-campaign-finance/main/viz/data/clean/';
+
+var PARTY_COLORS = { dem: '#2c6fbb', rep: '#c0392b', green: '#27ae60', libertarian: '#f39c12', unenrolled: '#999' };
+var PARTY_LABELS = { dem: 'Democrats', rep: 'Republicans', green: 'Green', libertarian: 'Libertarian', unenrolled: 'Unenrolled' };
+
+function loadCSV(url) {
+    return new Promise(function(resolve) {
+        Papa.parse(url, {
+            download: true, header: true, skipEmptyLines: true,
+            complete: function(r) { resolve(r.data); },
+            error: function() { resolve([]); }
+        });
+    });
+}
+
+async function init() {
+    var crosswalk = await loadCSV(DATA_BASE + 'lawmaker_crosswalk.csv');
+    var leadership = await loadCSV(DATA_BASE + 'leadership_133rd.csv');
+
+    var me = crosswalk.find(function(r) {
+        return r.chamber === CHAMBER && parseInt(r.district) === DISTRICT;
+    });
+
+    if (!me || !me.name) {
+        $('lawmaker-name').textContent = DISTRICT
+            ? CHAMBER + ' District ' + DISTRICT + ' — Results Pending'
+            : 'Lawmaker not found';
+        return;
+    }
+
+    var profile = null;
+    if (me.is_returning === 'yes') {
+        var profiles = await loadCSV(DATA_BASE + 'profiles_all.csv');
+        profile = profiles.find(function(p) { return p.profile_id === me.profile_id_132nd; });
+    }
+
+    var leader = leadership.find(function(l) {
+        return l.chamber === CHAMBER && parseInt(l.district) === DISTRICT;
+    });
+
+    $('district-label').textContent = CHAMBER + ' District ' + DISTRICT;
+
+    renderHeader(me, profile, leader);
+    renderCommittees(me, profile);
+    renderBio(me, profile);
+    renderDistrict(me, profile);
+    loadVoterReg();
+
+    if (me.has_132nd_record === 'yes' && me.vote_name_132nd) {
+        loadBills(me);
+        loadVotes(me);
+    } else {
+        $('bills-note').textContent = 'Legislative record will be available when the 133rd session begins.';
+        $('votes-note').textContent = 'Vote record will be available when the 133rd session begins.';
+    }
+
+    loadElectionEmbed();
+
+    if (me.finance_name) {
+        loadFinance(me);
+    } else {
+        $('finance-section').innerHTML = '<p class="section-note">No campaign finance data on file.</p>';
+    }
+}
+
+function renderHeader(me, profile, leader) {
+    document.title = me.name + ' — ' + CHAMBER + ' District ' + DISTRICT + ' — The Maine Monitor';
+
+    var partyMap = { D: 'Democrat', R: 'Republican', I: 'Independent', G: 'Green', T: 'Tribal Representative', U: 'Unenrolled' };
+    var partyColorMap = { D: '#2c6fbb', R: '#c0392b', I: '#6b6b6b', G: '#27ae60', T: '#8B4513', U: '#6b6b6b' };
+    var partyLabel = partyMap[me.party] || me.party;
+    var town = me.town || (profile && profile.town) || '';
+    var partyTown = partyLabel + (town ? ', ' + town : '');
+    var iconLetter = me.party || '?';
+    var iconColor = partyColorMap[me.party] || '#6b6b6b';
+
+    $('lawmaker-name').innerHTML = '<span class="party-icon" style="background:' + iconColor + ';">' + iconLetter + '</span>' + me.name + ' <span class="party-label">(' + partyTown + ')</span>';
+
+    var abbrev = CHAMBER === 'Senate' ? 'Sen.' : 'Rep.';
+    $('lawmaker-subtitle').textContent = abbrev + ' ' + CHAMBER + ' District ' + DISTRICT;
+
+    if (leader) {
+        var el = $('leadership-role');
+        el.className = 'leadership-label';
+        el.textContent = leader.role;
+        el.style.display = 'block';
+    }
+
+    var photoUrl = me.photo_url || (profile && profile.photo_url);
+    if (photoUrl) {
+        var img = $('photo');
+        img.src = photoUrl;
+        img.alt = me.name;
+        img.style.display = 'block';
+        img.onerror = function() { img.style.display = 'none'; };
+    }
+
+    var email = profile && profile.email;
+    var phone = profile && profile.phone;
+    var parts = [];
+    if (email) parts.push('<a href="mailto:' + email + '">' + email + '</a>');
+    if (phone) parts.push('<a href="tel:' + phone.replace(/[^\d+]/g, '') + '">' + phone + '</a>');
+    $('contact-line').innerHTML = parts.join('<span class="sep">·</span>');
+}
+
+function renderBio(me, profile) {
+    var bio = profile && profile.bio;
+    if (!bio || !bio.trim()) return;
+    $('bio-wrapper').style.display = '';
+    $('bio-section').style.display = '';
+    $('bio-text').textContent = bio;
+}
+
+function renderCommittees(me, profile) {
+    var el = $('committees');
+    if (me.status === 'new_member' || me.is_returning !== 'yes') return;
+    if (profile && profile.committees) {
+        var list = profile.committees.split('; ').filter(function(c) { return c.trim(); });
+        if (list.length) {
+            el.innerHTML = list.join('<span class="sep" style="color:var(--text-muted);margin:0 6px;">·</span>');
+        }
+    }
+}
+
+function renderDistrict(me, profile) {
+    var town = me.town || (profile && profile.town) || '';
+    var towns_rep = profile && profile.towns_represented;
+    var county = profile && profile.county;
+    var lines = [];
+    if (towns_rep) lines.push(towns_rep);
+    else if (town) lines.push('Communities: ' + town);
+    if (county) lines.push(county + ' County');
+    $('district-info').innerHTML = lines.join('<br>');
+}
+
+async function loadVoterReg() {
+    var townData = await loadCSV(DATA_BASE + 'voter_registration_by_district.csv');
+    var summaryData = await loadCSV(DATA_BASE + 'voter_registration_district_summary.csv');
+
+    var summary = summaryData.find(function(r) {
+        return r.chamber === CHAMBER && parseInt(r.district) === DISTRICT;
+    });
+
+    var towns = townData.filter(function(r) {
+        return r.chamber === CHAMBER && parseInt(r.district) === DISTRICT;
+    }).sort(function(a, b) { return parseInt(b.total || 0) - parseInt(a.total || 0); });
+
+    if (!summary || towns.length === 0) return;
+
+    var wrap = $('voter-reg-wrap');
+    wrap.style.display = '';
+
+    var allViews = [{ label: 'District total', data: summary }];
+    towns.forEach(function(t) { allViews.push({ label: t.town, data: t }); });
+
+    var selectHtml = '<select class="voter-reg-select" id="vr-select">';
+    allViews.forEach(function(v, i) {
+        selectHtml += '<option value="' + i + '">' + v.label + '</option>';
+    });
+    selectHtml += '</select>';
+
+    wrap.innerHTML = selectHtml + '<div id="vr-display"></div>';
+
+    function renderVoterReg(idx) {
+        var d = allViews[idx].data;
+        var total = parseInt(d.total || 0);
+        var partyKeys = ['dem', 'rep', 'unenrolled', 'green', 'libertarian'];
+        var sorted = partyKeys.slice().sort(function(a, b) { return parseInt(d[b] || 0) - parseInt(d[a] || 0); });
+        var barHtml = '<div class="voter-reg-bar">';
+        sorted.forEach(function(p) {
+            var val = parseInt(d[p] || 0);
+            var w = total > 0 ? (val / total * 100) : 0;
+            if (w > 0) barHtml += '<span style="width:' + w + '%;background:' + PARTY_COLORS[p] + ';" title="' + PARTY_LABELS[p] + ': ' + val.toLocaleString() + ' (' + pct(val, total) + '%)"></span>';
+        });
+        barHtml += '</div>';
+
+        var legendHtml = '<div class="voter-reg-legend">';
+        sorted.forEach(function(p) {
+            var val = parseInt(d[p] || 0);
+            if (val > 0) legendHtml += '<span><span class="dot" style="background:' + PARTY_COLORS[p] + ';"></span>' + PARTY_LABELS[p] + ': ' + val.toLocaleString() + ' (' + pct(val, total) + '%)</span>';
+        });
+        legendHtml += '</div>';
+
+        $('vr-display').innerHTML = '<div style="font-size:0.82em;color:var(--text);margin-bottom:4px;">Registered Voters in District ' + DISTRICT + ': ' + total.toLocaleString() + '</div>' + barHtml + legendHtml;
+    }
+
+    renderVoterReg(0);
+
+    $('vr-select').addEventListener('change', function() {
+        renderVoterReg(parseInt(this.value));
+    });
+}
+
+async function loadElectionEmbed() {
+    var embeds = await loadCSV(DATA_BASE + 'election_embeds.csv');
+    var match = embeds.find(function(r) {
+        return r.chamber === CHAMBER && parseInt(r.district) === DISTRICT;
+    });
+    if (match && match.embed_code) {
+        var container = $('election-results');
+        var temp = document.createElement('div');
+        temp.innerHTML = match.embed_code;
+        while (temp.firstChild) {
+            if (temp.firstChild.tagName === 'SCRIPT') {
+                var s = document.createElement('script');
+                if (temp.firstChild.src) s.src = temp.firstChild.src;
+                if (temp.firstChild.defer) s.defer = true;
+                temp.removeChild(temp.firstChild);
+                container.appendChild(s);
+            } else {
+                container.appendChild(temp.firstChild);
+            }
+        }
+    } else {
+        $('election-results').innerHTML = '<p class="section-note">Election results not yet available.</p>';
+    }
+}
+
+async function loadBills(me) {
+    var sponsors = await loadCSV(DATA_BASE + 'sponsors.csv');
+    var bills = await loadCSV(DATA_BASE + 'bills.csv');
+    var lastName = me.name.split(' ').pop().toUpperCase();
+
+    var myPrimary = sponsors.filter(function(s) {
+        return s.name && s.name.toUpperCase().indexOf(lastName) !== -1 && s.role === 'Sponsor';
+    });
+
+    var myCosponsors = sponsors.filter(function(s) {
+        return s.name && s.name.toUpperCase().indexOf(lastName) !== -1 && s.role !== 'Sponsor';
+    });
+
+    var billMap = {};
+    bills.forEach(function(b) { billMap[b.paper] = b; });
+
+    var primaryPapers = {};
+    myPrimary.forEach(function(s) { primaryPapers[s.paper] = true; });
+    var primaryBills = Object.keys(primaryPapers).map(function(p) { return billMap[p]; }).filter(Boolean)
+        .sort(function(a, b) { return parseInt(b.ld || 0) - parseInt(a.ld || 0); });
+
+    var coPapers = {};
+    myCosponsors.forEach(function(s) { if (!primaryPapers[s.paper]) coPapers[s.paper] = true; });
+    var coBills = Object.keys(coPapers).map(function(p) { return billMap[p]; }).filter(Boolean)
+        .sort(function(a, b) { return parseInt(b.ld || 0) - parseInt(a.ld || 0); });
+
+    if (primaryBills.length === 0) {
+        $('bills-note').textContent = 'No bills sponsored in the 132nd Legislature.';
+    } else {
+        $('bills-note').textContent = primaryBills.length + ' bills sponsored in the 132nd Legislature';
+        $('bills-scroll').style.display = 'block';
+        $('bills-count').textContent = primaryBills.length > 50 ? 'Showing 50 of ' + primaryBills.length : '';
+        $('bills-body').innerHTML = primaryBills.slice(0, 50).map(function(b) {
+            return '<tr><td style="white-space:nowrap;"><a href="' + (b.ps_url || '#') + '" target="_blank" rel="noopener">L.D. ' + b.ld + '</a></td><td>' + (b.title || '') + '</td><td>' + (b.committee || '') + '</td><td>' + (b.final_disposition || '') + '</td></tr>';
+        }).join('');
+    }
+
+    if (coBills.length > 0) {
+        $('cosponsor-wrapper').style.display = '';
+        $('cosponsor-section').style.display = '';
+        $('cosponsor-note').textContent = coBills.length + ' bills cosponsored in the 132nd Legislature';
+        $('cosponsor-scroll').style.display = 'block';
+        $('cosponsor-count').textContent = coBills.length > 50 ? 'Showing 50 of ' + coBills.length : '';
+        $('cosponsor-body').innerHTML = coBills.slice(0, 50).map(function(b) {
+            return '<tr><td style="white-space:nowrap;"><a href="' + (b.ps_url || '#') + '" target="_blank" rel="noopener">L.D. ' + b.ld + '</a></td><td>' + (b.title || '') + '</td><td>' + (b.committee || '') + '</td><td>' + (b.final_disposition || '') + '</td></tr>';
+        }).join('');
+    }
+}
+
+var allVoteRows = [];
+
+async function loadVotes(me) {
+    var votes = await loadCSV(DATA_BASE + 'member_votes.csv');
+    var rollcalls = await loadCSV(DATA_BASE + 'roll_calls.csv');
+
+    var voteName = me.vote_name_132nd;
+    var myVotes = votes.filter(function(v) { return v.member === voteName; });
+
+    var rcMap = {};
+    rollcalls.forEach(function(rc) { rcMap[rc.paper + '-' + rc.chamber + '-' + rc.number] = rc; });
+
+    allVoteRows = myVotes.map(function(v) {
+        var rc = rcMap[v.paper + '-' + v.rc_chamber + '-' + v.rc_number] || {};
+        return { date: v.rc_date, ld: v.ld, motion: rc.motion || '', outcome: rc.outcome || '', vote: v.vote };
+    }).sort(function(a, b) { return (b.date || '').localeCompare(a.date || ''); });
+
+    if (allVoteRows.length === 0) {
+        $('votes-note').textContent = 'No recorded votes in the 132nd Legislature.';
+        return;
+    }
+
+    $('votes-note').textContent = allVoteRows.length + ' recorded votes in the 132nd Legislature';
+    $('votes-scroll').style.display = 'block';
+    $('vote-search').style.display = 'flex';
+
+    renderVoteRows(allVoteRows);
+
+    $('vote-filter').addEventListener('input', function() {
+        var q = this.value.trim().replace(/^ld\s*/i, '').trim();
+        if (!q) { renderVoteRows(allVoteRows); return; }
+        var filtered = allVoteRows.filter(function(v) {
+            return (v.ld || '').indexOf(q) !== -1;
+        });
+        renderVoteRows(filtered);
+    });
+}
+
+function renderVoteRows(rows) {
+    var cls = function(v) { return v === 'Y' ? 'vote-y' : v === 'N' ? 'vote-n' : 'vote-x'; };
+    var lbl = function(v) { return v === 'Y' ? 'Yea' : v === 'N' ? 'Nay' : v === 'X' ? 'Absent' : v === 'E' ? 'Excused' : v; };
+
+    var show = rows.slice(0, 100);
+    $('votes-count').textContent = rows.length > 100 ? 'Showing 100 of ' + rows.length + ' votes' : rows.length + ' votes';
+
+    $('votes-body').innerHTML = show.map(function(v) {
+        return '<tr><td style="white-space:nowrap;">' + (v.date || '') + '</td><td style="white-space:nowrap;">L.D. ' + (v.ld || '') + '</td><td>' + v.motion + '</td><td class="' + cls(v.vote) + '">' + lbl(v.vote) + '</td><td>' + v.outcome + '</td></tr>';
+    }).join('');
+}
+
+async function loadFinance(me) {
+    var name = me.finance_name.toLowerCase();
+    var race = CHAMBER === 'Senate' ? 'Senator' : 'Representative';
+
+    var contribs = await loadCSV(FINANCE_BASE + 'maine_total_contributions_by_filer.csv');
+    var exps = await loadCSV(FINANCE_BASE + 'maine_total_expenditures_by_filer.csv');
+
+    var myContrib = contribs.find(function(r) { return (r.candidate || '').toLowerCase() === name; });
+    var myExp = exps.find(function(r) { return (r.candidate || '').toLowerCase() === name; });
+
+    if (!myContrib && !myExp) {
+        $('finance-summary').innerHTML = '<p class="section-note">No campaign finance data on file.</p>';
+        return;
+    }
+
+    var raised = myContrib ? parseFloat(myContrib.tot_con_per_cand || 0) : 0;
+    var spent = myExp ? parseFloat(myExp.tot_exp || 0) : 0;
+    var financeType = (myContrib && myContrib.finance_type) || (myExp && myExp.finance_type) || '';
+
+    var html = '<div class="finance-totals">';
+    html += '<div><div class="figure">' + fmt(raised) + '</div><div class="label">total raised</div></div>';
+    html += '<div><div class="figure">' + fmt(spent) + '</div><div class="label">total spent</div></div>';
+    html += '</div>';
+
+    if (financeType === 'MCEA') {
+        html += '<p class="finance-type-note">This candidate participates in Maine\'s Clean Election Act public financing program.</p>';
+    }
+
+    var pageSlug = race === 'Senator' ? 'senate' : 'statehouse';
+    html += '<a class="finance-link" href="https://www.themainemonitor.org/' + pageSlug + '/" target="_blank" rel="noopener">View full campaign finance details &rarr;</a>';
+
+    $('finance-summary').innerHTML = html;
+}
+
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+committee,short_name,icon_file,type
+"Agriculture, Conservation and Forestry",agriculture,agriculture,joint_standing
+"Appropriations and Financial Affairs",appropriations,appropriations,joint_standing
+"Criminal Justice and Public Safety",criminal-justice,criminal-justice,joint_standing
+"Education and Cultural Affairs",education,education,joint_standing
+"Energy, Utilities and Technology",energy,energy,joint_standing
+"Environment and Natural Resources",environment,environment,joint_standing
+"Health Coverage, Insurance and Financial Services",insurance,insurance,joint_standing
+"Health and Human Services",health,health,joint_standing
+"Housing and Community Planning",housing,housing,joint_standing
+"Inland Fisheries and Wildlife",fisheries,fisheries,joint_standing
+"Judiciary",judiciary,judiciary,joint_standing
+"Labor",labor,labor,joint_standing
+"Marine Resources",marine,marine,joint_standing
+"Governance and Elections",governance,governance,joint_standing
+"Taxation",taxation,taxation,joint_standing
+"Transportation",transportation,transportation,joint_standing
+"Veterans, Business and Economic Development",veterans,veterans,joint_standing
+"Government Oversight Committee",oversight,,secondary
+"Government Ethics Commission",ethics,,secondary
+"Legislative Council",council,,secondary

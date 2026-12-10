@@ -1,0 +1,1074 @@
+chamber,district,town,dem,green,libertarian,rep,unenrolled,total
+Senate,1,Allagash,56,9,0,55,51,171
+Senate,1,Ashland,157,12,4,275,281,729
+Senate,1,Caribou,1032,141,15,1640,1229,4057
+Senate,1,Castle Hill,52,13,3,114,72,254
+Senate,1,Caswell,44,6,1,45,44,140
+Senate,1,Chapman,63,10,1,122,87,283
+Senate,1,Connor Twp,45,9,1,87,71,213
+Senate,1,Cross Lake Twp (T17 R5),51,14,0,68,37,170
+Senate,1,Cyr Plt,22,4,2,22,12,62
+Senate,1,Eagle Lake,190,16,0,169,163,538
+Senate,1,Fort Fairfield,500,69,11,716,529,1825
+Senate,1,Fort Kent,893,35,5,801,666,2400
+Senate,1,Frenchville,257,17,0,210,162,646
+Senate,1,Garfield Plt,7,0,2,30,26,65
+Senate,1,Grand Isle,111,18,1,56,82,268
+Senate,1,Hamlin,34,3,1,34,44,116
+Senate,1,Limestone,208,30,4,308,326,876
+Senate,1,Madawaska,1061,108,5,652,525,2351
+Senate,1,Madawaska Lake,40,4,0,51,22,117
+Senate,1,Mapleton,252,67,10,580,334,1243
+Senate,1,Masardis,24,7,1,57,52,141
+Senate,1,Nashville Plt,7,0,0,11,6,24
+Senate,1,New Canada,60,6,0,73,49,188
+Senate,1,New Sweden,84,13,0,147,139,383
+Senate,1,Perham,47,11,0,138,78,274
+Senate,1,Portage Lake,55,12,4,119,101,291
+Senate,1,Saint Agatha,188,39,1,180,104,512
+Senate,1,Saint Francis,103,8,0,73,76,260
+Senate,1,Saint John Plt,72,3,0,50,43,168
+Senate,1,Sinclair,60,23,1,42,45,171
+Senate,1,Stockholm,49,7,0,69,42,167
+Senate,1,Van Buren,440,38,4,251,276,1009
+Senate,1,Wade,32,10,3,90,46,181
+Senate,1,Wallagrass,127,11,2,94,94,328
+Senate,1,Washburn,174,22,8,383,275,862
+Senate,1,Westmanland,9,6,0,34,25,74
+Senate,1,Winterville Plt,41,8,0,57,53,159
+Senate,1,Woodland,136,31,6,369,207,749
+Senate,2,Amity,21,3,2,78,71,175
+Senate,2,Benedicta Twp,25,3,1,53,43,125
+Senate,2,Blaine,59,11,2,243,136,451
+Senate,2,Bridgewater,47,14,0,149,110,320
+Senate,2,Cary Twp,6,13,0,82,31,132
+Senate,2,Chester,51,16,0,227,88,382
+Senate,2,Crystal,19,11,0,76,64,170
+Senate,2,Drew Twp,3,4,1,6,4,18
+Senate,2,Dyer Brook,20,5,0,90,42,157
+Senate,2,East Millinocket,305,45,2,424,201,977
+Senate,2,Easton,146,25,6,376,208,761
+Senate,2,Glenwood Plt,0,0,0,0,4,4
+Senate,2,Hammond,9,1,1,22,27,60
+Senate,2,Haynesville,17,5,0,28,26,76
+Senate,2,Hersey,3,3,2,24,14,46
+Senate,2,Hodgdon,102,25,4,406,223,760
+Senate,2,Houlton,618,97,17,1200,1032,2964
+Senate,2,Island Falls,87,21,3,225,146,482
+Senate,2,Kingman Twp,5,4,2,50,17,78
+Senate,2,Linneus,53,7,2,301,216,579
+Senate,2,Littleton,91,13,1,260,193,558
+Senate,2,Ludlow,44,10,2,102,123,281
+Senate,2,Macwahoc Plt,12,4,0,19,8,43
+Senate,2,Mars Hill,117,31,2,412,217,779
+Senate,2,Mattawamkeag,115,15,2,181,138,451
+Senate,2,Maxfield,10,4,2,46,20,82
+Senate,2,Medway,171,36,2,356,221,786
+Senate,2,Merrill,32,3,4,71,50,160
+Senate,2,Millinocket,868,68,10,921,920,2787
+Senate,2,Monticello,51,11,2,213,160,437
+Senate,2,Moro Plt,2,1,0,17,9,29
+Senate,2,Mount Chase,32,8,0,80,41,161
+Senate,2,New Limerick,54,6,1,197,112,370
+Senate,2,Oakfield,82,21,7,211,141,462
+Senate,2,Orient,16,0,0,40,32,88
+Senate,2,Oxbow North Twp,6,4,0,27,15,52
+Senate,2,Patten,89,21,1,271,169,551
+Senate,2,Presque Isle,1185,202,48,1720,1385,4540
+Senate,2,Reed Plt,14,6,0,53,20,93
+Senate,2,Seboeis Plt,10,0,0,15,7,32
+Senate,2,Sherman,60,13,0,271,178,522
+Senate,2,Silver Ridge Twp,1,2,2,36,12,53
+Senate,2,Smyrna,36,2,1,90,61,190
+Senate,2,Stacyville,29,4,1,111,73,218
+Senate,2,Westfield,58,14,1,151,72,296
+Senate,2,Weston,31,8,1,115,74,229
+Senate,2,Woodville,17,6,0,92,42,157
+Senate,3,Benton,358,67,5,757,504,1691
+Senate,3,Canaan,328,54,5,552,393,1332
+Senate,3,Clinton,402,81,6,817,588,1894
+Senate,3,Detroit,106,44,3,197,185,535
+Senate,3,Dixmont,186,17,6,346,235,790
+Senate,3,Etna,176,23,5,353,200,757
+Senate,3,Madison,618,108,18,1082,795,2621
+Senate,3,Newport,425,44,17,973,552,2011
+Senate,3,Norridgewock,493,86,3,874,593,2049
+Senate,3,Palmyra,212,42,5,644,344,1247
+Senate,3,Pittsfield,499,86,17,920,649,2171
+Senate,3,Plymouth,135,24,10,410,256,835
+Senate,3,Skowhegan,1295,129,30,1778,1414,4646
+Senate,3,Stetson,129,41,3,409,261,843
+Senate,4,Abbot,80,20,5,213,118,436
+Senate,4,Atkinson Twp,28,10,0,83,52,173
+Senate,4,Beaver Cove,23,5,0,48,48,124
+Senate,4,Bowerbank,21,2,0,70,43,136
+Senate,4,Bradford,112,27,7,363,256,765
+Senate,4,Brownville,188,26,4,337,315,870
+Senate,4,Charleston,113,14,3,451,250,831
+Senate,4,Corinna,221,77,9,648,370,1325
+Senate,4,Corinth,268,48,4,930,461,1711
+Senate,4,Dexter,465,87,15,943,616,2126
+Senate,4,Dover-Foxcroft,581,92,11,1154,794,2632
+Senate,4,Exeter,109,8,2,297,184,600
+Senate,4,Garland,128,23,4,326,215,696
+Senate,4,Glenburn,692,112,17,1257,944,3022
+Senate,4,Greenville,257,30,1,554,415,1257
+Senate,4,Guilford,162,35,4,369,237,807
+Senate,4,Hudson,186,36,4,416,302,944
+Senate,4,Kenduskeag,151,37,3,396,257,844
+Senate,4,Kingsbury Plt,6,3,0,14,10,33
+Senate,4,Lake View Plt,27,4,0,76,42,149
+Senate,4,Levant,301,76,6,965,551,1899
+Senate,4,Medford,31,6,2,90,69,198
+Senate,4,Milo,322,58,10,539,472,1401
+Senate,4,Monson,104,23,5,223,195,550
+Senate,4,Parkman,95,15,3,232,183,528
+Senate,4,Sangerville,164,33,8,400,290,895
+Senate,4,Sebec,77,14,2,233,132,458
+Senate,4,Shirley,26,10,0,72,72,180
+Senate,4,Wellington,45,9,1,52,54,161
+Senate,4,Willimantic,14,6,0,46,34,100
+Senate,5,Anson,271,65,4,616,437,1393
+Senate,5,Athens,135,17,1,237,192,582
+Senate,5,Bingham,114,19,3,276,216,628
+Senate,5,Brighton Plt,10,4,0,15,19,48
+Senate,5,Cambridge,40,8,2,139,88,277
+Senate,5,Caratunk,14,2,0,34,16,66
+Senate,5,Carrabassett Valley,220,24,1,155,208,608
+Senate,5,Chesterville,194,47,1,349,312,903
+Senate,5,Cornville,191,32,10,378,295,906
+Senate,5,Dennistown Plt,4,1,0,15,7,27
+Senate,5,Embden,135,20,2,341,225,723
+Senate,5,Farmington,1351,157,19,1428,1319,4274
+Senate,5,Harmony,104,16,1,247,179,547
+Senate,5,Hartland,212,41,11,541,244,1049
+Senate,5,Highland Plt,18,6,0,39,54,117
+Senate,5,Industry,122,16,0,192,202,532
+Senate,5,Jackman,70,4,2,280,235,591
+Senate,5,Kingfield,203,46,6,377,315,947
+Senate,5,Mercer,125,24,4,200,178,531
+Senate,5,Moose River,7,3,1,90,31,132
+Senate,5,Moscow,67,18,0,141,88,314
+Senate,5,New Portland,126,47,6,215,193,587
+Senate,5,New Sharon,244,49,6,412,353,1064
+Senate,5,New Vineyard,108,21,2,216,164,511
+Senate,5,Pleasant Ridge Plt,10,0,0,22,21,53
+Senate,5,Ripley,68,7,5,155,102,337
+Senate,5,Rockwood Strip Twp,47,7,1,135,63,253
+Senate,5,Rome,239,34,4,261,255,793
+Senate,5,Saint Albans,207,28,5,654,421,1315
+Senate,5,Smithfield,166,21,1,274,233,695
+Senate,5,Solon,140,25,1,283,220,669
+Senate,5,Starks,102,16,2,149,171,440
+Senate,5,Strong,190,26,2,432,277,927
+Senate,5,The Forks Plt,8,5,0,17,14,44
+Senate,5,Vienna,134,34,2,123,165,458
+Senate,5,West Forks Plt,9,0,0,25,20,54
+Senate,5,Wilton,650,82,9,880,768,2389
+Senate,6,Addison,196,17,4,375,218,810
+Senate,6,Alexander,71,14,0,187,112,384
+Senate,6,Amherst,48,8,1,112,49,218
+Senate,6,Aurora,14,4,1,38,30,87
+Senate,6,Baileyville,146,36,8,335,237,762
+Senate,6,Baring Plt,45,3,0,61,32,141
+Senate,6,Beals,80,8,3,138,83,312
+Senate,6,Beddington,17,0,2,32,30,81
+Senate,6,Big Lake Twp,7,3,1,40,29,80
+Senate,6,Brookton Twp,20,1,0,51,24,96
+Senate,6,Calais,384,36,15,613,670,1718
+Senate,6,Charlotte,53,6,1,116,75,251
+Senate,6,Cherryfield,161,20,2,326,237,746
+Senate,6,Codyville Twp,1,0,0,3,5,9
+Senate,6,Columbia,38,10,0,143,78,269
+Senate,6,Columbia Falls,75,13,3,193,106,390
+Senate,6,Cooper,24,2,2,63,30,121
+Senate,6,Crawford,11,2,0,43,26,82
+Senate,6,Cutler,72,10,3,186,110,381
+Senate,6,Danforth,54,8,2,161,122,347
+Senate,6,Deblois,7,2,0,31,11,51
+Senate,6,Dennysville,44,10,0,82,62,198
+Senate,6,East Machias,190,42,5,444,282,963
+Senate,6,Eastbrook,51,15,2,150,81,299
+Senate,6,Eastport,381,26,1,251,282,941
+Senate,6,Edmunds Twp,42,11,1,61,47,162
+Senate,6,Franklin,288,49,4,405,307,1053
+Senate,6,Gouldsboro,358,46,4,495,354,1257
+Senate,6,Grand Lake Stream Plt,25,5,0,65,36,131
+Senate,6,Great Pond,11,2,0,15,16,44
+Senate,6,Hancock,429,80,11,688,482,1690
+Senate,6,Harrington,132,21,1,301,162,617
+Senate,6,Indian Township,176,13,3,49,79,320
+Senate,6,Jonesboro,79,17,5,173,120,394
+Senate,6,Jonesport,198,31,2,398,212,841
+Senate,6,Lubec,346,27,3,270,357,1003
+Senate,6,Machias,262,35,8,385,381,1071
+Senate,6,Machiasport,139,18,4,236,252,649
+Senate,6,Mariaville,88,7,1,154,129,379
+Senate,6,Marshfield,60,7,2,190,101,360
+Senate,6,Meddybemps,23,6,0,47,29,105
+Senate,6,Milbridge,211,46,1,352,249,859
+Senate,6,Northfield,26,7,1,58,49,141
+Senate,6,Osborn,5,0,0,35,15,55
+Senate,6,Pembroke,139,23,2,216,166,546
+Senate,6,Perry,127,17,1,230,181,556
+Senate,6,Pleasant Point Voting District,136,11,1,27,102,277
+Senate,6,Princeton,84,9,2,201,162,458
+Senate,6,Robbinston,88,9,2,185,120,404
+Senate,6,Roque Bluffs,60,3,2,75,87,227
+Senate,6,Sorrento,69,3,0,97,61,230
+Senate,6,Steuben,194,24,5,340,284,847
+Senate,6,Sullivan,227,38,6,280,288,839
+Senate,6,Talmadge,3,2,0,25,10,40
+Senate,6,Topsfield,9,2,0,69,40,120
+Senate,6,Vanceboro,25,2,0,37,31,95
+Senate,6,Waite,11,2,0,29,10,52
+Senate,6,Waltham,49,8,1,155,71,284
+Senate,6,Wesley,23,7,1,47,39,117
+Senate,6,Whiting,120,10,2,168,109,409
+Senate,6,Whitneyville,28,4,2,45,44,123
+Senate,6,Winter Harbor,113,9,1,156,91,370
+Senate,7,Bar Harbor,2023,89,16,693,1245,4066
+Senate,7,Blue Hill,1105,62,8,491,665,2331
+Senate,7,Brooklin,331,24,2,139,200,696
+Senate,7,Brooksville,342,46,0,169,197,754
+Senate,7,Castine,298,11,5,119,197,630
+Senate,7,Cranberry Isles,65,3,0,19,62,149
+Senate,7,Deer Isle,604,35,2,368,456,1465
+Senate,7,Ellsworth,1623,190,34,2052,1653,5552
+Senate,7,Frenchboro,10,1,0,13,12,36
+Senate,7,Isle Au Haut,47,1,1,4,19,72
+Senate,7,Lamoine,424,43,4,448,385,1304
+Senate,7,Mount Desert,775,30,8,304,426,1543
+Senate,7,Orland,460,84,5,560,542,1651
+Senate,7,Penobscot,338,33,3,272,283,929
+Senate,7,Sedgwick,419,27,1,218,268,933
+Senate,7,Southwest Harbor,575,31,2,291,365,1264
+Senate,7,Stonington,286,24,1,154,255,720
+Senate,7,Surry,418,40,6,413,366,1243
+Senate,7,Swans Island,77,22,2,118,93,312
+Senate,7,Tremont,432,39,4,301,347,1123
+Senate,7,Trenton,351,40,8,357,348,1104
+Senate,7,Verona Island,108,12,3,155,119,397
+Senate,8,Alton,136,23,11,234,158,562
+Senate,8,Burlington,43,11,1,143,87,285
+Senate,8,Carroll Plt,8,5,1,57,29,100
+Senate,8,Edinburg,33,4,2,52,42,133
+Senate,8,Enfield,234,22,0,440,262,958
+Senate,8,Greenbush,136,27,25,346,265,799
+Senate,8,Howland,175,22,6,299,198,700
+Senate,8,Lagrange,73,14,10,171,122,390
+Senate,8,Lakeville,19,4,0,38,29,90
+Senate,8,Lee,82,22,5,314,180,603
+Senate,8,Lincoln,589,75,16,1392,905,2977
+Senate,8,Lowell,51,13,1,159,71,295
+Senate,8,Milford,613,88,36,674,604,2015
+Senate,8,Old Town,1661,176,116,1168,1392,4513
+Senate,8,Orono,2678,251,65,1019,1993,6006
+Senate,8,Passadumkeag,40,12,2,131,75,260
+Senate,8,Penobscot Nation Voting District,195,16,9,26,92,338
+Senate,8,Prentiss Twp T7 R3 Nbpp,16,9,0,59,28,112
+Senate,8,Springfield,30,2,1,107,67,207
+Senate,8,Veazie,445,44,11,386,365,1251
+Senate,8,Webster Plt,13,1,0,21,12,47
+Senate,8,Winn,49,6,1,116,64,236
+Senate,9,Bangor,6422,473,160,4615,5415,17085
+Senate,9,Hermon,946,113,20,1962,1312,4353
+Senate,10,Bradley,279,47,18,379,279,1002
+Senate,10,Brewer,1700,217,39,2074,1587,5617
+Senate,10,Bucksport,895,90,13,1120,1063,3181
+Senate,10,Carmel,318,67,13,922,610,1930
+Senate,10,Clifton,117,22,3,246,193,581
+Senate,10,Dedham,329,60,4,461,416,1270
+Senate,10,Eddington,330,76,14,692,429,1541
+Senate,10,Hampden,1581,174,55,2053,1558,5421
+Senate,10,Holden,579,103,14,921,646,2263
+Senate,10,Newburgh,250,32,11,450,371,1114
+Senate,10,Orrington,666,145,16,1160,790,2777
+Senate,10,Otis,105,27,1,255,160,548
+Senate,11,Belfast,2276,184,11,950,1257,4678
+Senate,11,Belmont,152,29,4,246,211,642
+Senate,11,Brooks,160,35,2,280,193,670
+Senate,11,Burnham,134,22,6,244,303,709
+Senate,11,Frankfort,146,27,10,276,290,749
+Senate,11,Freedom,161,27,2,161,164,515
+Senate,11,Islesboro,276,10,0,69,149,504
+Senate,11,Jackson,94,18,2,146,127,387
+Senate,11,Knox,93,23,1,233,172,522
+Senate,11,Liberty,229,17,2,230,210,688
+Senate,11,Lincolnville,838,73,5,437,552,1905
+Senate,11,Monroe,240,42,3,200,175,660
+Senate,11,Montville,237,30,5,208,262,742
+Senate,11,Morrill,161,21,2,300,191,675
+Senate,11,Northport,472,49,8,349,358,1236
+Senate,11,Palermo,248,73,7,487,334,1149
+Senate,11,Prospect,109,16,0,188,176,489
+Senate,11,Searsmont,329,32,3,335,356,1055
+Senate,11,Searsport,577,63,10,596,609,1855
+Senate,11,Stockton Springs,374,23,6,421,427,1251
+Senate,11,Swanville,251,30,5,351,332,969
+Senate,11,Thorndike,127,42,0,190,177,536
+Senate,11,Troy,120,38,7,264,193,622
+Senate,11,Unity,291,34,6,392,311,1034
+Senate,11,Waldo,152,30,0,208,161,551
+Senate,11,Winterport,653,135,24,976,749,2537
+Senate,12,Appleton,331,55,6,324,295,1011
+Senate,12,Camden,2288,110,12,608,1086,4104
+Senate,12,Cushing,289,40,2,410,386,1127
+Senate,12,Friendship,227,42,6,391,252,918
+Senate,12,Hope,444,28,7,359,386,1224
+Senate,12,Matinicus Isle Plt,21,1,0,7,25,54
+Senate,12,North Haven,182,5,1,41,97,326
+Senate,12,Owls Head,418,23,2,373,385,1201
+Senate,12,Rockland,1935,90,25,909,1417,4376
+Senate,12,Rockport,1269,63,10,588,831,2761
+Senate,12,Saint George,806,49,7,501,642,2005
+Senate,12,South Thomaston,417,24,6,323,398,1168
+Senate,12,Thomaston,694,76,9,511,561,1851
+Senate,12,Union,454,80,3,692,557,1786
+Senate,12,Vinalhaven,359,32,5,211,284,891
+Senate,12,Warren,627,126,14,997,835,2599
+Senate,13,Alna,256,26,5,159,168,614
+Senate,13,Boothbay,790,91,6,704,784,2375
+Senate,13,Boothbay Harbor,540,38,8,458,491,1535
+Senate,13,Bremen,307,20,1,133,226,687
+Senate,13,Bristol,912,49,4,633,761,2359
+Senate,13,Damariscotta,720,67,6,355,464,1612
+Senate,13,Edgecomb,399,37,2,256,276,970
+Senate,13,Jefferson,501,71,12,723,614,1921
+Senate,13,Monhegan Island Plt,42,5,1,6,14,68
+Senate,13,Newcastle,694,61,6,338,421,1520
+Senate,13,Nobleboro,508,58,7,495,432,1500
+Senate,13,Somerville,78,24,2,159,130,393
+Senate,13,South Bristol,312,21,1,211,267,812
+Senate,13,Southport,190,10,2,165,141,508
+Senate,13,Waldoboro,966,117,12,1228,1051,3374
+Senate,13,Washington,262,43,5,394,389,1093
+Senate,13,Westport Island,215,21,3,181,196,616
+Senate,13,Whitefield,447,76,5,560,503,1591
+Senate,13,Windsor,330,73,14,739,520,1676
+Senate,13,Wiscasset,762,98,10,847,867,2584
+Senate,14,Chelsea,422,72,8,657,558,1717
+Senate,14,Farmingdale,616,80,19,642,575,1932
+Senate,14,Gardiner,1278,215,14,1073,1013,3593
+Senate,14,Hallowell,1052,57,11,369,477,1966
+Senate,14,Manchester,497,60,3,685,536,1781
+Senate,14,Monmouth,728,145,11,1128,896,2908
+Senate,14,Pittston,461,76,12,818,631,1998
+Senate,14,Randolph,331,59,4,410,315,1119
+Senate,14,Readfield,606,77,11,649,592,1935
+Senate,14,Wayne,352,13,1,271,297,934
+Senate,14,West Gardiner,629,119,19,1043,824,2634
+Senate,14,Winthrop,1301,187,20,1379,1309,4196
+Senate,15,Augusta,3778,403,80,3334,3290,10885
+Senate,15,Belgrade,617,98,16,898,783,2412
+Senate,15,China,710,71,12,1111,893,2797
+Senate,15,Mount Vernon,398,65,9,446,388,1306
+Senate,15,Sidney,733,125,15,1433,1009,3315
+Senate,15,Vassalboro,767,155,23,1051,871,2867
+Senate,16,Albion,260,42,8,627,408,1345
+Senate,16,Fairfield,952,141,20,1361,1160,3634
+Senate,16,Oakland,1044,107,17,1469,1322,3959
+Senate,16,Waterville,3542,220,76,1853,2591,8282
+Senate,16,Winslow,1483,152,28,1772,1605,5040
+Senate,17,Fayette,268,28,7,323,282,908
+Senate,17,Greene,612,152,36,1124,928,2852
+Senate,17,Leeds,353,73,9,613,480,1528
+Senate,17,Lisbon,1466,162,55,1982,1948,5613
+Senate,17,Litchfield,571,89,16,1016,769,2461
+Senate,17,Livermore,416,62,14,627,381,1500
+Senate,17,Livermore Falls,370,66,15,597,539,1587
+Senate,17,Sabattus,810,139,42,1282,967,3240
+Senate,17,Turner,858,130,39,1646,1240,3913
+Senate,17,Wales,163,52,7,415,382,1019
+Senate,18,Bridgton,1126,187,31,1282,1299,3925
+Senate,18,Brownfield,297,77,7,336,435,1152
+Senate,18,Denmark,247,33,1,317,303,901
+Senate,18,Fryeburg,729,103,8,639,802,2281
+Senate,18,Harrison,461,77,11,656,628,1833
+Senate,18,Hebron,193,54,11,310,316,884
+Senate,18,Mechanic Falls,451,105,22,689,611,1878
+Senate,18,Minot,436,113,23,782,607,1961
+Senate,18,Norway,969,157,15,1075,1050,3266
+Senate,18,Otisfield,347,65,8,490,421,1331
+Senate,18,Oxford,477,102,21,1124,926,2650
+Senate,18,Paris,758,174,17,1224,981,3154
+Senate,18,Sweden,85,22,0,81,115,303
+Senate,18,Waterford,296,42,3,423,350,1114
+Senate,19,Albany Twp,91,18,1,122,135,367
+Senate,19,Andover,114,25,0,227,215,581
+Senate,19,Avon,72,8,2,125,93,300
+Senate,19,Bethel,593,45,8,533,784,1963
+Senate,19,Buckfield,232,42,11,499,564,1348
+Senate,19,Byron,25,8,0,46,35,114
+Senate,19,Canton,121,27,7,252,187,594
+Senate,19,Carthage,71,21,0,139,139,370
+Senate,19,Coplin Plt,39,9,0,46,34,128
+Senate,19,Dallas Plt,57,9,1,102,86,255
+Senate,19,Dixfield,253,84,6,528,537,1408
+Senate,19,Eustis,110,31,5,212,191,549
+Senate,19,Gilead,35,7,0,47,49,138
+Senate,19,Greenwood,179,18,1,173,260,631
+Senate,19,Hanover,62,3,1,69,83,218
+Senate,19,Hartford,171,44,1,334,248,798
+Senate,19,Jay,925,82,15,928,847,2797
+Senate,19,Lincoln Plt,6,5,1,13,13,38
+Senate,19,Lovell,274,29,1,252,337,893
+Senate,19,Magalloway Twp,3,1,1,7,10,22
+Senate,19,Mexico,401,52,8,395,512,1368
+Senate,19,Newry,82,14,0,80,119,295
+Senate,19,Peru,222,38,6,321,360,947
+Senate,19,Phillips,154,33,4,295,268,754
+Senate,19,Rangeley,196,52,3,400,305,956
+Senate,19,Rangeley Plt,32,2,0,70,59,163
+Senate,19,Roxbury,64,16,2,92,103,277
+Senate,19,Rumford,878,106,18,971,1010,2983
+Senate,19,Sandy River Plt,40,2,1,40,38,121
+Senate,19,Stoneham,56,7,0,72,83,218
+Senate,19,Stow,76,20,0,79,87,262
+Senate,19,Sumner,137,37,4,222,243,643
+Senate,19,Temple,129,9,0,123,94,355
+Senate,19,Upton,7,1,0,32,25,65
+Senate,19,Weld,97,10,2,129,105,343
+Senate,19,West Paris,263,22,3,418,396,1102
+Senate,19,Woodstock,235,66,4,378,327,1010
+Senate,20,Auburn,4343,572,276,3791,4421,13403
+Senate,20,Durham,901,156,20,1015,1072,3164
+Senate,20,New Gloucester,1107,220,34,1330,1286,3977
+Senate,20,Poland,1006,186,15,1359,1189,3755
+Senate,21,Lewiston,6978,750,650,4739,5664,18781
+Senate,22,Acton,476,87,10,746,624,1943
+Senate,22,Baldwin,211,43,3,531,333,1121
+Senate,22,Cornish,282,52,5,370,321,1030
+Senate,22,Hiram,255,23,3,412,369,1062
+Senate,22,Limerick,509,78,14,732,929,2262
+Senate,22,Limington,591,151,15,1005,829,2591
+Senate,22,Naples,681,75,20,1096,959,2831
+Senate,22,Newfield,226,59,7,437,394,1123
+Senate,22,Parsonsfield,321,39,7,446,469,1282
+Senate,22,Porter,196,37,9,383,393,1018
+Senate,22,Sebago,365,69,6,568,424,1432
+Senate,22,Shapleigh,476,101,14,787,688,2066
+Senate,22,Standish,1837,327,31,2505,1992,6692
+Senate,23,Brunswick,7911,438,41,2887,4784,16061
+Senate,23,Chebeague Island,192,13,0,68,85,358
+Senate,23,Freeport,3135,145,27,1248,2079,6634
+Senate,23,Harpswell,1625,109,11,1063,1339,4147
+Senate,23,Pownal,469,52,2,364,440,1327
+Senate,23,Yarmouth,966,34,6,394,523,1923
+Senate,24,Arrowsic,206,10,0,54,111,381
+Senate,24,Bath,2653,202,33,1110,1727,5725
+Senate,24,Bowdoin,445,67,7,739,779,2037
+Senate,24,Bowdoinham,794,64,13,648,714,2233
+Senate,24,Dresden,359,51,14,453,414,1291
+Senate,24,Georgetown,416,28,3,234,271,952
+Senate,24,Phippsburg,602,54,11,570,557,1794
+Senate,24,Richmond,627,145,24,823,697,2316
+Senate,24,Topsham,2769,187,27,1707,2359,7049
+Senate,24,West Bath,519,59,7,452,515,1552
+Senate,24,Woolwich,754,105,10,826,722,2417
+Senate,25,Cumberland,2830,113,16,1540,2030,6529
+Senate,25,Falmouth,4434,127,29,2232,2879,9701
+Senate,25,Gray,1691,192,49,1922,2090,5944
+Senate,25,Long Island,90,8,0,37,69,204
+Senate,25,North Yarmouth,1332,100,5,876,974,3287
+Senate,25,Yarmouth,2437,166,17,805,1355,4780
+Senate,26,Casco,684,128,17,834,860,2523
+Senate,26,Frye Island,15,2,0,15,22,54
+Senate,26,Raymond,1025,116,22,1148,1158,3469
+Senate,26,Westbrook,3248,261,30,1592,2318,7449
+Senate,26,Windham,3921,413,65,3959,4036,12394
+Senate,27,Portland,11576,614,97,2466,5237,19990
+Senate,27,Westbrook,1865,160,28,751,1356,4160
+Senate,28,Cranberry Isles,0,0,0,0,0,0
+Senate,28,Portland,15411,786,207,1775,6278,24457
+Senate,29,Cape Elizabeth,4074,106,6,1228,1974,7388
+Senate,29,Scarborough,652,20,3,258,387,1320
+Senate,29,South Portland,9093,562,82,2514,4954,17205
+Senate,30,Gorham,4498,384,49,3562,3860,12353
+Senate,30,Scarborough,5899,345,49,3864,5129,15286
+Senate,31,Buxton,1579,185,28,2025,1765,5582
+Senate,31,Old Orchard Beach,2625,142,44,1602,2263,6676
+Senate,31,Saco,5701,411,72,3142,4311,13637
+Senate,32,Arundel,988,77,12,948,1082,3107
+Senate,32,Biddeford,5810,410,117,2458,3699,12494
+Senate,32,Dayton,377,41,8,564,570,1560
+Senate,32,Hollis,824,136,13,1229,1074,3276
+Senate,32,Lyman,853,111,21,1213,1109,3307
+Senate,33,Alfred,596,58,10,734,802,2200
+Senate,33,Lebanon,764,182,14,1479,1649,4088
+Senate,33,Sanford,3645,399,98,3600,4546,12288
+Senate,33,Waterboro,1258,212,18,1913,1641,5042
+Senate,34,Berwick,1436,115,26,1532,2112,5221
+Senate,34,Kennebunk,3489,147,26,1999,3474,9135
+Senate,34,Kennebunkport,1238,64,11,834,896,3043
+Senate,34,North Berwick,985,113,15,1144,1295,3552
+Senate,34,Wells,2929,154,20,2466,3570,9139
+Senate,35,Eliot,1912,100,20,1287,1727,5046
+Senate,35,Kittery,3339,154,29,1374,2300,7196
+Senate,35,Ogunquit,574,38,1,234,363,1210
+Senate,35,South Berwick,2081,141,16,1231,1710,5179
+Senate,35,York,4107,210,27,2410,3657,10411
+House,1,Allagash,56,9,0,55,51,171
+House,1,Ashland,157,12,4,275,281,729
+House,1,Eagle Lake,190,16,0,169,163,538
+House,1,Fort Kent,893,35,5,801,666,2400
+House,1,Garfield Plt,7,0,2,30,26,65
+House,1,Masardis,24,7,1,57,52,141
+House,1,Nashville Plt,7,0,0,11,6,24
+House,1,New Canada,60,6,0,73,49,188
+House,1,Portage Lake,55,12,4,119,101,291
+House,1,Saint Francis,103,8,0,73,76,260
+House,1,Saint John Plt,72,3,0,50,43,168
+House,1,Wallagrass,127,11,2,94,94,328
+House,1,Winterville Plt,41,8,0,57,53,159
+House,2,Cross Lake Twp (T17 R5),51,14,0,68,37,170
+House,2,Frenchville,257,17,0,210,162,646
+House,2,Grand Isle,111,18,1,56,82,268
+House,2,Madawaska,1061,108,5,652,525,2351
+House,2,Madawaska Lake,40,4,0,51,22,117
+House,2,Perham,47,11,0,138,78,274
+House,2,Saint Agatha,188,39,1,180,104,512
+House,2,Sinclair,60,23,1,42,45,171
+House,2,Van Buren,440,38,4,251,276,1009
+House,3,Caswell,44,6,1,45,44,140
+House,3,Connor Twp,45,9,1,87,71,213
+House,3,Cyr Plt,22,4,2,22,12,62
+House,3,Easton,146,25,6,376,208,761
+House,3,Fort Fairfield,500,69,11,716,529,1825
+House,3,Hamlin,34,3,1,34,44,116
+House,3,Limestone,208,30,4,308,326,876
+House,3,New Sweden,84,13,0,147,139,383
+House,3,Stockholm,49,7,0,69,42,167
+House,3,Westmanland,9,6,0,34,25,74
+House,3,Woodland,136,31,6,369,207,749
+House,4,Caribou,1032,141,15,1640,1229,4057
+House,4,Wade,32,10,3,90,46,181
+House,4,Washburn,174,22,8,383,275,862
+House,5,Presque Isle,1185,202,48,1720,1385,4540
+House,6,Blaine,59,11,2,243,136,451
+House,6,Bridgewater,47,14,0,149,110,320
+House,6,Castle Hill,52,13,3,114,72,254
+House,6,Chapman,63,10,1,122,87,283
+House,6,Dyer Brook,20,5,0,90,42,157
+House,6,Hammond,9,1,1,22,27,60
+House,6,Hersey,3,3,2,24,14,46
+House,6,Littleton,91,13,1,260,193,558
+House,6,Mapleton,252,67,10,580,334,1243
+House,6,Mars Hill,117,31,2,412,217,779
+House,6,Merrill,32,3,4,71,50,160
+House,6,Monticello,51,11,2,213,160,437
+House,6,Moro Plt,2,1,0,17,9,29
+House,6,Oxbow North Twp,6,4,0,27,15,52
+House,6,Smyrna,36,2,1,90,61,190
+House,6,Westfield,58,14,1,151,72,296
+House,7,Houlton,618,97,17,1200,1032,2964
+House,7,Linneus,53,7,2,301,216,579
+House,7,Ludlow,44,10,2,102,123,281
+House,7,New Limerick,54,6,1,197,112,370
+House,7,Oakfield,82,21,7,211,141,462
+House,8,Amity,21,3,2,78,71,175
+House,8,Benedicta Twp,25,3,1,53,43,125
+House,8,Brookton Twp,20,1,0,51,24,96
+House,8,Carroll Plt,8,5,1,57,29,100
+House,8,Cary Twp,6,13,0,82,31,132
+House,8,Codyville Twp,1,0,0,3,5,9
+House,8,Crystal,19,11,0,76,64,170
+House,8,Danforth,54,8,2,161,122,347
+House,8,Drew Twp,3,4,1,6,4,18
+House,8,Glenwood Plt,0,0,0,0,4,4
+House,8,Haynesville,17,5,0,28,26,76
+House,8,Hodgdon,102,25,4,406,223,760
+House,8,Island Falls,87,21,3,225,146,482
+House,8,Kingman Twp,5,4,2,50,17,78
+House,8,Lakeville,19,4,0,38,29,90
+House,8,Lee,82,22,5,314,180,603
+House,8,Macwahoc Plt,12,4,0,19,8,43
+House,8,Mattawamkeag,115,15,2,181,138,451
+House,8,Orient,16,0,0,40,32,88
+House,8,Prentiss Twp T7 R3 Nbpp,16,9,0,59,28,112
+House,8,Reed Plt,14,6,0,53,20,93
+House,8,Sherman,60,13,0,271,178,522
+House,8,Silver Ridge Twp,1,2,2,36,12,53
+House,8,Springfield,30,2,1,107,67,207
+House,8,Stacyville,29,4,1,111,73,218
+House,8,Talmadge,3,2,0,25,10,40
+House,8,Topsfield,9,2,0,69,40,120
+House,8,Vanceboro,25,2,0,37,31,95
+House,8,Waite,11,2,0,29,10,52
+House,8,Webster Plt,13,1,0,21,12,47
+House,8,Weston,31,8,1,115,74,229
+House,9,Baileyville,146,36,8,335,237,762
+House,9,Baring Plt,45,3,0,61,32,141
+House,9,Calais,384,36,15,613,670,1718
+House,9,Eastport,381,26,1,251,282,941
+House,9,Grand Lake Stream Plt,25,5,0,65,36,131
+House,9,Indian Township,176,13,3,49,79,320
+House,9,Meddybemps,23,6,0,47,29,105
+House,9,Perry,127,17,1,230,181,556
+House,9,Pleasant Point Voting District,136,11,1,27,102,277
+House,9,Robbinston,88,9,2,185,120,404
+House,10,Alexander,71,14,0,187,112,384
+House,10,Big Lake Twp,7,3,1,40,29,80
+House,10,Charlotte,53,6,1,116,75,251
+House,10,Cooper,24,2,2,63,30,121
+House,10,Crawford,11,2,0,43,26,82
+House,10,Cutler,72,10,3,186,110,381
+House,10,Dennysville,44,10,0,82,62,198
+House,10,East Machias,190,42,5,444,282,963
+House,10,Edmunds Twp,42,11,1,61,47,162
+House,10,Lubec,346,27,3,270,357,1003
+House,10,Machiasport,139,18,4,236,252,649
+House,10,Marshfield,60,7,2,190,101,360
+House,10,Northfield,26,7,1,58,49,141
+House,10,Pembroke,139,23,2,216,166,546
+House,10,Princeton,84,9,2,201,162,458
+House,10,Wesley,23,7,1,47,39,117
+House,10,Whiting,120,10,2,168,109,409
+House,11,Addison,196,17,4,375,218,810
+House,11,Beals,80,8,3,138,83,312
+House,11,Columbia,38,10,0,143,78,269
+House,11,Columbia Falls,75,13,3,193,106,390
+House,11,Harrington,132,21,1,301,162,617
+House,11,Jonesboro,79,17,5,173,120,394
+House,11,Jonesport,198,31,2,398,212,841
+House,11,Machias,262,35,8,385,381,1071
+House,11,Milbridge,211,46,1,352,249,859
+House,11,Roque Bluffs,60,3,2,75,87,227
+House,11,Whitneyville,28,4,2,45,44,123
+House,12,Franklin,288,49,4,405,307,1053
+House,12,Gouldsboro,358,46,4,495,354,1257
+House,12,Hancock,429,80,11,688,482,1690
+House,12,Sorrento,69,3,0,97,61,230
+House,12,Steuben,194,24,5,340,284,847
+House,12,Sullivan,227,38,6,280,288,839
+House,12,Winter Harbor,113,9,1,156,91,370
+House,13,Ellsworth,1623,190,34,2052,1653,5552
+House,13,Waltham,49,8,1,155,71,284
+House,14,Bar Harbor,2023,89,16,693,1245,4066
+House,14,Cranberry Isles,65,3,0,19,62,149
+House,14,Lamoine,424,43,4,448,385,1304
+House,14,Mount Desert,775,30,8,304,426,1543
+House,15,Brooklin,331,24,2,139,200,696
+House,15,Deer Isle,604,35,2,368,456,1465
+House,15,Frenchboro,10,1,0,13,12,36
+House,15,Isle Au Haut,47,1,1,4,19,72
+House,15,Southwest Harbor,575,31,2,291,365,1264
+House,15,Stonington,286,24,1,154,255,720
+House,15,Swans Island,77,22,2,118,93,312
+House,15,Tremont,432,39,4,301,347,1123
+House,15,Vinalhaven,359,32,5,211,284,891
+House,16,Blue Hill,1105,62,8,491,665,2331
+House,16,Brooksville,342,46,0,169,197,754
+House,16,Castine,298,11,5,119,197,630
+House,16,Sedgwick,419,27,1,218,268,933
+House,16,Surry,418,40,6,413,366,1243
+House,16,Trenton,351,40,8,357,348,1104
+House,17,Bucksport,895,90,13,1120,1063,3181
+House,17,Orland,460,84,5,560,542,1651
+House,17,Penobscot,338,33,3,272,283,929
+House,17,Verona Island,108,12,3,155,119,397
+House,18,Amherst,48,8,1,112,49,218
+House,18,Aurora,14,4,1,38,30,87
+House,18,Beddington,17,0,2,32,30,81
+House,18,Burlington,43,11,1,143,87,285
+House,18,Cherryfield,161,20,2,326,237,746
+House,18,Clifton,117,22,3,246,193,581
+House,18,Deblois,7,2,0,31,11,51
+House,18,Dedham,329,60,4,461,416,1270
+House,18,Eastbrook,51,15,2,150,81,299
+House,18,Great Pond,11,2,0,15,16,44
+House,18,Greenbush,136,27,25,346,265,799
+House,18,Lowell,51,13,1,159,71,295
+House,18,Mariaville,88,7,1,154,129,379
+House,18,Osborn,5,0,0,35,15,55
+House,18,Otis,105,27,1,255,160,548
+House,18,Passadumkeag,40,12,2,131,75,260
+House,19,Eddington,330,76,14,692,429,1541
+House,19,Holden,579,103,14,921,646,2263
+House,19,Orrington,666,145,16,1160,790,2777
+House,20,Brewer,1648,206,38,2012,1545,5449
+House,21,Bangor,1965,123,39,1177,1526,4830
+House,22,Bangor,1513,131,54,1196,1391,4285
+House,23,Bangor,2097,150,43,1620,1827,5737
+House,24,Bangor,847,69,24,622,671,2233
+House,24,Brewer,52,11,1,62,42,168
+House,24,Orono,825,48,15,337,454,1679
+House,24,Veazie,445,44,11,386,365,1251
+House,25,Orono,1853,203,50,682,1539,4327
+House,26,Bradley,279,47,18,379,279,1002
+House,26,Old Town,1661,176,116,1168,1392,4513
+House,26,Penobscot Nation Voting District,195,16,9,26,92,338
+House,27,Alton,136,23,11,234,158,562
+House,27,Bradford,78,23,7,299,212,619
+House,27,Corinth,268,48,4,930,461,1711
+House,27,Hudson,186,36,4,416,302,944
+House,27,Milford,613,88,36,674,604,2015
+House,28,Edinburg,33,4,2,52,42,133
+House,28,Enfield,234,22,0,440,262,958
+House,28,Howland,175,22,6,299,198,700
+House,28,Lagrange,73,14,10,171,122,390
+House,28,Lincoln,589,75,16,1392,905,2977
+House,28,Maxfield,10,4,2,46,20,82
+House,28,Seboeis Plt,10,0,0,15,7,32
+House,28,Winn,49,6,1,116,64,236
+House,29,Chester,51,16,0,227,88,382
+House,29,East Millinocket,305,45,2,424,201,977
+House,29,Medway,171,36,2,356,221,786
+House,29,Millinocket,868,68,10,921,920,2787
+House,29,Mount Chase,32,8,0,80,41,161
+House,29,Patten,89,21,1,271,169,551
+House,29,Woodville,17,6,0,92,42,157
+House,30,Abbot,80,20,5,213,118,436
+House,30,Beaver Cove,23,5,0,48,48,124
+House,30,Bowerbank,21,2,0,70,43,136
+House,30,Brighton Plt,10,4,0,15,19,48
+House,30,Cambridge,40,8,2,139,88,277
+House,30,Greenville,257,30,1,554,415,1257
+House,30,Guilford,162,35,4,369,237,807
+House,30,Kingsbury Plt,6,3,0,14,10,33
+House,30,Monson,104,23,5,223,195,550
+House,30,Parkman,95,15,3,232,183,528
+House,30,Sangerville,164,33,8,400,290,895
+House,30,Sebec,77,14,2,233,132,458
+House,30,Shirley,26,10,0,72,72,180
+House,30,Wellington,45,9,1,52,54,161
+House,30,Willimantic,14,6,0,46,34,100
+House,31,Atkinson Twp,28,10,0,83,52,173
+House,31,Brownville,188,26,4,337,315,870
+House,31,Dover-Foxcroft,581,92,11,1154,794,2632
+House,31,Lake View Plt,27,4,0,76,42,149
+House,31,Medford,31,6,2,90,69,198
+House,31,Milo,322,58,10,539,472,1401
+House,32,Bradford,34,4,0,64,44,146
+House,32,Charleston,113,14,3,451,250,831
+House,32,Dexter,465,87,15,943,616,2126
+House,32,Exeter,109,8,2,297,184,600
+House,32,Garland,128,23,4,326,215,696
+House,32,Stetson,129,41,3,409,261,843
+House,33,Corinna,221,77,9,648,370,1325
+House,33,Dixmont,186,17,6,346,235,790
+House,33,Etna,176,23,5,353,200,757
+House,33,Newport,425,44,17,973,552,2011
+House,33,Plymouth,135,24,10,410,256,835
+House,34,Glenburn,692,112,17,1257,944,3022
+House,34,Kenduskeag,151,37,3,396,257,844
+House,34,Levant,301,76,6,965,551,1899
+House,35,Carmel,318,67,13,922,610,1930
+House,35,Cranberry Isles,0,0,0,0,0,0
+House,35,Hermon,946,113,20,1962,1312,4353
+House,36,Hampden,1581,174,55,2053,1558,5421
+House,36,Newburgh,250,32,11,450,371,1114
+House,37,Frankfort,88,13,7,164,163,435
+House,37,Prospect,109,16,0,188,176,489
+House,37,Searsport,577,63,10,596,609,1855
+House,37,Stockton Springs,374,23,6,421,427,1251
+House,37,Winterport,653,135,24,976,749,2537
+House,38,Brooks,160,35,2,280,193,670
+House,38,Frankfort,58,14,3,112,127,314
+House,38,Jackson,94,18,2,146,127,387
+House,38,Knox,93,23,1,233,172,522
+House,38,Monroe,240,42,3,200,175,660
+House,38,Swanville,251,30,5,351,332,969
+House,38,Thorndike,127,42,0,190,177,536
+House,38,Unity,291,34,6,392,311,1034
+House,38,Waldo,152,30,0,208,161,551
+House,39,Belfast,2276,184,11,950,1257,4678
+House,39,Belmont,152,29,4,246,211,642
+House,39,Northport,472,49,8,349,358,1236
+House,40,Appleton,331,55,6,324,295,1011
+House,40,Islesboro,276,10,0,69,149,504
+House,40,Liberty,229,17,2,230,210,688
+House,40,Lincolnville,838,73,5,437,552,1905
+House,40,Montville,237,30,5,208,262,742
+House,40,Morrill,161,21,2,300,191,675
+House,40,Searsmont,329,32,3,335,356,1055
+House,41,Camden,2288,110,12,608,1086,4104
+House,41,Rockport,1269,63,10,588,831,2761
+House,42,Matinicus Isle Plt,21,1,0,7,25,54
+House,42,North Haven,182,5,1,41,97,326
+House,42,Owls Head,325,19,1,292,307,944
+House,42,Rockland,1935,90,25,909,1417,4376
+House,43,Cushing,289,40,2,410,386,1127
+House,43,Owls Head,93,4,1,81,78,257
+House,43,Saint George,806,49,7,501,642,2005
+House,43,South Thomaston,417,24,6,323,398,1168
+House,43,Thomaston,694,76,9,511,561,1851
+House,44,Hope,444,28,7,359,386,1224
+House,44,Union,454,80,3,692,557,1786
+House,44,Warren,627,126,14,997,835,2599
+House,45,Bremen,307,20,1,133,226,687
+House,45,Friendship,227,42,6,391,252,918
+House,45,Waldoboro,966,117,12,1228,1051,3374
+House,45,Washington,262,43,5,394,389,1093
+House,46,Bristol,912,49,4,633,761,2359
+House,46,Damariscotta,720,67,6,355,464,1612
+House,46,Monhegan Island Plt,42,5,1,6,14,68
+House,46,Newcastle,694,61,6,338,421,1520
+House,46,Nobleboro,508,58,7,495,432,1500
+House,47,Alna,256,26,5,159,168,614
+House,47,Jefferson,501,71,12,723,614,1921
+House,47,Whitefield,447,76,5,560,503,1591
+House,47,Wiscasset,762,98,10,847,867,2584
+House,48,Boothbay,790,91,6,704,784,2375
+House,48,Boothbay Harbor,540,38,8,458,491,1535
+House,48,Edgecomb,399,37,2,256,276,970
+House,48,South Bristol,312,21,1,211,267,812
+House,48,Southport,190,10,2,165,141,508
+House,48,Westport Island,215,21,3,181,196,616
+House,49,Arrowsic,206,10,0,54,111,381
+House,49,Georgetown,416,28,3,234,271,952
+House,49,Phippsburg,602,54,11,570,557,1794
+House,49,West Bath,519,59,7,452,515,1552
+House,49,Woolwich,754,105,10,826,722,2417
+House,50,Bath,2653,202,33,1110,1727,5725
+House,51,Topsham,2568,170,20,1537,2113,6408
+House,52,Bowdoin,299,44,3,490,535,1371
+House,52,Bowdoinham,794,64,13,648,714,2233
+House,52,Richmond,627,145,24,823,697,2316
+House,53,Chelsea,422,72,8,657,558,1717
+House,53,Dresden,359,51,14,453,414,1291
+House,53,Pittston,461,76,12,818,631,1998
+House,53,Randolph,331,59,4,410,315,1119
+House,54,Farmingdale,616,80,19,642,575,1932
+House,54,Gardiner,1278,215,14,1073,1013,3593
+House,55,Hallowell,1052,57,11,369,477,1966
+House,55,Manchester,497,60,3,685,536,1781
+House,55,West Gardiner,629,119,19,1043,824,2634
+House,56,Litchfield,571,89,16,1016,769,2461
+House,56,Monmouth,728,145,11,1128,896,2908
+House,56,Wales,163,52,7,415,382,1019
+House,57,Readfield,606,77,11,649,592,1935
+House,57,Winthrop,1301,187,20,1379,1309,4196
+House,58,Belgrade,617,98,16,898,783,2412
+House,58,Fayette,268,28,7,323,282,908
+House,58,Mount Vernon,398,65,9,446,388,1306
+House,58,New Sharon,244,49,6,412,353,1064
+House,58,Rome,239,34,4,261,255,793
+House,58,Vienna,134,34,2,123,165,458
+House,59,Augusta,1906,204,33,1621,1655,5419
+House,60,Augusta,1872,199,47,1713,1635,5466
+House,61,Sidney,692,111,15,1347,937,3102
+House,61,Vassalboro,767,155,23,1051,871,2867
+House,62,China,710,71,12,1111,893,2797
+House,62,Palermo,248,73,7,487,334,1149
+House,62,Somerville,78,24,2,159,130,393
+House,62,Windsor,330,73,14,739,520,1676
+House,63,Albion,260,42,8,627,408,1345
+House,63,Freedom,161,27,2,161,164,515
+House,63,Winslow,1170,128,25,1523,1298,4144
+House,64,Waterville,1801,74,31,734,1228,3868
+House,64,Winslow,313,24,3,249,307,896
+House,65,Waterville,1741,146,45,1119,1363,4414
+House,66,Mercer,125,24,4,200,178,531
+House,66,Oakland,1044,107,17,1469,1322,3959
+House,66,Sidney,41,14,0,86,72,213
+House,66,Smithfield,166,21,1,274,233,695
+House,66,Starks,102,16,2,149,171,440
+House,67,Benton,358,67,5,757,504,1691
+House,67,Fairfield,952,141,20,1361,1160,3634
+House,68,Burnham,134,22,6,244,303,709
+House,68,Clinton,402,81,6,817,588,1894
+House,68,Pittsfield,499,86,17,920,649,2171
+House,68,Troy,120,38,7,264,193,622
+House,69,Canaan,328,54,5,552,393,1332
+House,69,Detroit,106,44,3,197,185,535
+House,69,Hartland,212,41,11,541,244,1049
+House,69,Palmyra,212,42,5,644,344,1247
+House,69,Saint Albans,207,28,5,654,421,1315
+House,70,Skowhegan,1295,129,30,1778,1414,4646
+House,71,Cornville,191,32,10,378,295,906
+House,71,Madison,618,108,18,1082,795,2621
+House,71,Norridgewock,493,86,3,874,593,2049
+House,72,Anson,271,65,4,616,437,1393
+House,72,Athens,135,17,1,237,192,582
+House,72,Bingham,114,19,3,276,216,628
+House,72,Caratunk,14,2,0,34,16,66
+House,72,Embden,135,20,2,341,225,723
+House,72,Harmony,104,16,1,247,179,547
+House,72,Moscow,67,18,0,141,88,314
+House,72,Pleasant Ridge Plt,10,0,0,22,21,53
+House,72,Ripley,68,7,5,155,102,337
+House,72,Rockwood Strip Twp,47,7,1,135,63,253
+House,72,Solon,140,25,1,283,220,669
+House,73,Andover,114,25,0,227,215,581
+House,73,Carrabassett Valley,220,24,1,155,208,608
+House,73,Coplin Plt,39,9,0,46,34,128
+House,73,Dallas Plt,57,9,1,102,86,255
+House,73,Dennistown Plt,4,1,0,15,7,27
+House,73,Eustis,110,31,5,212,191,549
+House,73,Gilead,35,7,0,47,49,138
+House,73,Highland Plt,18,6,0,39,54,117
+House,73,Jackman,70,4,2,280,235,591
+House,73,Kingfield,203,46,6,377,315,947
+House,73,Lincoln Plt,6,5,1,13,13,38
+House,73,Magalloway Twp,3,1,1,7,10,22
+House,73,Moose River,7,3,1,90,31,132
+House,73,Newry,82,14,0,80,119,295
+House,73,Phillips,154,33,4,295,268,754
+House,73,Rangeley,196,52,3,400,305,956
+House,73,Rangeley Plt,32,2,0,70,59,163
+House,73,Sandy River Plt,40,2,1,40,38,121
+House,73,The Forks Plt,8,5,0,17,14,44
+House,73,Upton,7,1,0,32,25,65
+House,73,West Forks Plt,9,0,0,25,20,54
+House,74,Avon,72,8,2,125,93,300
+House,74,Carthage,71,21,0,139,139,370
+House,74,Industry,122,16,0,192,202,532
+House,74,New Portland,126,47,6,215,193,587
+House,74,New Vineyard,108,21,2,216,164,511
+House,74,Strong,190,26,2,432,277,927
+House,74,Temple,129,9,0,123,94,355
+House,74,Weld,97,10,2,129,105,343
+House,74,Wilton,650,82,9,880,768,2389
+House,75,Chesterville,194,47,1,349,312,903
+House,75,Farmington,1351,157,19,1428,1319,4274
+House,76,Jay,925,82,15,928,847,2797
+House,76,Livermore,344,53,12,496,314,1219
+House,76,Livermore Falls,370,66,15,597,539,1587
+House,77,Canton,121,27,7,252,187,594
+House,77,Dixfield,253,84,6,528,537,1408
+House,77,Hartford,171,44,1,334,248,798
+House,77,Livermore,72,9,2,131,67,281
+House,77,Mexico,401,52,8,395,512,1368
+House,77,Peru,222,38,6,321,360,947
+House,78,Bethel,593,45,8,533,784,1963
+House,78,Byron,25,8,0,46,35,114
+House,78,Hanover,62,3,1,69,83,218
+House,78,Roxbury,64,16,2,92,103,277
+House,78,Rumford,878,106,18,971,1010,2983
+House,79,Paris,758,174,17,1224,981,3154
+House,79,Sumner,137,37,4,222,243,643
+House,79,West Paris,263,22,3,418,396,1102
+House,79,Woodstock,235,66,4,378,327,1010
+House,80,Buckfield,232,42,11,499,564,1348
+House,80,Hebron,193,54,11,310,316,884
+House,80,Otisfield,347,65,8,490,421,1331
+House,80,Oxford,477,102,21,1124,926,2650
+House,81,Albany Twp,91,18,1,122,135,367
+House,81,Greenwood,179,18,1,173,260,631
+House,81,Norway,969,157,15,1075,1050,3266
+House,81,Stoneham,56,7,0,72,83,218
+House,81,Stow,76,20,0,79,87,262
+House,81,Sweden,85,22,0,81,115,303
+House,81,Waterford,296,42,3,423,350,1114
+House,82,Brownfield,297,77,7,336,435,1152
+House,82,Fryeburg,729,103,8,639,802,2281
+House,82,Hiram,255,23,3,412,369,1062
+House,82,Lovell,274,29,1,252,337,893
+House,82,Porter,196,37,9,383,393,1018
+House,83,Bridgton,1126,187,31,1282,1299,3925
+House,83,Denmark,247,33,1,317,303,901
+House,83,Harrison,461,77,11,656,628,1833
+House,84,Baldwin,211,43,3,531,333,1121
+House,84,Naples,681,75,20,1096,959,2831
+House,84,Sebago,365,69,6,568,424,1432
+House,84,Standish,251,45,3,374,290,963
+House,85,Standish,1586,282,28,2131,1702,5729
+House,86,Casco,684,128,17,834,860,2523
+House,86,Frye Island,15,2,0,15,22,54
+House,86,Poland,61,15,2,89,79,246
+House,86,Raymond,1025,116,22,1148,1158,3469
+House,87,Mechanic Falls,451,105,22,689,611,1878
+House,87,Poland,945,171,13,1270,1110,3509
+House,88,Auburn,1684,237,72,1816,1884,5693
+House,89,Auburn,1236,178,140,889,1220,3663
+House,90,Auburn,1423,157,64,1086,1317,4047
+House,90,Minot,436,113,23,782,607,1961
+House,91,Leeds,353,73,9,613,480,1528
+House,91,Turner,858,130,39,1646,1240,3913
+House,91,Wayne,352,13,1,271,297,934
+House,92,Greene,612,152,36,1124,928,2852
+House,92,Sabattus,810,139,42,1282,967,3240
+House,93,Lewiston,2082,167,121,970,1537,4877
+House,94,Lewiston,1556,169,200,1080,1329,4334
+House,95,Lewiston,1464,159,221,989,1137,3970
+House,96,Lewiston,1876,255,108,1700,1661,5600
+House,97,Lisbon,1265,141,49,1750,1712,4917
+House,98,Bowdoin,146,23,4,249,244,666
+House,98,Durham,901,156,20,1015,1072,3164
+House,98,Lisbon,201,21,6,232,236,696
+House,98,Pownal,469,52,2,364,440,1327
+House,98,Topsham,201,17,7,170,246,641
+House,99,Brunswick,907,78,9,666,766,2426
+House,99,Harpswell,1625,109,11,1063,1339,4147
+House,100,Brunswick,3567,155,20,931,2029,6702
+House,101,Brunswick,3437,205,12,1290,1989,6933
+House,102,Freeport,3135,145,27,1248,2079,6634
+House,103,Yarmouth,3403,200,23,1199,1878,6703
+House,104,Gray,637,81,16,835,890,2459
+House,104,New Gloucester,1107,220,34,1330,1286,3977
+House,105,Gray,1054,111,33,1087,1200,3485
+House,105,North Yarmouth,1332,100,5,876,974,3287
+House,106,Windham,1963,198,29,2059,2096,6345
+House,107,Windham,1958,215,36,1900,1940,6049
+House,108,Gorham,2006,189,22,1714,1904,5835
+House,109,Gorham,2492,195,27,1848,1956,6518
+House,110,Chebeague Island,192,13,0,68,85,358
+House,110,Cumberland,2830,113,16,1540,2030,6529
+House,110,Long Island,90,8,0,37,69,204
+House,111,Falmouth,3315,102,28,1722,2165,7332
+House,112,Falmouth,1119,25,1,510,714,2369
+House,112,Portland,2120,133,13,698,1144,4108
+House,113,Portland,2987,197,34,803,1558,5579
+House,114,Portland,2994,175,31,694,1454,5348
+House,115,Portland,4014,175,33,520,1526,6268
+House,116,Portland,3844,163,33,486,1422,5948
+House,117,Portland,3493,170,48,263,1287,5261
+House,118,Portland,2950,188,69,297,1438,4942
+House,119,Portland,4585,199,43,480,1686,6993
+House,120,South Portland,2385,193,29,875,1675,5157
+House,121,Cape Elizabeth,86,2,0,40,53,181
+House,121,South Portland,3124,206,28,969,1717,6044
+House,122,South Portland,3584,163,25,670,1562,6004
+House,123,Cape Elizabeth,3988,104,6,1188,1921,7207
+House,124,Scarborough,2864,137,15,1541,2104,6661
+House,125,Scarborough,2759,154,26,1715,2357,7011
+House,126,Saco,730,77,13,584,711,2115
+House,126,Scarborough,928,74,11,866,1055,2934
+House,126,Westbrook,327,32,3,209,266,837
+House,127,Westbrook,2297,184,29,867,1574,4951
+House,128,Westbrook,2489,205,26,1267,1834,5821
+House,129,Saco,2486,159,32,1185,1794,5656
+House,130,Saco,2485,175,27,1373,1806,5866
+House,131,Old Orchard Beach,2625,142,44,1602,2263,6676
+House,132,Biddeford,2310,165,71,843,1482,4871
+House,133,Biddeford,2607,191,33,1240,1644,5715
+House,134,Biddeford,893,54,13,375,573,1908
+House,134,Kennebunk,673,21,7,430,664,1795
+House,134,Kennebunkport,1238,64,11,834,896,3043
+House,135,Kennebunk,2816,126,19,1569,2810,7340
+House,136,Alfred,596,58,10,734,802,2200
+House,136,Lyman,396,46,9,543,472,1466
+House,136,Waterboro,633,104,8,1043,829,2617
+House,137,Buxton,1283,141,21,1560,1302,4307
+House,137,Hollis,513,89,9,726,665,2002
+House,138,Buxton,296,44,7,465,463,1275
+House,138,Cornish,282,52,5,370,321,1030
+House,138,Hollis,311,47,4,503,409,1274
+House,138,Limington,591,151,15,1005,829,2591
+House,139,Limerick,509,78,14,732,929,2262
+House,139,Parsonsfield,321,39,7,446,469,1282
+House,139,Waterboro,625,108,10,870,812,2425
+House,140,Arundel,988,77,12,948,1082,3107
+House,140,Dayton,377,41,8,564,570,1560
+House,140,Lyman,457,65,12,670,637,1841
+House,141,Newfield,226,59,7,437,394,1123
+House,141,Sanford,760,78,8,791,960,2597
+House,141,Shapleigh,476,101,14,787,688,2066
+House,142,Sanford,1371,161,44,1220,1646,4442
+House,143,Sanford,1514,160,46,1589,1940,5249
+House,144,Acton,476,87,10,746,624,1943
+House,144,Lebanon,764,182,14,1479,1649,4088
+House,145,Wells,2358,134,17,2073,2891,7473
+House,146,Ogunquit,574,38,1,234,363,1210
+House,146,Wells,571,20,3,393,679,1666
+House,146,York,1458,79,8,942,1388,3875
+House,147,York,2649,131,19,1468,2269,6536
+House,148,Berwick,1436,115,26,1532,2112,5221
+House,148,North Berwick,310,35,4,407,418,1174
+House,149,North Berwick,675,78,11,737,877,2378
+House,149,South Berwick,1667,117,12,978,1329,4103
+House,150,Eliot,1912,100,20,1287,1727,5046
+House,150,Kittery,225,15,1,123,227,591
+House,150,South Berwick,414,24,4,253,381,1076
+House,151,Kittery,3114,139,28,1251,2073,6605

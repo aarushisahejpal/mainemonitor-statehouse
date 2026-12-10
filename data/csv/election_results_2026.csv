@@ -1,0 +1,187 @@
+chamber,district,name,party,status
+Senate,1,Lucien Daigle,R,elected
+Senate,2,Harold Stewart,R,elected
+Senate,3,Joel Stetkis,R,elected
+Senate,4,Chad Perkins,R,elected
+Senate,5,Elizabeth Caruso,R,elected
+Senate,6,Billy Bob Faulkingham,R,elected
+Senate,7,Nicole Grohoski,D,elected
+Senate,8,Mike Tipping,D,elected
+Senate,9,Amy Roeder,D,elected
+Senate,10,David Haggan,R,elected
+Senate,11,Glenn Curry,D,elected
+Senate,12,Ann Matlack,D,elected
+Senate,13,Cameron Reny,D,elected
+Senate,14,Craig Hickman,D,elected
+Senate,15,Amanda Ann Heath,D,elected
+Senate,16,Patric Aaron Moore,D,elected
+Senate,17,Richard Mason,R,elected
+Senate,18,,pending,uncalled
+Senate,19,Joe Martin,R,elected
+Senate,20,Michael Scott,D,elected
+Senate,21,Shanna Cox,D,elected
+Senate,22,Kim Pomerleau,R,elected
+Senate,23,Mattie Daughtry,D,elected
+Senate,24,Denise Tepler,D,elected
+Senate,25,Teresa Pierce,D,elected
+Senate,26,Tim Nangle,D,elected
+Senate,27,Jill Duson,D,elected
+Senate,28,Rachel Talbot Ross,D,elected
+Senate,29,Anne Carney,D,elected
+Senate,30,Sophie Warren,D,elected
+Senate,31,Donna Bailey,D,elected
+Senate,32,Henry Ingwersen,D,elected
+Senate,33,Matt Harrington,R,elected
+Senate,34,Dan Sayre,D,elected
+Senate,35,Michele Meyer,D,elected
+House,1,Austin Theriault,R,elected
+House,2,,pending,uncalled
+House,3,,pending,uncalled
+House,4,Timmy Guerrette,R,elected
+House,5,Douglas Carlisle,R,elected
+House,6,Donald Ardell,R,elected
+House,7,Jantzen Craine,R,elected
+House,8,Tracy Quint,R,elected
+House,9,Artie Mingo,R,elected
+House,10,Will Tuell,R,elected
+House,11,Tiffany Strout,R,elected
+House,12,Thomas Arthur Hart Jr.,R,elected
+House,13,Russ White,R,elected
+House,14,Gary Friedmann,D,elected
+House,15,Holly Eaton,D,elected
+House,16,Nina Milliken,D,elected
+House,17,Steve Bishop,R,elected
+House,18,Mathew McIntyre,R,elected
+House,19,Dick Campbell,R,elected
+House,20,Dani O'Halloran,D,elected
+House,21,Ambureen Rana,D,elected
+House,22,Laura Supica,D,elected
+House,23,Victoria Kornfield,D,elected
+House,24,Sean Faircloth,D,elected
+House,25,Laurie Osher,D,elected
+House,26,Jim Dill,D,elected
+House,27,David Giles,R,elected
+House,28,Irene Gifford,R,elected
+House,29,Nancy J. Theriault,R,elected
+House,30,Jim White,R,elected
+House,31,Andrew Torbett,R,elected
+House,32,Shawn Lancaster,R,elected
+House,33,Ken Fredette,R,elected
+House,34,Stacey Guerin,R,elected
+House,35,Jim Thorne,R,elected
+House,36,Kim Haggan,R,elected
+House,37,Reagan Paul,R,elected
+House,38,,pending,uncalled
+House,39,Madison Crissey Cook,D,elected
+House,40,Mike Ray,D,elected
+House,41,Joshua Gerritsen,D,elected
+House,42,Valli Geiger,D,elected
+House,43,Rhiannon Corey Hampson,D,elected
+House,44,Shawn Saindon,I,elected
+House,45,Clinton E. Collamore,I,elected
+House,46,Jennifer F. Mayher,D,elected
+House,47,Wayne Farrin,D,elected
+House,48,Charlotte Nutt,D,elected
+House,49,Trent E. Vellella,D,elected
+House,50,David Sinclair,D,elected
+House,51,Rafael Macias,D,elected
+House,52,Sally Cluchey,D,elected
+House,53,Michael Lemelin,R,elected
+House,54,Karen Montell,D,elected
+House,55,Maureen AuCoin,D,elected
+House,56,Randall Greenwood,R,elected
+House,57,Tavis Hasenfus,D,elected
+House,58,Sharon Frost,I,elected
+House,59,Katrina Couch Ray-Saulis,D,elected
+House,60,Bill Bridgeo,D,elected
+House,61,Alicia Collins,R,elected
+House,62,,pending,uncalled
+House,63,Paul Flynn,R,elected
+House,64,Flavia DeBrito,D,elected
+House,65,Cassie Julia,D,elected
+House,66,Michael D. Perkins,R,elected
+House,67,Shawn Dixon,R,elected
+House,68,Amanda Collamore,R,elected
+House,69,Dean Cray,R,elected
+House,70,Jennifer Poirier,R,elected
+House,71,Jack Ducharme,R,elected
+House,72,Douglas Thomas,R,elected
+House,73,Mike Soboleski,R,elected
+House,74,Russell Black,R,elected
+House,75,H. Scott Landry Jr.,D,elected
+House,76,Sheila Lyman,R,elected
+House,77,Tammy Schmersal-Burgess,R,elected
+House,78,Rachel Henderson,R,elected
+House,79,Mike Lance,R,elected
+House,80,Ernest M. Fitts IV,R,elected
+House,81,Christopher A. Easton,D,elected
+House,82,Chris Lewey,D,elected
+House,83,Timothy J. Becker,D,elected
+House,84,Mark Walker,R,elected
+House,85,Adrienne Paul,R,elected
+House,86,,pending,uncalled
+House,87,David Boyer,R,elected
+House,88,Dana N. Staples,D,elected
+House,89,Adam Lee,D,elected
+House,90,Pamela B. Hart,D,elected
+House,91,Jeff Timberlake,R,elected
+House,92,Steve Wood,R,elected
+House,93,Julie McCabe,D,elected
+House,94,Scott Harriman,D,elected
+House,95,Kiernan Majerus-Collins,D,elected
+House,96,,pending,uncalled
+House,97,Dale John Crafts,R,elected
+House,98,Kilton Webb,D,elected
+House,99,Cheryl Golek,D,elected
+House,100,Dan Ankeles,D,elected
+House,101,Poppy Arford,D,elected
+House,102,Maura H. Pillsbury,D,elected
+House,103,Karin Orenstein,D,elected
+House,104,R. Melissa Winslow,R,elected
+House,105,Annie Graham,D,elected
+House,106,Bradley M. Youngs,D,elected
+House,107,Joseph A. Campbell,D,elected
+House,108,Parnell Terry,D,elected
+House,109,Seven R. Siegel,D,elected
+House,110,Christina Mitchell,D,elected
+House,111,Amy Kuhn,D,elected
+House,112,Sean M. Mahoney,D,elected
+House,113,Grayson Lookner,D,elected
+House,114,April Fournier,D,elected
+House,115,Andrew J. Zarro,D,elected
+House,116,Sam Zager,D,elected
+House,117,Matt Moonen,D,elected
+House,118,Yusuf Yusuf,D,elected
+House,119,Michael P. Dixon,D,elected
+House,120,Jason J. Shedlock,D,elected
+House,121,Lucy Louisa Perkins,D,elected
+House,122,Matt Beck,D,elected
+House,123,Michelle Boyer,D,elected
+House,124,Eric James Nathanson,D,elected
+House,125,Kelly Murphy,D,elected
+House,126,Drew Gattine,D,elected
+House,127,Morgan Rielly,D,elected
+House,128,Sue Salisbury,D,elected
+House,129,Marshall Archer,D,elected
+House,130,Lynn Copeland,D,elected
+House,131,Robert James Kelly,D,elected
+House,132,Ryan Fecteau,D,elected
+House,133,Marc Malon,D,elected
+House,134,Traci Gere,D,elected
+House,135,Lisa Joy Pratt,D,elected
+House,136,John Eder,R,elected
+House,137,Charles Tilburg,D,elected
+House,138,Jonathan Kinney,R,elected
+House,139,Jamie Newton,R,elected
+House,140,Wayne Parry,R,elected
+House,141,Marc Boisse,R,elected
+House,142,Ayn M. Hanselmann,D,elected
+House,143,John R. Henkelman,D,elected
+House,144,Karen Gerrish,R,elected
+House,145,Kristin T. Davis,D,elected
+House,146,Walter Runte Jr.,D,elected
+House,147,Holly Sargent,D,elected
+House,148,Marissa L. Tasker,D,elected
+House,149,Mallory A. Cook,D,elected
+House,150,Alexandros Orestis,D,elected
+House,151,Kristi Mathieson,D,elected

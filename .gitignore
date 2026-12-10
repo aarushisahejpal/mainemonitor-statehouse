@@ -17,6 +17,13 @@ venv/
 *.jpg
 *.jpeg
 
+# But keep assets (icons, headshots)
+!assets/**/*.png
+!assets/**/*.jpg
+!assets/**/*.jpeg
+!assets/**/*.webp
+!assets/**/*.svg
+
 # OS
 .DS_Store
 sample_data/
