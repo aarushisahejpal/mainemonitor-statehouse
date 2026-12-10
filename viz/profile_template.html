@@ -179,6 +179,20 @@
         /* ── COMMITTEES / DISTRICT ── */
         .committee-list, .district-info { font-size: 0.9em; line-height: 1.7; }
         .committee-pending { font-style: italic; }
+        .committee-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 0;
+        }
+        .committee-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .committee-name { font-size: 0.92em; }
 
         /* ── DATA TABLES ── */
         .table-scroll { max-height: 400px; margin-top: 10px; overflow: auto; -webkit-overflow-scrolling: touch; }
@@ -556,12 +570,28 @@ function renderBio(me, profile) {
 function renderCommittees(me, profile) {
     var el = $('committees');
     if (me.status === 'new_member' || me.is_returning !== 'yes') return;
-    if (profile && profile.committees) {
-        var list = profile.committees.split('; ').filter(function(c) { return c.trim(); });
-        if (list.length) {
-            el.innerHTML = list.join('<span class="sep" style="color:var(--text-muted);margin:0 6px;">·</span>');
-        }
-    }
+    if (!profile || !profile.committees) return;
+    var list = profile.committees.split('; ').filter(function(c) { return c.trim(); });
+    if (!list.length) return;
+
+    loadCSV('../data/csv/committees_133rd.csv').then(function(rows) {
+        var iconMap = {};
+        rows.forEach(function(r) {
+            if (r.icon_file) iconMap[r.committee.toLowerCase()] = r.icon_file;
+        });
+        el.innerHTML = list.map(function(name) {
+            var key = name.trim().toLowerCase();
+            var icon = iconMap[key];
+            var iconHtml = icon
+                ? '<img class="committee-icon" src="../assets/committee-icons/' + icon + '.png" alt="" onerror="this.style.display=\'none\'">'
+                : '';
+            return '<div class="committee-item">' + iconHtml + '<span class="committee-name">' + name.trim() + '</span></div>';
+        }).join('');
+    }).catch(function() {
+        el.innerHTML = list.map(function(name) {
+            return '<div class="committee-item"><span class="committee-name">' + name.trim() + '</span></div>';
+        }).join('');
+    });
 }
 
 function renderDistrict(me, profile) {

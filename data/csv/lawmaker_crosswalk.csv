@@ -1,26 +1,26 @@
 name,chamber,district,party,status,is_returning,profile_id_132nd,photo_url,town,vote_name_132nd,finance_name,has_132nd_record
-Lucien Daigle,Senate,1,R,returning,yes,3106,https://legislature.maine.gov/house/Repository/MemberProfiles/834a7b36-8074-466c-b489-a7e7894105ed_Daigle-2024.jpg,Fort Kent,DAIGLE of Fort Kent,lucien daigle,yes
-Harold Stewart,Senate,2,R,new_member,no,,,,STEWART of Aroostook,harold trey l iii stewart,no
-Joel Stetkis,Senate,3,R,new_member,no,,,,,joel r stetkis,no
-Chad Perkins,Senate,4,R,returning,yes,1467,https://legislature.maine.gov/house/Repository/MemberProfiles/a6f40ce5-a695-480d-92cf-cfe044f027ac_CPERKINS.jpg,Dover-Foxcroft,PERKINS of Dover-Foxcroft,chad richard perkins,yes
-Elizabeth Caruso,Senate,5,R,returning,yes,3123,https://legislature.maine.gov/house/Repository/MemberProfiles/e312ed66-6baa-41a4-82cd-b69c317a91d7_Caruso-2024.jpg,Caratunk,CARUSO of Caratunk,elizabeth caruso,yes
-Billy Bob Faulkingham,Senate,6,R,returning,yes,1379,https://legislature.maine.gov/house/Repository/MemberProfiles/b1dc14b4-920f-4f14-99c9-bce559bceb76_FaulkinghamNEW.jpg,Winter Harbor,FAULKINGHAM of Winter Harbor,billy bob faulkingham,yes
+Lucien Daigle,Senate,1,R,returning,yes,3106,../assets/headshots/daigle-lucien.webp,Fort Kent,DAIGLE of Fort Kent,lucien daigle,yes
+Harold Stewart,Senate,2,R,new_member,no,,../assets/headshots/stewart-harold-trey.webp,,STEWART of Aroostook,harold trey l iii stewart,no
+Joel Stetkis,Senate,3,R,new_member,no,,../assets/headshots/stetkis-joel.webp,,,joel r stetkis,no
+Chad Perkins,Senate,4,R,returning,yes,1467,../assets/headshots/perkins-chad.jpg,Dover-Foxcroft,PERKINS of Dover-Foxcroft,chad richard perkins,yes
+Elizabeth Caruso,Senate,5,R,returning,yes,3123,../assets/headshots/caruso-liz.webp,Caratunk,CARUSO of Caratunk,elizabeth caruso,yes
+Billy Bob Faulkingham,Senate,6,R,returning,yes,1379,../assets/headshots/faulkingham-billy-bob.jpg,Winter Harbor,FAULKINGHAM of Winter Harbor,billy bob faulkingham,yes
 Nicole Grohoski,Senate,7,D,returning,yes,,,,GROHOSKI of Hancock,nicole c grohoski,yes
 Mike Tipping,Senate,8,D,returning,yes,,,,TIPPING of Penobscot,michael tipping,yes
 Amy Roeder,Senate,9,D,returning,yes,1437,https://legislature.maine.gov/house/Repository/MemberProfiles/79841d14-d400-4da1-8c71-b29caa6c82a7_AROEDER.jpg,Bangor,ROEDER of Bangor,amy j roeder,yes
-David Haggan,Senate,10,R,returning,yes,,,,HAGGAN of Penobscot,david g haggan,yes
+David Haggan,Senate,10,R,returning,yes,,../assets/headshots/haggan-david.webp,,HAGGAN of Penobscot,david g haggan,yes
 Glenn Curry,Senate,11,D,new_member,no,,,,CURRY of Waldo,glenn chip curry,no
 Ann Matlack,Senate,12,D,returning,yes,1364,https://legislature.maine.gov/house/Repository/MemberProfiles/2c241287-f301-41ca-a81a-2c0de9487083_Matlack-2024.jpg,St. George,MATLACK of St. George,ann higgins matlack,yes
 Cameron Reny,Senate,13,D,returning,yes,,,,RENY of Lincoln,cameron reny,yes
 Craig Hickman,Senate,14,D,returning,yes,,,,HICKMAN of Kennebec,craig v hickman,yes
 Amanda Ann Heath,Senate,15,D,new_member,no,,,,,amanda heath,no
 Patric Aaron Moore,Senate,16,D,new_member,no,,,,MOORE of Washington,patric moore,no
-Richard Mason,Senate,17,R,returning,yes,158,https://legislature.maine.gov/house/Repository/MemberProfiles/00d3edf9-afa9-42a9-894e-6f123441a00b_MasonNEW.jpg,Lisbon,MASON of Lisbon,richard g mason,yes
+Richard Mason,Senate,17,R,returning,yes,158,../assets/headshots/mason-rick.jpg,Lisbon,MASON of Lisbon,richard g mason,yes
 ,Senate,18,,uncalled,,,,,,,no
-Joe Martin,Senate,19,R,returning,yes,,,,MARTIN of Oxford,joseph edward martin,yes
+Joe Martin,Senate,19,R,returning,yes,,../assets/headshots/martin-joseph.jpg,,MARTIN of Oxford,joseph edward martin,yes
 Michael Scott,Senate,20,D,new_member,no,,,,,michael r scott,no
 Shanna Cox,Senate,21,D,new_member,no,,,,,shanna cox,no
-Kim Pomerleau,Senate,22,R,returning,yes,1488,https://legislature.maine.gov/house/Repository/MemberProfiles/be0d0db4-52a9-40c7-8300-6cbb2e7e652d_POMERLEAU.jpg,Standish,POMERLEAU of Standish,kimberly j pomerleau,yes
+Kim Pomerleau,Senate,22,R,returning,yes,1488,../assets/headshots/pomerleau-kimberly.jpg,Standish,POMERLEAU of Standish,kimberly j pomerleau,yes
 Mattie Daughtry,Senate,23,D,new_member,no,,,,DAUGHTRY of Cumberland,matthea elisabeth larsen daughtry,no
 Denise Tepler,Senate,24,D,returning,yes,,,,TEPLER of Sagadahoc,denise tepler,yes
 Teresa Pierce,Senate,25,D,returning,yes,,,,PIERCE of Cumberland,teresa s pierce,yes
@@ -31,7 +31,7 @@ Anne Carney,Senate,29,D,returning,yes,,,,CARNEY of Cumberland,anne carney,yes
 Sophie Warren,Senate,30,D,returning,yes,1413,https://legislature.maine.gov/house/Repository/MemberProfiles/cf752b53-787f-40ea-980b-165536a3a6c7_Warren.jpg,Scarborough,WARREN of Scarborough,sophia warren,yes
 Donna Bailey,Senate,31,D,returning,yes,,,,BAILEY of York,donna bailey,yes
 Henry Ingwersen,Senate,32,D,returning,yes,,,,INGWERSEN of York,henry l ingwersen,yes
-Matt Harrington,Senate,33,R,returning,yes,,,,HARRINGTON of York,matthew a harrington,yes
+Matt Harrington,Senate,33,R,returning,yes,,../assets/headshots/harrington-matt.webp,,HARRINGTON of York,matthew a harrington,yes
 Dan Sayre,Senate,34,D,returning,yes,1479,https://legislature.maine.gov/house/Repository/MemberProfiles/5eaede44-a899-42af-a114-5ea2bc5af4db_DSAYRE.jpg,Kennebunk,SAYRE of Kennebunk,daniel sayre,yes
 Michele Meyer,Senate,35,D,returning,yes,1337,https://legislature.maine.gov/house/Repository/MemberProfiles/b1004d88-844a-4d6d-9e4a-e6a329b430c9_meyer.jpg,Eliot,MEYER of Eliot,michele meyer,yes
 Austin Theriault,House,1,R,new_member,no,,,,,austin theriault,no
