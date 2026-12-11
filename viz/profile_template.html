@@ -53,14 +53,6 @@
         :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 
         /* ── PROFILE HEADER ── */
-        .district-label {
-            font-family: var(--serif);
-            font-size: 1.1em;
-            font-weight: 700;
-            color: var(--heading);
-            letter-spacing: 0.5px;
-            padding-top: 32px;
-        }
         .profile-header {
             display: flex;
             gap: 24px;
@@ -297,7 +289,7 @@
             .ribbon-main::after { flex: 1 1 100px; min-width: 60px; }
         }
         @media (max-width: 600px) {
-            .district-label { padding-top: 22px; text-align: center; }
+
             .profile-header { flex-direction: column; align-items: center; text-align: center; gap: 14px; padding-top: 12px; }
             .profile-info { width: 100%; }
             .profile-photo { width: 120px; }
@@ -313,9 +305,6 @@
 </head>
 <body>
 <div class="container">
-
-    <!-- DISTRICT LABEL (top of page) -->
-    <div class="district-label" id="district-label"></div>
 
     <!-- PROFILE HEADER -->
     <div class="profile-header" id="profile-header">
@@ -494,8 +483,6 @@ async function init() {
         return l.chamber === CHAMBER && parseInt(l.district) === DISTRICT;
     });
 
-    $('district-label').textContent = CHAMBER + ' District ' + DISTRICT;
-
     renderHeader(me, profile, leader);
     renderCommittees(me, profile);
     renderBio(me, profile);
@@ -522,18 +509,15 @@ async function init() {
 function renderHeader(me, profile, leader) {
     document.title = me.name + ' — ' + CHAMBER + ' District ' + DISTRICT + ' — The Maine Monitor';
 
-    var partyMap = { D: 'Democrat', R: 'Republican', I: 'Independent', G: 'Green', T: 'Tribal Representative', U: 'Unenrolled' };
     var partyColorMap = { D: '#2c6fbb', R: '#c0392b', I: '#6b6b6b', G: '#27ae60', T: '#8B4513', U: '#6b6b6b' };
-    var partyLabel = partyMap[me.party] || me.party;
     var town = me.town || (profile && profile.town) || '';
-    var partyTown = partyLabel + (town ? ', ' + town : '');
     var iconLetter = me.party || '?';
     var iconColor = partyColorMap[me.party] || '#6b6b6b';
 
-    $('lawmaker-name').innerHTML = '<span class="party-icon" style="background:' + iconColor + ';">' + iconLetter + '</span>' + me.name + ' <span class="party-label">(' + partyTown + ')</span>';
+    $('lawmaker-name').innerHTML = '<span class="party-icon" style="background:' + iconColor + ';">' + iconLetter + '</span>' + me.name + (town ? ' <span class="party-label">(' + town + ')</span>' : '');
 
-    var abbrev = CHAMBER === 'Senate' ? 'Sen.' : 'Rep.';
-    $('lawmaker-subtitle').textContent = abbrev + ' ' + CHAMBER + ' District ' + DISTRICT;
+    var towns_rep = profile && profile.towns_represented;
+    $('lawmaker-subtitle').textContent = towns_rep || '';
 
     if (leader) {
         var el = $('leadership-role');
