@@ -1,21 +1,32 @@
-committee,short_name,icon_file,type
-"Agriculture, Conservation and Forestry",agriculture,agriculture,joint_standing
-"Appropriations and Financial Affairs",appropriations,appropriations,joint_standing
-"Criminal Justice and Public Safety",criminal-justice,criminal-justice,joint_standing
-"Education and Cultural Affairs",education,education,joint_standing
-"Energy, Utilities and Technology",energy,energy,joint_standing
-"Environment and Natural Resources",environment,environment,joint_standing
-"Health Coverage, Insurance and Financial Services",insurance,insurance,joint_standing
-"Health and Human Services",health,health,joint_standing
-"Housing and Community Planning",housing,housing,joint_standing
-"Inland Fisheries and Wildlife",fisheries,fisheries,joint_standing
-"Judiciary",judiciary,judiciary,joint_standing
-"Labor",labor,labor,joint_standing
-"Marine Resources",marine,marine,joint_standing
-"Governance and Elections",governance,governance,joint_standing
-"Taxation",taxation,taxation,joint_standing
-"Transportation",transportation,transportation,joint_standing
-"Veterans, Business and Economic Development",veterans,veterans,joint_standing
-"Government Oversight Committee",oversight,,secondary
-"Government Ethics Commission",ethics,,secondary
-"Legislative Council",council,,secondary
+committee,short_name,icon_file,type,slug,chamber
+"Agriculture, Conservation and Forestry",agriculture,agriculture,joint_standing,/agriculture-committee,
+"Appropriations and Financial Affairs",appropriations,appropriations,joint_standing,/appropriations-committee,
+"Criminal Justice and Public Safety",criminal-justice,criminal-justice,joint_standing,/criminal-justice-committee,
+"Education and Cultural Affairs",education,education,joint_standing,/education-committee,
+"Energy, Utilities and Technology",energy,energy,joint_standing,/energy-committee,
+"Environment and Natural Resources",environment,environment,joint_standing,/environment-committee,
+"Health Coverage, Insurance and Financial Services",insurance,insurance,joint_standing,/health-coverage-committee,
+"Health and Human Services",health,health,joint_standing,/health-human-services-committee,
+"Housing and Community Planning",housing,housing,joint_standing,/housing-committee,
+"Inland Fisheries and Wildlife",fisheries,fisheries,joint_standing,/fisheries-wildlife-committee,
+"Judiciary",judiciary,judiciary,joint_standing,/judiciary-committee,
+"Labor",labor,labor,joint_standing,/labor-committee,
+"Marine Resources",marine,marine,joint_standing,/marine-resources-committee,
+"Governance and Elections",governance,governance,joint_standing,/governance-committee,
+"Taxation",taxation,taxation,joint_standing,/taxation-committee,
+"Transportation",transportation,transportation,joint_standing,/transportation-committee,
+"Veterans, Business and Economic Development",veterans,veterans,joint_standing,/veterans-committee,
+"Bills in the Second Reading",house-second-reading,,house_standing,/house-second-reading-committee,House
+"Elections",house-elections,,house_standing,/house-elections-committee,House
+"Engrossed Bills",house-engrossed,,house_standing,/house-engrossed-bills-committee,House
+"Ethics",house-ethics,,house_standing,/house-ethics-committee,House
+"Leaves of Absence",house-absence,,house_standing,/house-absence-committee,House
+"Rules and Business of the House",house-rules,,house_standing,/house-rules-committee,House
+"Bills in the Second Reading",senate-second-reading,,senate_standing,/senate-second-reading-committee,Senate
+"Engrossed Bills",senate-engrossed,,senate_standing,/senate-engrossed-bills-committee,Senate
+"Conduct and Ethics",senate-ethics,,senate_standing,/senate-ethics-committee,Senate
+"Senate Rules",senate-rules,,senate_standing,/senate-rules-committee,Senate
+"Senatorial Vote",senate-vote,,senate_standing,/senate-vote-committee,Senate
+"Government Oversight Committee",oversight,,secondary,,
+"Government Ethics Commission",ethics,,secondary,,
+"Legislative Council",council,,secondary,,
