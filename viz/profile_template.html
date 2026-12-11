@@ -264,6 +264,44 @@
             padding-bottom: 2px;
         }
         .finance-link:hover { color: var(--link); }
+        .donors-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin: 16px 0;
+        }
+        .donor-block {
+            min-width: 0;
+            overflow: hidden;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            transition: box-shadow 0.15s;
+        }
+        .donor-block:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+        .donor-block-title {
+            font-family: var(--serif);
+            font-weight: 700;
+            font-size: 1.15em;
+            color: var(--heading);
+            padding-bottom: 10px;
+            margin-bottom: 4px;
+        }
+        .d-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 7px 8px;
+            border-radius: 3px;
+            transition: background 0.1s;
+            gap: 8px;
+        }
+        .d-row:hover { background: var(--bg-hover); }
+        .d-rank { color: var(--text-muted); font-size: 0.78em; font-weight: 400; min-width: 18px; }
+        .d-name { flex: 1; font-size: 0.85em; word-wrap: break-word; }
+        .d-amt { font-size: 0.85em; font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; }
         /* ── ELECTION ── */
         .election-year { font-size: 0.72em; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
         #election-results iframe { display: block; max-width: 100%; border: 0; }
@@ -353,11 +391,10 @@
         <p class="section-note">This bio has been compiled from party websites, candidate websites and the Maine Legislature.</p>
     </div>
 
-    <!-- DISTRICT -->
+    <!-- VOTER REGISTRATION -->
     <div class="ribbon-header-wrapper">
-        <div class="ribbon-main"><h2 class="ribbon-text">District</h2></div>
+        <div class="ribbon-main"><h2 class="ribbon-text" id="voter-reg-header">Registered Voters in District</h2></div>
     </div>
-    <div class="district-info" id="district-info"></div>
     <div class="voter-reg-wrap" id="voter-reg-wrap" style="display:none"></div>
 
     <!-- BILLS SPONSORED -->
@@ -365,7 +402,7 @@
         <div class="ribbon-main"><h2 class="ribbon-text">Bills Sponsored</h2></div>
     </div>
     <div id="bills-section">
-        <p class="section-note" id="bills-note"></p>
+        <p class="section-note" id="bills-subhead"></p>
         <div class="table-scroll" id="bills-scroll" style="display:none">
             <table class="data-table">
                 <thead><tr><th>Bill</th><th>Title</th><th>Committee</th><th>Status</th></tr></thead>
@@ -380,7 +417,7 @@
         <div class="ribbon-main"><h2 class="ribbon-text">Cosponsored Bills</h2></div>
     </div>
     <div id="cosponsor-section" style="display:none">
-        <p class="section-note" id="cosponsor-note"></p>
+        <p class="section-note" id="cosponsor-subhead"></p>
         <div class="table-scroll" id="cosponsor-scroll" style="display:none">
             <table class="data-table">
                 <thead><tr><th>Bill</th><th>Title</th><th>Committee</th><th>Status</th></tr></thead>
@@ -395,7 +432,7 @@
         <div class="ribbon-main"><h2 class="ribbon-text">Recent Votes</h2></div>
     </div>
     <div id="votes-section">
-        <p class="section-note" id="votes-note"></p>
+        <p class="section-note" id="votes-subhead"></p>
         <div class="vote-search" id="vote-search" style="display:none">
             <input type="text" id="vote-filter" placeholder="Search by L.D. number...">
         </div>
@@ -410,10 +447,9 @@
 
     <!-- ELECTION RESULTS -->
     <div class="ribbon-header-wrapper">
-        <div class="ribbon-main"><h2 class="ribbon-text">Election Results</h2></div>
+        <div class="ribbon-main"><h2 class="ribbon-text">2026 Election Results</h2></div>
     </div>
     <div id="election-section">
-        <div class="election-year">November 2026 General Election</div>
         <div id="election-results"></div>
     </div>
 
@@ -505,15 +541,15 @@ async function init() {
     renderHeader(me, profile, leader);
     renderCommittees(me, profile);
     renderBio(me, profile);
-    renderDistrict(me, profile);
+    $('voter-reg-header').textContent = 'Registered Voters in District ' + DISTRICT;
     loadVoterReg();
 
     if (me.has_132nd_record === 'yes' && me.vote_name_132nd) {
         loadBills(me);
         loadVotes(me);
     } else {
-        $('bills-note').textContent = 'Legislative record will be available when the 133rd session begins.';
-        $('votes-note').textContent = 'Vote record will be available when the 133rd session begins.';
+        $('bills-subhead').textContent = 'Legislative record will be available when the 133rd session begins.';
+        $('votes-subhead').textContent = 'Vote record will be available when the 133rd session begins.';
     }
 
     loadElectionEmbed();
@@ -634,17 +670,6 @@ function renderCommittees(me, profile) {
     });
 }
 
-function renderDistrict(me, profile) {
-    var town = me.town || (profile && profile.town) || '';
-    var towns_rep = profile && profile.towns_represented;
-    var county = profile && profile.county;
-    var lines = [];
-    if (towns_rep) lines.push(towns_rep);
-    else if (town) lines.push('Communities: ' + town);
-    if (county) lines.push(county + ' County');
-    $('district-info').innerHTML = lines.join('<br>');
-}
-
 async function loadVoterReg() {
     var townData = await loadCSV(DATA_BASE + 'voter_registration_by_district.csv');
     var summaryData = await loadCSV(DATA_BASE + 'voter_registration_district_summary.csv');
@@ -693,7 +718,10 @@ async function loadVoterReg() {
         });
         legendHtml += '</div>';
 
-        $('vr-display').innerHTML = '<div style="font-size:0.82em;color:var(--text);margin-bottom:4px;">Registered Voters in District ' + DISTRICT + ': ' + total.toLocaleString() + '</div>' + barHtml + legendHtml;
+        var locLabel = allViews[idx].label === 'District total'
+            ? 'Registered Voters in District ' + DISTRICT
+            : 'Registered Voters in ' + allViews[idx].label;
+        $('vr-display').innerHTML = '<div style="font-size:0.82em;color:var(--text);margin-bottom:4px;">' + locLabel + ': ' + total.toLocaleString() + '</div>' + barHtml + legendHtml;
     }
 
     renderVoterReg(0);
@@ -754,10 +782,13 @@ async function loadBills(me) {
     var coBills = Object.keys(coPapers).map(function(p) { return billMap[p]; }).filter(Boolean)
         .sort(function(a, b) { return parseInt(b.ld || 0) - parseInt(a.ld || 0); });
 
+    var abbrev = CHAMBER === 'Senate' ? 'Sen.' : 'Rep.';
+    var displayLast = me.name.split(' ').pop();
+
     if (primaryBills.length === 0) {
-        $('bills-note').textContent = 'No bills sponsored in the 132nd Legislature.';
+        $('bills-subhead').textContent = abbrev + ' ' + displayLast + ' has sponsored 0 bills in the 132nd Legislature.';
     } else {
-        $('bills-note').textContent = primaryBills.length + ' bills sponsored in the 132nd Legislature';
+        $('bills-subhead').textContent = abbrev + ' ' + displayLast + ' has sponsored ' + primaryBills.length + ' bills in the 132nd Legislature.';
         $('bills-scroll').style.display = 'block';
         $('bills-count').textContent = primaryBills.length > 50 ? 'Showing 50 of ' + primaryBills.length : '';
         $('bills-body').innerHTML = primaryBills.slice(0, 50).map(function(b) {
@@ -768,7 +799,7 @@ async function loadBills(me) {
     if (coBills.length > 0) {
         $('cosponsor-wrapper').style.display = '';
         $('cosponsor-section').style.display = '';
-        $('cosponsor-note').textContent = coBills.length + ' bills cosponsored in the 132nd Legislature';
+        $('cosponsor-subhead').textContent = abbrev + ' ' + displayLast + ' has cosponsored ' + coBills.length + ' bills in the 132nd Legislature.';
         $('cosponsor-scroll').style.display = 'block';
         $('cosponsor-count').textContent = coBills.length > 50 ? 'Showing 50 of ' + coBills.length : '';
         $('cosponsor-body').innerHTML = coBills.slice(0, 50).map(function(b) {
@@ -794,12 +825,15 @@ async function loadVotes(me) {
         return { date: v.rc_date, ld: v.ld, motion: rc.motion || '', outcome: rc.outcome || '', vote: v.vote };
     }).sort(function(a, b) { return (b.date || '').localeCompare(a.date || ''); });
 
+    var vAbbrev = CHAMBER === 'Senate' ? 'Sen.' : 'Rep.';
+    var vLast = me.name.split(' ').pop();
+
     if (allVoteRows.length === 0) {
-        $('votes-note').textContent = 'No recorded votes in the 132nd Legislature.';
+        $('votes-subhead').textContent = vAbbrev + ' ' + vLast + ' has recorded 0 votes in the 132nd Legislature.';
         return;
     }
 
-    $('votes-note').textContent = allVoteRows.length + ' recorded votes in the 132nd Legislature';
+    $('votes-subhead').innerHTML = vAbbrev + ' ' + vLast + ' has recorded ' + allVoteRows.length + ' votes in the 132nd Legislature. <span style="font-style:italic;">Note: Not all votes taken by the legislature are roll-call votes that result in a specific lawmaker’s yea or nay vote being recorded.</span>';
     $('votes-scroll').style.display = 'block';
     $('vote-search').style.display = 'flex';
 
@@ -833,6 +867,8 @@ async function loadFinance(me) {
 
     var contribs = await loadCSV(FINANCE_BASE + 'maine_total_contributions_by_filer.csv');
     var exps = await loadCSV(FINANCE_BASE + 'maine_total_expenditures_by_filer.csv');
+    var topDonors = await loadCSV(FINANCE_BASE + 'maine_top_5contributors_by_filer.csv');
+    var topPayees = await loadCSV(FINANCE_BASE + 'maine_top_5payees_by_filer.csv');
 
     var myContrib = contribs.find(function(r) { return (r.candidate || '').toLowerCase() === name; });
     var myExp = exps.find(function(r) { return (r.candidate || '').toLowerCase() === name; });
@@ -844,6 +880,7 @@ async function loadFinance(me) {
 
     var raised = myContrib ? parseFloat(myContrib.tot_con_per_cand || 0) : 0;
     var spent = myExp ? parseFloat(myExp.tot_exp || 0) : 0;
+    var smallDollar = myContrib ? parseFloat(myContrib.small_dollar_pct || 0) : 0;
     var financeType = (myContrib && myContrib.finance_type) || (myExp && myExp.finance_type) || '';
 
     var html = '<div class="finance-totals">';
@@ -853,6 +890,31 @@ async function loadFinance(me) {
 
     if (financeType === 'MCEA') {
         html += '<p class="finance-type-note">This candidate participates in Maine\'s Clean Election Act public financing program.</p>';
+    }
+
+    var myDonors = topDonors.filter(function(r) { return (r.candidate || '').toLowerCase() === name; });
+    var myPayees = topPayees.filter(function(r) { return (r.candidate || '').toLowerCase() === name; });
+
+    if (myDonors.length || myPayees.length) {
+        html += '<div class="donors-grid">';
+        if (myDonors.length) {
+            html += '<div class="donor-block"><div class="donor-block-title">Top Contributors</div>';
+            var rank = 0;
+            myDonors.forEach(function(d) {
+                if ((d.entity || '').toLowerCase() === name) return;
+                rank++;
+                html += '<div class="d-row"><span class="d-rank">' + rank + '</span><span class="d-name">' + d.entity + '</span><span class="d-amt">' + fmt(d.total_contributed) + '</span></div>';
+            });
+            html += '</div>';
+        }
+        if (myPayees.length) {
+            html += '<div class="donor-block"><div class="donor-block-title">Top Expenditures</div>';
+            myPayees.forEach(function(d, i) {
+                html += '<div class="d-row"><span class="d-rank">' + (i + 1) + '</span><span class="d-name">' + d.entity + '</span><span class="d-amt">' + fmt(d.total_paid) + '</span></div>';
+            });
+            html += '</div>';
+        }
+        html += '</div>';
     }
 
     var pageSlug = race === 'Senator' ? 'senate' : 'statehouse';
