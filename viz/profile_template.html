@@ -500,7 +500,7 @@ else if (window.matchMedia('(prefers-color-scheme: dark)').matches) setDarkMode(
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) { setDarkMode(e.matches); });
 
 var DATA_BASE = '../data/csv/';
-var FINANCE_PAGE = 'https://aarushisahejpal.github.io/maine-monitor-campaign-finance/viz/statehouse.html';
+var FINANCE_BASE = 'https://raw.githubusercontent.com/aarushisahejpal/maine-monitor-campaign-finance/main/viz/data/clean/';
 
 var PARTY_COLORS = { dem: '#2c6fbb', rep: '#c0392b', green: '#27ae60', libertarian: '#f39c12', unenrolled: '#999' };
 var PARTY_LABELS = { dem: 'Democrats', rep: 'Republicans', green: 'Green', libertarian: 'Libertarian', unenrolled: 'Unenrolled' };
@@ -556,7 +556,11 @@ async function init() {
 
     loadElectionEmbed();
 
-    loadFinanceEmbed();
+    if (me.finance_name) {
+        loadFinance(me);
+    } else {
+        $('finance-section').innerHTML = '<p class="section-note">No campaign finance data on file.</p>';
+    }
 }
 
 function renderHeader(me, profile, leader) {
@@ -866,10 +870,61 @@ function renderVoteRows(rows) {
     }).join('');
 }
 
-function loadFinanceEmbed() {
-    var race = CHAMBER === 'Senate' ? 'Senator' : 'Representative';
-    var iframeUrl = FINANCE_PAGE + '?district=' + DISTRICT + '&race=' + encodeURIComponent(race);
-    $('finance-summary').innerHTML = '<iframe src="' + iframeUrl + '" style="width:100%;min-height:800px;border:none;" loading="lazy"></iframe>';
+async function loadFinance(me) {
+    var name = me.finance_name.toLowerCase();
+
+    var contribs = await loadCSV(FINANCE_BASE + 'maine_total_contributions_by_filer.csv');
+    var exps = await loadCSV(FINANCE_BASE + 'maine_total_expenditures_by_filer.csv');
+    var topDonors = await loadCSV(FINANCE_BASE + 'maine_top_5contributors_by_filer.csv');
+    var topPayees = await loadCSV(FINANCE_BASE + 'maine_top_5payees_by_filer.csv');
+
+    var myContrib = contribs.find(function(r) { return (r.candidate || '').toLowerCase() === name; });
+    var myExp = exps.find(function(r) { return (r.candidate || '').toLowerCase() === name; });
+
+    if (!myContrib && !myExp) {
+        $('finance-summary').innerHTML = '<p class="section-note">No campaign finance data on file.</p>';
+        return;
+    }
+
+    var raised = myContrib ? parseFloat(myContrib.tot_con_per_cand || 0) : 0;
+    var spent = myExp ? parseFloat(myExp.tot_exp || 0) : 0;
+    var financeType = (myContrib && myContrib.finance_type) || (myExp && myExp.finance_type) || '';
+
+    var html = '<div class="finance-totals">';
+    html += '<div><div class="figure">' + fmt(raised) + '</div><div class="label">total raised</div></div>';
+    html += '<div><div class="figure">' + fmt(spent) + '</div><div class="label">total spent</div></div>';
+    html += '</div>';
+
+    if (financeType === 'MCEA') {
+        html += '<p class="finance-type-note">This candidate participates in Maine\'s Clean Election Act public financing program.</p>';
+    }
+
+    var myDonors = topDonors.filter(function(r) { return (r.candidate || '').toLowerCase() === name; });
+    var myPayees = topPayees.filter(function(r) { return (r.candidate || '').toLowerCase() === name; });
+
+    if (myDonors.length || myPayees.length) {
+        html += '<div class="donors-grid">';
+        if (myDonors.length) {
+            html += '<div class="donor-block"><div class="donor-block-title">Top Contributors</div>';
+            var rank = 0;
+            myDonors.forEach(function(d) {
+                if ((d.entity || '').toLowerCase() === name) return;
+                rank++;
+                html += '<div class="d-row"><span class="d-rank">' + rank + '</span><span class="d-name">' + d.entity + '</span><span class="d-amt">' + fmt(d.total_contributed) + '</span></div>';
+            });
+            html += '</div>';
+        }
+        if (myPayees.length) {
+            html += '<div class="donor-block"><div class="donor-block-title">Top Expenditures</div>';
+            myPayees.forEach(function(d, i) {
+                html += '<div class="d-row"><span class="d-rank">' + (i + 1) + '</span><span class="d-name">' + d.entity + '</span><span class="d-amt">' + fmt(d.total_paid) + '</span></div>';
+            });
+            html += '</div>';
+        }
+        html += '</div>';
+    }
+
+    $('finance-summary').innerHTML = html;
 }
 
 init();
