@@ -194,11 +194,11 @@
             align-items: center;
             text-align: center;
             gap: 6px;
-            width: 90px;
+            width: 105px;
         }
         .committee-icon {
-            width: 80px;
-            height: 80px;
+            width: 96px;
+            height: 96px;
             border-radius: 50%;
             object-fit: cover;
             flex-shrink: 0;
@@ -610,65 +610,61 @@ function renderBio(me, profile) {
 
 function renderCommittees(me, profile) {
     var el = $('committees');
-    if (me.status === 'new_member' || me.is_returning !== 'yes') return;
-    if (!profile || !profile.committees) return;
-    var allComms = profile.committees.split('; ').filter(function(c) { return c.trim(); });
-    if (!allComms.length) return;
 
-    loadCSV('../data/csv/committees_133rd.csv').then(function(rows) {
+    Promise.all([
+        loadCSV('../data/csv/committees_133rd.csv'),
+        loadCSV('../data/csv/committee_assignments_133rd.csv')
+    ]).then(function(results) {
+        var commRows = results[0];
+        var assignRows = results[1];
+
         var iconMap = {};
-        var jointSet = {};
-        rows.forEach(function(r) {
+        var slugMap = {};
+        commRows.forEach(function(r) {
             if (r.type === 'joint_standing') {
-                jointSet[r.committee.toLowerCase()] = true;
                 if (r.icon_file) iconMap[r.committee.toLowerCase()] = r.icon_file;
+                if (r.slug) slugMap[r.committee.toLowerCase()] = r.slug;
             }
         });
-        // 132nd → 133rd name aliases
-        var aliases = {
-            'state and local government': 'governance',
-            'veterans and legal affairs': 'veterans',
-            'housing and economic development': 'housing'
-        };
-        Object.keys(aliases).forEach(function(k) {
-            iconMap[k] = aliases[k];
-            jointSet[k] = true;
+
+        var myName = me.name.trim();
+        var myAssignments = assignRows.filter(function(a) {
+            return a.crosswalk_name === myName && a.chamber === CHAMBER;
         });
+        if (!myAssignments.length) {
+            myAssignments = assignRows.filter(function(a) {
+                return a.name === myName && a.chamber === CHAMBER;
+            });
+        }
+
+        if (!myAssignments.length) {
+            el.innerHTML = '<span class="committee-pending">Committee assignments pending.</span>';
+            return;
+        }
 
         var joint = [];
-        var standing = [];
-        allComms.forEach(function(name) {
-            var key = name.trim().toLowerCase();
-            if (jointSet[key]) joint.push(name.trim());
-            else if (key !== 'committees' && key.indexOf('committees ') !== 0) standing.push(name.trim());
+        myAssignments.forEach(function(a) {
+            var role = a.role === 'Chair' ? ' (Chair)' : a.role === 'Ranking Member' ? ' (Ranking Member)' : '';
+            joint.push({ name: a.committee, role: role });
         });
 
-        if (!joint.length && !standing.length) return;
+        var html = '<div class="committee-col-header">Joint Standing Committees</div>';
+        html += '<div class="joint-row">' + joint.map(function(c) {
+            var icon = iconMap[c.name.toLowerCase()];
+            var iconHtml = icon
+                ? '<img class="committee-icon" src="../assets/committee-icons/' + icon + '.png" alt="" onerror="this.style.display=\'none\'">'
+                : '';
+            var slug = slugMap[c.name.toLowerCase()];
+            var nameHtml = slug
+                ? '<a href="https://www.themainemonitor.org' + slug + '/" style="color:var(--text);text-decoration:none;border-bottom:1px solid var(--border);">' + c.name + '</a>'
+                : c.name;
+            var label = nameHtml + (c.role ? '<br><span style="font-size:0.85em;font-weight:600;color:var(--heading);">' + c.role + '</span>' : '');
+            return '<div class="committee-item">' + iconHtml + '<span class="committee-name">' + label + '</span></div>';
+        }).join('') + '</div>';
 
-        var html = '<div class="committee-columns">';
-        if (joint.length) {
-            html += '<div><div class="committee-col-header">Joint Standing Committees</div>';
-            html += '<div class="joint-row">' + joint.map(function(name) {
-                var icon = iconMap[name.toLowerCase()];
-                var iconHtml = icon
-                    ? '<img class="committee-icon" src="../assets/committee-icons/' + icon + '.png" alt="" onerror="this.style.display=\'none\'">'
-                    : '';
-                return '<div class="committee-item">' + iconHtml + '<span class="committee-name">' + name + '</span></div>';
-            }).join('') + '</div></div>';
-        }
-        if (standing.length) {
-            var chamberLabel = CHAMBER + ' Standing Committees';
-            html += '<div><div class="committee-col-header">' + chamberLabel + '</div>';
-            html += standing.map(function(name) {
-                return '<div class="standing-item">' + name + '</div>';
-            }).join('') + '</div>';
-        }
-        html += '</div>';
         el.innerHTML = html;
     }).catch(function() {
-        el.innerHTML = allComms.map(function(name) {
-            return '<div class="committee-item"><span class="committee-name">' + name.trim() + '</span></div>';
-        }).join('');
+        el.innerHTML = '<span class="committee-pending">Committee assignments pending.</span>';
     });
 }
 
