@@ -181,7 +181,7 @@
             font-family: var(--serif);
             font-size: 0.85em;
             font-weight: 600;
-            color: var(--text-muted);
+            color: var(--text);
             text-transform: uppercase;
             letter-spacing: 0.5px;
             margin-bottom: 8px;
@@ -190,18 +190,25 @@
         }
         .committee-item {
             display: flex;
+            flex-direction: column;
             align-items: center;
-            gap: 12px;
-            padding: 8px 0;
+            text-align: center;
+            gap: 6px;
+            width: 90px;
         }
         .committee-icon {
-            width: 52px;
-            height: 52px;
+            width: 80px;
+            height: 80px;
             border-radius: 50%;
             object-fit: cover;
             flex-shrink: 0;
         }
-        .committee-name { font-size: 0.92em; }
+        .committee-name { font-size: 0.78em; line-height: 1.3; }
+        .joint-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
         .standing-item { padding: 5px 0; font-size: 0.9em; }
 
         /* ── DATA TABLES ── */
@@ -445,19 +452,14 @@
         <div class="table-note" id="votes-count"></div>
     </div>
 
-    <!-- ELECTION RESULTS -->
+    <!-- ELECTION RESULTS & CAMPAIGN FINANCE -->
     <div class="ribbon-header-wrapper">
-        <div class="ribbon-main"><h2 class="ribbon-text">2026 Election Results</h2></div>
+        <div class="ribbon-main"><h2 class="ribbon-text">2026 Election Results &amp; Financing</h2></div>
     </div>
     <div id="election-section">
         <div id="election-results"></div>
     </div>
-
-    <!-- CAMPAIGN FINANCE -->
-    <div class="ribbon-header-wrapper">
-        <div class="ribbon-main"><h2 class="ribbon-text">Campaign Finance</h2></div>
-    </div>
-    <div id="finance-section">
+    <div id="finance-section" style="margin-top: 20px;">
         <div id="finance-summary"></div>
     </div>
 
@@ -646,13 +648,13 @@ function renderCommittees(me, profile) {
         var html = '<div class="committee-columns">';
         if (joint.length) {
             html += '<div><div class="committee-col-header">Joint Standing Committees</div>';
-            html += joint.map(function(name) {
+            html += '<div class="joint-row">' + joint.map(function(name) {
                 var icon = iconMap[name.toLowerCase()];
                 var iconHtml = icon
                     ? '<img class="committee-icon" src="../assets/committee-icons/' + icon + '.png" alt="" onerror="this.style.display=\'none\'">'
                     : '';
                 return '<div class="committee-item">' + iconHtml + '<span class="committee-name">' + name + '</span></div>';
-            }).join('') + '</div>';
+            }).join('') + '</div></div>';
         }
         if (standing.length) {
             var chamberLabel = CHAMBER + ' Standing Committees';
@@ -822,7 +824,7 @@ async function loadVotes(me) {
 
     allVoteRows = myVotes.map(function(v) {
         var rc = rcMap[v.paper + '-' + v.rc_chamber + '-' + v.rc_number] || {};
-        return { date: v.rc_date, ld: v.ld, motion: rc.motion || '', outcome: rc.outcome || '', vote: v.vote };
+        return { date: v.rc_date, ld: v.ld, paper: v.paper, motion: rc.motion || '', outcome: rc.outcome || '', vote: v.vote };
     }).sort(function(a, b) { return (b.date || '').localeCompare(a.date || ''); });
 
     var vAbbrev = CHAMBER === 'Senate' ? 'Sen.' : 'Rep.';
@@ -849,6 +851,13 @@ async function loadVotes(me) {
     });
 }
 
+function fmtDate(d) {
+    if (!d) return '';
+    var parts = d.split('-');
+    if (parts.length === 3) return parts[1] + '-' + parts[2] + '-' + parts[0];
+    return d;
+}
+
 function renderVoteRows(rows) {
     var cls = function(v) { return v === 'Y' ? 'vote-y' : v === 'N' ? 'vote-n' : 'vote-x'; };
     var lbl = function(v) { return v === 'Y' ? 'Yea' : v === 'N' ? 'Nay' : v === 'X' ? 'Absent' : v === 'E' ? 'Excused' : v; };
@@ -857,7 +866,11 @@ function renderVoteRows(rows) {
     $('votes-count').textContent = rows.length > 100 ? 'Showing 100 of ' + rows.length + ' votes' : rows.length + ' votes';
 
     $('votes-body').innerHTML = show.map(function(v) {
-        return '<tr><td style="white-space:nowrap;">' + (v.date || '') + '</td><td style="white-space:nowrap;">L.D. ' + (v.ld || '') + '</td><td>' + v.motion + '</td><td class="' + cls(v.vote) + '">' + lbl(v.vote) + '</td><td>' + v.outcome + '</td></tr>';
+        var billUrl = v.paper ? 'https://legislature.maine.gov/legis/bills/display_ps.asp?snum=132&paper=' + v.paper : '';
+        var billHtml = billUrl
+            ? '<a href="' + billUrl + '" target="_blank" rel="noopener">L.D. ' + (v.ld || '') + '</a>'
+            : 'L.D. ' + (v.ld || '');
+        return '<tr><td style="white-space:nowrap;">' + fmtDate(v.date) + '</td><td style="white-space:nowrap;">' + billHtml + '</td><td>' + v.motion + '</td><td class="' + cls(v.vote) + '">' + lbl(v.vote) + '</td><td>' + v.outcome + '</td></tr>';
     }).join('');
 }
 
@@ -916,9 +929,6 @@ async function loadFinance(me) {
         }
         html += '</div>';
     }
-
-    var pageSlug = race === 'Senator' ? 'senate' : 'statehouse';
-    html += '<a class="finance-link" href="https://www.themainemonitor.org/' + pageSlug + '/" target="_blank" rel="noopener">View full campaign finance details &rarr;</a>';
 
     $('finance-summary').innerHTML = html;
 }
