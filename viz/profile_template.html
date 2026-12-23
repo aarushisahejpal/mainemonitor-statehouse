@@ -540,9 +540,14 @@ async function init() {
         return l.chamber === CHAMBER && parseInt(l.district) === DISTRICT;
     });
 
+    var bios = await loadCSV(DATA_BASE + 'bios_133rd.csv');
+    var myBio = bios.find(function(b) {
+        return b.chamber === CHAMBER && parseInt(b.district) === DISTRICT;
+    });
+
     renderHeader(me, profile, leader);
     renderCommittees(me, profile);
-    renderBio(me, profile);
+    renderBio(me, profile, myBio);
     $('voter-reg-header').textContent = 'Registered Voters in District ' + DISTRICT;
     loadVoterReg();
 
@@ -610,8 +615,8 @@ function renderHeader(me, profile, leader) {
     $('headshot-credit').textContent = credit + ' (headshot)';
 }
 
-function renderBio(me, profile) {
-    var bio = profile && profile.bio;
+function renderBio(me, profile, myBio) {
+    var bio = (myBio && myBio.bio) || (profile && profile.bio);
     if (!bio || !bio.trim()) return;
     $('bio-wrapper').style.display = '';
     $('bio-section').style.display = '';
