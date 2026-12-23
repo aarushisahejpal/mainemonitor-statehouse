@@ -317,9 +317,9 @@
         .action-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px 28px;
-            margin-top: 40px;
-            padding-top: 18px;
+            gap: 10px 40px;
+            margin-top: 24px;
+            padding-top: 12px;
             border-top: 1px solid var(--border);
         }
         .action-row a {
@@ -471,21 +471,21 @@
 
     <!-- ACTION LINKS -->
     <div class="action-row">
-        <a href="https://legislature.maine.gov/testimony/" target="_blank" rel="noopener">Submit testimony &rarr;</a>
-        <a href="https://www.themainemonitor.org/contact" target="_blank" rel="noopener">Send a news tip &rarr;</a>
+        <a href="https://www.themainemonitor.org/statehouse-hub/" rel="noopener">Return to the State House Hub landing page &rarr;</a>
+        <a href="https://www.themainemonitor.org/guides-to-government/" rel="noopener">Visit The Monitor's Guides to Government hub &rarr;</a>
     </div>
 
     <footer class="page-footer">
-        <strong>Source:</strong> Maine Legislature, Maine Commission on Governmental Ethics and Election Practices, Federal Election Commission. Legislative data from the 132nd Legislature.<br>
-        <strong>Last updated:</strong> <span id="last-updated">November 6, 2026</span>. Data is refreshed weekly.
+        <strong>Last updated:</strong> <span id="last-updated">December 23, 2026</span>. Legislative data is refreshed each weeknight.<br><br>
+        <strong>Sources &amp; Credits:</strong> Maine Legislature, Maine Commission on Governmental Ethics and Election Practices, Maine Secretary of State, Associated Press, Hannah Usadi (committee icons), <span id="headshot-credit"></span>. Information for this lawmaker's biography was compiled from numerous public sources, including pages maintained by political parties, individual lawmakers and the Maine Legislature.<br><br>
+        Developed by Aarushi Sahejpal and George Harvey, in partnership with the Investigative Reporting Workshop, a nonprofit newsroom based at American University.
     </footer>
-    <div class="page-credit">Developed in partnership with Aarushi Sahejpal and Hannah Bensen of the Investigative Reporting Workshop, a nonprofit newsroom based at American University.</div>
 </div>
 
 <script>
 var $ = function(id) { return document.getElementById(id); };
 var fmt = function(n) { return '$' + Math.round(Number(n)).toLocaleString(); };
-var pct = function(n, t) { return t > 0 ? Math.round(n / t * 100) : 0; };
+var pct = function(n, t) { return t > 0 ? (n / t * 100).toFixed(1) : '0.0'; };
 
 var urlParams = new URLSearchParams(window.location.search);
 var CHAMBER = urlParams.get('chamber') || 'House';
@@ -598,6 +598,16 @@ function renderHeader(me, profile, leader) {
     if (email) parts.push('<a href="mailto:' + email + '">' + email + '</a>');
     if (phone) parts.push('<a href="tel:' + phone.replace(/[^\d+]/g, '') + '">' + phone + '</a>');
     $('contact-line').innerHTML = parts.join('<span class="sep">·</span>');
+
+    var creditMap = {
+        'House-R': 'Maine House Republicans',
+        'House-D': 'Maine House Democratic Office',
+        'Senate-R': 'Maine Senate Republicans',
+        'Senate-D': 'Maine Senate Democrats'
+    };
+    var creditKey = CHAMBER + '-' + me.party;
+    var credit = creditMap[creditKey] || 'Headshot provided by the lawmaker';
+    $('headshot-credit').textContent = credit + ' (headshot)';
 }
 
 function renderBio(me, profile) {
@@ -648,15 +658,19 @@ function renderCommittees(me, profile) {
             joint.push({ name: a.committee, role: role });
         });
 
-        var html = '<div class="committee-col-header">Joint Standing Committees</div>';
+        var html = '<p style="font-size:0.85em;font-style:italic;margin-bottom:12px;">Click the committee\'s icon or name to learn more about the work of the committee.</p>';
+        html += '<div class="committee-col-header">Joint Standing Committees</div>';
         html += '<div class="joint-row">' + joint.map(function(c) {
             var icon = iconMap[c.name.toLowerCase()];
-            var iconHtml = icon
-                ? '<img class="committee-icon" src="../assets/committee-icons/' + icon + '.png" alt="" onerror="this.style.display=\'none\'">'
-                : '';
             var slug = slugMap[c.name.toLowerCase()];
-            var nameHtml = slug
-                ? '<a href="https://www.themainemonitor.org' + slug + '/" style="color:var(--text);text-decoration:none;border-bottom:1px solid var(--border);">' + c.name + '</a>'
+            var link = slug ? 'https://www.themainemonitor.org' + slug + '/' : '';
+            var iconHtml = icon
+                ? (link
+                    ? '<a href="' + link + '" target="_blank" rel="noopener"><img class="committee-icon" src="../assets/committee-icons/' + icon + '.png" alt="" onerror="this.style.display=\'none\'"></a>'
+                    : '<img class="committee-icon" src="../assets/committee-icons/' + icon + '.png" alt="" onerror="this.style.display=\'none\'">')
+                : '';
+            var nameHtml = link
+                ? '<a href="' + link + '" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;border-bottom:1px solid var(--border);">' + c.name + '</a>'
                 : c.name;
             var label = nameHtml + (c.role ? '<br><span style="font-size:0.85em;font-weight:600;color:var(--heading);">' + c.role + '</span>' : '');
             return '<div class="committee-item">' + iconHtml + '<span class="committee-name">' + label + '</span></div>';
