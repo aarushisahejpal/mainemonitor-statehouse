@@ -131,30 +131,40 @@
             align-items: center;
             text-align: center;
             width: 120px;
+            text-decoration: none;
+            color: var(--text);
+            transition: transform 0.1s;
         }
+        a.member-card:hover { transform: translateY(-2px); }
         .member-photo {
             width: 96px;
             height: 96px;
             border-radius: 50%;
             object-fit: cover;
             background: var(--rule);
+            border: 2px solid var(--border);
         }
+        a.member-card:hover .member-photo { border-color: var(--orange); }
         .member-name {
             font-size: 0.82em;
+            font-weight: 600;
             line-height: 1.3;
             margin-top: 8px;
-        }
-        .member-name a {
-            color: var(--text);
-            text-decoration: none;
-            border-bottom: 1px solid var(--border);
-        }
-        .member-name a:hover { border-color: var(--text); }
-        .member-role {
-            font-size: 0.75em;
-            font-weight: 600;
             color: var(--heading);
+        }
+        a.member-card:hover .member-name { color: var(--link); }
+        .member-role {
+            font-size: 0.72em;
+            font-weight: 700;
+            color: var(--orange);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
             margin-top: 2px;
+        }
+        .member-district {
+            font-size: 0.72em;
+            color: var(--text-muted);
+            margin-top: 1px;
         }
 
         /* ── BILLS TABLE ── */
@@ -306,7 +316,7 @@
 
     <footer class="page-footer">
         <strong>Last updated:</strong> <span id="last-updated">December 23, 2026</span>. Legislative data is refreshed each weeknight.<br><br>
-        <strong>Sources &amp; Credits:</strong> Maine Legislature, Maine Commission on Governmental Ethics and Election Practices, Maine Secretary of State, Hannah Usadi (committee icons).<br><br>
+        <strong>Sources &amp; Credits:</strong> Maine Legislature, Maine House of Representatives (committee subject matter), Hannah Usadi (committee icons). Headshots provided by Maine Senate Republicans, Maine Senate Democrats, Maine House Republicans and the Maine House Democratic Office.<br><br>
         Developed by Aarushi Sahejpal and George Harvey, in partnership with the Investigative Reporting Workshop, a nonprofit newsroom based at American University.
     </footer>
 </div>
@@ -361,11 +371,12 @@ async function init() {
     $('committee-name').textContent = comm.committee;
 
     var typeLabels = {
-        'joint_standing': 'Joint Standing Committee',
-        'house_standing': 'House Standing Committee',
-        'senate_standing': 'Senate Standing Committee'
+        'joint_standing': 'Joint Standing Committee — 133rd Maine Legislature',
+        'house_standing': 'House Standing Committee — 133rd Maine Legislature',
+        'senate_standing': 'Senate Standing Committee — 133rd Maine Legislature',
+        'secondary': 'Legislative Committee — 133rd Maine Legislature'
     };
-    $('committee-type').textContent = typeLabels[comm.type] || '';
+    $('committee-type').textContent = typeLabels[comm.type] || '133rd Maine Legislature';
 
     if (comm.icon_file) {
         var icon = $('committee-icon');
@@ -387,8 +398,8 @@ async function loadJurisdiction(comm) {
         var match = jurisdictions.find(function(j) {
             return j.committee.toLowerCase() === comm.committee.toLowerCase();
         });
-        if (match && match.jurisdiction_items) {
-            var items = match.jurisdiction_items.split('|').filter(Boolean);
+        if (match && match.jurisdiction) {
+            var items = match.jurisdiction.split(';').map(function(s) { return s.trim(); }).filter(Boolean);
             var html = '<ul class="jurisdiction-grid">';
             items.forEach(function(item) {
                 html += '<li>' + item.trim() + '</li>';
@@ -429,24 +440,28 @@ function renderMembers(comm, assignments, crosswalk) {
         var cwName = (m.crosswalk_name || m.name).toLowerCase();
         var cw = cwMap[cwName];
         var prefix = m.chamber === 'Senate' ? 'Sen. ' : 'Rep. ';
-        var fullName = prefix + (m.crosswalk_name || m.name);
+        var displayName = m.name;
+        var fullName = prefix + displayName;
         var photoUrl = cw && cw.photo_url ? cw.photo_url : '';
         var district = cw ? cw.district : '';
         var profileLink = district ? 'profile_template.html?chamber=' + m.chamber + '&district=' + district : '';
 
         var photoHtml = photoUrl
             ? '<img class="member-photo" src="' + photoUrl + '" alt="' + fullName + '" onerror="this.style.display=\'none\'">'
-            : '<div class="member-photo" style="display:flex;align-items:center;justify-content:center;font-size:2em;color:var(--text-muted);">' + (m.crosswalk_name || m.name).charAt(0) + '</div>';
-
-        var nameHtml = profileLink
-            ? '<a href="' + profileLink + '">' + fullName + '</a>'
-            : fullName;
+            : '<div class="member-photo" style="display:flex;align-items:center;justify-content:center;font-size:1.5em;color:var(--text-muted);">' + displayName.charAt(0) + '</div>';
 
         var roleHtml = '';
         if (m.role === 'Chair') roleHtml = '<div class="member-role">Chair</div>';
         else if (m.role === 'Ranking Member') roleHtml = '<div class="member-role">Ranking Member</div>';
 
-        return '<div class="member-card">' + photoHtml + '<div class="member-name">' + nameHtml + '</div>' + roleHtml + '</div>';
+        var districtHtml = district ? '<div class="member-district">' + m.chamber + ' District ' + district + '</div>' : '';
+
+        var inner = photoHtml + '<div class="member-name">' + fullName + '</div>' + roleHtml + districtHtml;
+
+        if (profileLink) {
+            return '<a class="member-card" href="' + profileLink + '">' + inner + '</a>';
+        }
+        return '<div class="member-card">' + inner + '</div>';
     }).join('');
 }
 

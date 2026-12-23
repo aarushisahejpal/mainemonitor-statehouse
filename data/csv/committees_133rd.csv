@@ -16,6 +16,7 @@ committee,short_name,icon_file,type,slug,chamber
 "Taxation",taxation,taxation,joint_standing,/taxation-committee,
 "Transportation",transportation,transportation,joint_standing,/transportation-committee,
 "Veterans and Business Affairs",veterans,veterans,joint_standing,/veterans-committee,
+
 "Bills in the Second Reading",house-second-reading,,house_standing,/house-second-reading-committee,House
 "Elections",house-elections,,house_standing,/house-elections-committee,House
 "Engrossed Bills",house-engrossed,,house_standing,/house-engrossed-bills-committee,House
