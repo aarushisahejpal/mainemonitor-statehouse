@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Committee — The Maine Monitor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <style>
+        :root {
+            --heading: #19345B;
+            --orange: #F15A29;
+            --link: #D04416;
+            --text: #1a1a1a;
+            --text-muted: #595959;
+            --border: #e5e5e5;
+            --field: #bbb;
+            --rule: #f0f0f0;
+            --bg: #fff;
+            --surface: #fff;
+            --bg-hover: #fafafc;
+            --yea: #1e7e45;
+            --nay: #b3261e;
+            --serif: 'Lora', Georgia, serif;
+            --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        [data-scheme="dark"] {
+            color-scheme: dark;
+            --heading: #9fc5e8;
+            --link: #F1875A;
+            --text: #ececec;
+            --text-muted: #a8a8a8;
+            --border: #444;
+            --field: #555;
+            --rule: #333;
+            --bg: #1c1c1c;
+            --surface: #1e1e1e;
+            --bg-hover: #2a2a2a;
+            --yea: #6fcf97;
+            --nay: #f28b82;
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--sans);
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+            -webkit-text-size-adjust: 100%;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 20px 10px; }
+        :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+        /* ── SECTION HEADERS ── */
+        .ribbon-header-wrapper { margin: 38px 0 18px; }
+        .ribbon-main {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+        }
+        .ribbon-text {
+            font-family: var(--serif);
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--heading);
+            line-height: 1.2;
+        }
+        .ribbon-main::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(to right, var(--orange), transparent);
+            margin-top: 4px;
+        }
+
+        /* ── COMMITTEE HEADER ── */
+        .committee-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .committee-icon-large {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .committee-title {
+            font-family: var(--serif);
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--heading);
+            line-height: 1.15;
+        }
+        .committee-type-label {
+            font-size: 0.85em;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* ── JURISDICTION ── */
+        .jurisdiction-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px 32px;
+            font-size: 0.88em;
+            line-height: 1.6;
+            list-style: none;
+        }
+        .jurisdiction-grid li::before {
+            content: '•';
+            color: var(--orange);
+            font-weight: 700;
+            margin-right: 8px;
+        }
+
+        /* ── MEMBER GRID ── */
+        .member-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 8px;
+        }
+        .member-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 120px;
+        }
+        .member-photo {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: var(--rule);
+        }
+        .member-name {
+            font-size: 0.82em;
+            line-height: 1.3;
+            margin-top: 8px;
+        }
+        .member-name a {
+            color: var(--text);
+            text-decoration: none;
+            border-bottom: 1px solid var(--border);
+        }
+        .member-name a:hover { border-color: var(--text); }
+        .member-role {
+            font-size: 0.75em;
+            font-weight: 600;
+            color: var(--heading);
+            margin-top: 2px;
+        }
+
+        /* ── BILLS TABLE ── */
+        .table-scroll { max-height: 600px; margin-top: 10px; overflow: auto; -webkit-overflow-scrolling: touch; }
+        .data-table { width: 100%; min-width: 520px; border-collapse: collapse; }
+        .data-table th, .data-table td { text-align: left; }
+        .data-table th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            padding: 8px;
+            background: var(--bg);
+            box-shadow: inset 0 -2px 0 var(--border);
+            font-size: 0.7em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+        .data-table td {
+            padding: 10px 8px;
+            font-size: 0.82em;
+            line-height: 1.45;
+            vertical-align: top;
+            border-bottom: 1px solid var(--rule);
+        }
+        .data-table tbody tr:hover td { background: var(--bg-hover); }
+        .data-table a { color: var(--link); font-weight: 600; text-decoration: none; }
+        .data-table a:hover { text-decoration: underline; }
+        .table-note { font-size: 0.75em; margin-top: 8px; }
+        .section-note { font-size: 0.85em; font-style: italic; line-height: 1.5; }
+        .bill-search { margin: 10px 0; }
+        .bill-search input {
+            padding: 6px 12px;
+            font-family: var(--sans);
+            font-size: 0.85em;
+            color: var(--text);
+            background: var(--bg);
+            border: 1px solid var(--field);
+            border-radius: 4px;
+            width: 280px;
+            max-width: 100%;
+        }
+        .bill-search input::placeholder { color: var(--text-muted); }
+
+        /* ── STATUS BADGES ── */
+        .status-enacted { color: var(--yea); font-weight: 600; }
+        .status-died { color: var(--nay); }
+        .status-ontp { color: var(--text-muted); }
+
+        /* ── ACTION LINKS ── */
+        .action-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 40px;
+            margin-top: 24px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+        .action-row a {
+            padding: 6px 0 3px;
+            font-size: 0.9em;
+            font-weight: 600;
+            color: var(--heading);
+            text-decoration: none;
+            border-bottom: 2px solid var(--orange);
+        }
+        .action-row a:hover { color: var(--link); }
+
+        /* ── FOOTER ── */
+        .page-footer {
+            margin-top: 56px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 0.75em;
+            line-height: 1.7;
+        }
+        .page-footer strong { font-weight: 600; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .container { padding: 0 14px 10px; }
+            .ribbon-header-wrapper { margin: 32px 0 14px; }
+            .ribbon-main { flex-wrap: wrap; }
+            .ribbon-text { flex-shrink: 0; font-size: 1.3rem; }
+            .ribbon-main::after { flex: 1 1 100px; min-width: 60px; }
+            .jurisdiction-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .committee-header { flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+            .committee-icon-large { width: 100px; height: 100px; }
+            .committee-title { font-size: 1.5em; }
+            .jurisdiction-grid { grid-template-columns: 1fr; }
+            .member-card { width: 100px; }
+            .member-photo { width: 80px; height: 80px; }
+            .action-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+            .action-row a { padding-top: 10px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- COMMITTEE HEADER -->
+    <div class="committee-header" id="committee-header">
+        <img id="committee-icon" class="committee-icon-large" style="display:none" alt="">
+        <div>
+            <h1 class="committee-title" id="committee-name">Loading...</h1>
+            <div class="committee-type-label" id="committee-type"></div>
+        </div>
+    </div>
+
+    <!-- JURISDICTION -->
+    <div class="ribbon-header-wrapper">
+        <div class="ribbon-main"><h2 class="ribbon-text">Jurisdiction</h2></div>
+    </div>
+    <div id="jurisdiction-section">
+        <p class="section-note">Jurisdiction information loading...</p>
+    </div>
+
+    <!-- MEMBERS -->
+    <div class="ribbon-header-wrapper">
+        <div class="ribbon-main"><h2 class="ribbon-text">Committee Members</h2></div>
+    </div>
+    <div class="member-grid" id="members-grid"></div>
+
+    <!-- LEGISLATION -->
+    <div class="ribbon-header-wrapper">
+        <div class="ribbon-main"><h2 class="ribbon-text">Legislation Referred to This Committee</h2></div>
+    </div>
+    <div id="bills-section">
+        <div class="bill-search" id="bill-search" style="display:none">
+            <input type="text" id="bill-filter" placeholder="Search by L.D. number or title...">
+        </div>
+        <div class="table-scroll" id="bills-scroll" style="display:none">
+            <table class="data-table">
+                <thead><tr><th>Bill</th><th>Title</th><th>Sponsor</th><th>Status</th></tr></thead>
+                <tbody id="bills-body"></tbody>
+            </table>
+        </div>
+        <div class="table-note" id="bills-count"></div>
+    </div>
+
+    <!-- ACTION LINKS -->
+    <div class="action-row">
+        <a href="https://www.themainemonitor.org/statehouse-hub/" rel="noopener">Return to the State House Hub landing page &rarr;</a>
+        <a href="https://www.themainemonitor.org/guides-to-government/" rel="noopener">Visit The Monitor's Guides to Government hub &rarr;</a>
+    </div>
+
+    <footer class="page-footer">
+        <strong>Last updated:</strong> <span id="last-updated">December 23, 2026</span>. Legislative data is refreshed each weeknight.<br><br>
+        <strong>Sources &amp; Credits:</strong> Maine Legislature, Maine Commission on Governmental Ethics and Election Practices, Maine Secretary of State, Hannah Usadi (committee icons).<br><br>
+        Developed by Aarushi Sahejpal and George Harvey, in partnership with the Investigative Reporting Workshop, a nonprofit newsroom based at American University.
+    </footer>
+</div>
+
+<script>
+var $ = function(id) { return document.getElementById(id); };
+
+var urlParams = new URLSearchParams(window.location.search);
+var COMMITTEE_SLUG = urlParams.get('committee') || '';
+
+function setDarkMode(dark) {
+    document.documentElement.setAttribute('data-scheme', dark ? 'dark' : 'light');
+}
+if (urlParams.get('theme') === 'dark') setDarkMode(true);
+else if (urlParams.get('theme') === 'light') setDarkMode(false);
+else if (window.matchMedia('(prefers-color-scheme: dark)').matches) setDarkMode(true);
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) { setDarkMode(e.matches); });
+
+var DATA_BASE = '../data/csv/';
+
+function loadCSV(url) {
+    return new Promise(function(resolve) {
+        Papa.parse(url, {
+            download: true, header: true, skipEmptyLines: true,
+            complete: function(r) { resolve(r.data); },
+            error: function() { resolve([]); }
+        });
+    });
+}
+
+var COMMITTEE_ALIASES_132_TO_133 = {
+    'state and local government': 'governance and elections',
+    'veterans and legal affairs': 'veterans and business affairs',
+    'housing and economic development': 'housing and community planning'
+};
+
+async function init() {
+    var committees = await loadCSV(DATA_BASE + 'committees_133rd.csv');
+    var assignments = await loadCSV(DATA_BASE + 'committee_assignments_133rd.csv');
+    var crosswalk = await loadCSV(DATA_BASE + 'lawmaker_crosswalk.csv');
+
+    var comm = committees.find(function(c) {
+        return c.short_name === COMMITTEE_SLUG || c.icon_file === COMMITTEE_SLUG;
+    });
+
+    if (!comm) {
+        $('committee-name').textContent = 'Committee not found';
+        return;
+    }
+
+    document.title = comm.committee + ' — The Maine Monitor';
+    $('committee-name').textContent = comm.committee;
+
+    var typeLabels = {
+        'joint_standing': 'Joint Standing Committee',
+        'house_standing': 'House Standing Committee',
+        'senate_standing': 'Senate Standing Committee'
+    };
+    $('committee-type').textContent = typeLabels[comm.type] || '';
+
+    if (comm.icon_file) {
+        var icon = $('committee-icon');
+        icon.src = '../assets/committee-icons/' + comm.icon_file + '.png';
+        icon.alt = comm.committee;
+        icon.style.display = 'block';
+        icon.onerror = function() { icon.style.display = 'none'; };
+    }
+
+    loadJurisdiction(comm);
+    renderMembers(comm, assignments, crosswalk);
+    loadBills(comm);
+}
+
+async function loadJurisdiction(comm) {
+    var section = $('jurisdiction-section');
+    try {
+        var jurisdictions = await loadCSV(DATA_BASE + 'committee_jurisdictions.csv');
+        var match = jurisdictions.find(function(j) {
+            return j.committee.toLowerCase() === comm.committee.toLowerCase();
+        });
+        if (match && match.jurisdiction_items) {
+            var items = match.jurisdiction_items.split('|').filter(Boolean);
+            var html = '<ul class="jurisdiction-grid">';
+            items.forEach(function(item) {
+                html += '<li>' + item.trim() + '</li>';
+            });
+            html += '</ul>';
+            section.innerHTML = html;
+        } else {
+            section.innerHTML = '<p class="section-note">Jurisdiction information will be available soon.</p>';
+        }
+    } catch (e) {
+        section.innerHTML = '<p class="section-note">Jurisdiction information will be available soon.</p>';
+    }
+}
+
+function renderMembers(comm, assignments, crosswalk) {
+    var grid = $('members-grid');
+    var members = assignments.filter(function(a) {
+        return a.committee === comm.committee;
+    });
+
+    var cwMap = {};
+    crosswalk.forEach(function(c) {
+        cwMap[c.name.toLowerCase()] = c;
+    });
+
+    var roleOrder = { 'Chair': 0, 'Ranking Member': 1, 'Member': 2 };
+    members.sort(function(a, b) {
+        var ra = roleOrder[a.role] !== undefined ? roleOrder[a.role] : 2;
+        var rb = roleOrder[b.role] !== undefined ? roleOrder[b.role] : 2;
+        if (ra !== rb) return ra - rb;
+        var ca = a.chamber === 'Senate' ? 0 : 1;
+        var cb = b.chamber === 'Senate' ? 0 : 1;
+        if (ca !== cb) return ca - cb;
+        return (a.crosswalk_name || a.name).localeCompare(b.crosswalk_name || b.name);
+    });
+
+    grid.innerHTML = members.map(function(m) {
+        var cwName = (m.crosswalk_name || m.name).toLowerCase();
+        var cw = cwMap[cwName];
+        var prefix = m.chamber === 'Senate' ? 'Sen. ' : 'Rep. ';
+        var fullName = prefix + (m.crosswalk_name || m.name);
+        var photoUrl = cw && cw.photo_url ? cw.photo_url : '';
+        var district = cw ? cw.district : '';
+        var profileLink = district ? 'profile_template.html?chamber=' + m.chamber + '&district=' + district : '';
+
+        var photoHtml = photoUrl
+            ? '<img class="member-photo" src="' + photoUrl + '" alt="' + fullName + '" onerror="this.style.display=\'none\'">'
+            : '<div class="member-photo" style="display:flex;align-items:center;justify-content:center;font-size:2em;color:var(--text-muted);">' + (m.crosswalk_name || m.name).charAt(0) + '</div>';
+
+        var nameHtml = profileLink
+            ? '<a href="' + profileLink + '">' + fullName + '</a>'
+            : fullName;
+
+        var roleHtml = '';
+        if (m.role === 'Chair') roleHtml = '<div class="member-role">Chair</div>';
+        else if (m.role === 'Ranking Member') roleHtml = '<div class="member-role">Ranking Member</div>';
+
+        return '<div class="member-card">' + photoHtml + '<div class="member-name">' + nameHtml + '</div>' + roleHtml + '</div>';
+    }).join('');
+}
+
+var allBillRows = [];
+
+async function loadBills(comm) {
+    var bills = await loadCSV(DATA_BASE + 'bills.csv');
+    var sponsors = await loadCSV(DATA_BASE + 'sponsors.csv');
+
+    var commName = comm.committee.toLowerCase();
+    var matchNames = [commName];
+    Object.keys(COMMITTEE_ALIASES_132_TO_133).forEach(function(old) {
+        if (COMMITTEE_ALIASES_132_TO_133[old] === commName) {
+            matchNames.push(old);
+        }
+    });
+
+    var commBills = bills.filter(function(b) {
+        var bc = (b.committee || '').toLowerCase();
+        return matchNames.indexOf(bc) !== -1;
+    }).sort(function(a, b) {
+        return parseInt(b.ld || 0) - parseInt(a.ld || 0);
+    });
+
+    var sponsorMap = {};
+    sponsors.forEach(function(s) {
+        if (s.role === 'Sponsor' && !sponsorMap[s.paper]) {
+            sponsorMap[s.paper] = s.name;
+        }
+    });
+
+    allBillRows = commBills.map(function(b) {
+        return {
+            ld: b.ld,
+            paper: b.paper,
+            title: b.title || '',
+            sponsor: sponsorMap[b.paper] || '',
+            status: b.final_disposition || '',
+            url: b.ps_url || ''
+        };
+    });
+
+    if (allBillRows.length === 0) {
+        $('bills-section').innerHTML = '<p class="section-note">No legislation data available for this committee yet.</p>';
+        return;
+    }
+
+    $('bills-scroll').style.display = 'block';
+    $('bill-search').style.display = 'flex';
+    renderBillRows(allBillRows);
+
+    $('bill-filter').addEventListener('input', function() {
+        var q = this.value.trim().toLowerCase();
+        if (!q) { renderBillRows(allBillRows); return; }
+        var filtered = allBillRows.filter(function(b) {
+            return (b.ld || '').indexOf(q) !== -1 || b.title.toLowerCase().indexOf(q) !== -1;
+        });
+        renderBillRows(filtered);
+    });
+}
+
+function renderBillRows(rows) {
+    var show = rows.slice(0, 200);
+    $('bills-count').textContent = rows.length > 200 ? 'Showing 200 of ' + rows.length + ' bills' : rows.length + ' bills';
+
+    $('bills-body').innerHTML = show.map(function(b) {
+        var statusCls = '';
+        var st = b.status.toLowerCase();
+        if (st.indexOf('enacted') !== -1 || st.indexOf('signed') !== -1) statusCls = 'status-enacted';
+        else if (st.indexOf('died') !== -1) statusCls = 'status-died';
+        else if (st.indexOf('ought not') !== -1) statusCls = 'status-ontp';
+
+        var billLink = b.url
+            ? '<a href="' + b.url + '" target="_blank" rel="noopener">L.D. ' + b.ld + '</a>'
+            : 'L.D. ' + b.ld;
+
+        return '<tr><td style="white-space:nowrap;">' + billLink + '</td><td>' + b.title + '</td><td style="white-space:nowrap;">' + b.sponsor + '</td><td class="' + statusCls + '">' + b.status + '</td></tr>';
+    }).join('');
+}
+
+init();
+</script>
+</body>
+</html>
