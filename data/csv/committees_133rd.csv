@@ -28,6 +28,6 @@ committee,short_name,icon_file,type,slug,chamber
 "Conduct and Ethics",senate-ethics,,senate_standing,/senate-ethics-committee,Senate
 "Senate Rules",senate-rules,,senate_standing,/senate-rules-committee,Senate
 "Senatorial Vote",senate-vote,,senate_standing,/senate-vote-committee,Senate
-"Government Oversight Committee",oversight,,secondary,,
+"Government Oversight Committee",oversight,,secondary,/government-oversight-committee,
 "Government Ethics Commission",ethics,,secondary,,
 "Legislative Council",council,,secondary,,
