@@ -245,31 +245,6 @@
         .table-note:empty, .section-note:empty { display: none; }
 
         /* ── FINANCE SUMMARY ── */
-        .finance-totals {
-            display: flex;
-            gap: 32px;
-            flex-wrap: wrap;
-            margin-bottom: 14px;
-        }
-        .finance-totals .figure {
-            font-family: var(--serif);
-            font-size: 1.9em;
-            font-weight: 700;
-            color: var(--heading);
-            line-height: 1.1;
-        }
-        .finance-totals .label { font-size: 0.85em; margin-top: 2px; }
-        .finance-type-note { font-size: 0.82em; font-style: italic; margin-bottom: 10px; }
-        .finance-link {
-            display: inline-block;
-            font-size: 0.9em;
-            font-weight: 600;
-            color: var(--heading);
-            text-decoration: none;
-            border-bottom: 2px solid var(--orange);
-            padding-bottom: 2px;
-        }
-        .finance-link:hover { color: var(--link); }
         .donors-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -287,13 +262,26 @@
             transition: box-shadow 0.15s;
         }
         .donor-block:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
-        .donor-block-title {
+        .donor-block-header {
+            padding-bottom: 10px; margin-bottom: 4px;
+        }
+        .donor-block-name {
             font-family: var(--serif);
+            font-weight: 700; font-size: 1.15em; text-transform: capitalize; display: block;
+        }
+        .donor-block-total { font-size: 1.05em; color: var(--text); font-weight: 700; white-space: nowrap; display: block; margin-top: 2px; }
+        .mcea-badge {
+            display: inline-block;
+            font-family: var(--sans);
+            font-size: 0.55em;
             font-weight: 700;
-            font-size: 1.15em;
-            color: var(--heading);
-            padding-bottom: 10px;
-            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: #2e7d32;
+            color: #fff;
+            padding: 2px 6px;
+            border-radius: 3px;
+            vertical-align: middle;
         }
         .d-row {
             display: flex;
@@ -919,41 +907,48 @@ async function loadFinance(me) {
     var raised = myContrib ? parseFloat(myContrib.tot_con_per_cand || 0) : 0;
     var spent = myExp ? parseFloat(myExp.tot_exp || 0) : 0;
     var financeType = (myContrib && myContrib.finance_type) || (myExp && myExp.finance_type) || '';
+    var partyColorMap = { D: '#19345B', R: '#C0392B', I: '#6b6b6b', G: '#27ae60', U: '#6b6b6b' };
+    var tintMap = { D: '#eef4fb', R: '#fdf0ee', I: '#f3f3f3', G: '#e8f5e9', U: '#f3f3f3' };
+    var partyColor = partyColorMap[me.party] || '#6b6b6b';
+    var tint = tintMap[me.party] || '#fff';
 
-    var html = '<div class="finance-totals">';
-    html += '<div><div class="figure">' + fmt(raised) + '</div><div class="label">total raised</div></div>';
-    html += '<div><div class="figure">' + fmt(spent) + '</div><div class="label">total spent</div></div>';
-    html += '</div>';
+    var html = '<div class="donors-grid">';
 
-    if (financeType === 'MCEA') {
-        html += '<p class="finance-type-note">This candidate participates in Maine\'s Clean Election Act public financing program.</p>';
-    }
+    // Contributions card
+    html += '<div class="donor-block" style="background:' + tint + ';">';
+    html += '<div class="donor-block-header"><span class="donor-block-name" style="color:' + partyColor + ';">' + me.name;
+    if (financeType === 'MCEA') html += ' <span class="mcea-badge">MCEA</span>';
+    html += '</span><span class="donor-block-total">' + fmt(raised) + ' total</span></div>';
 
     var myDonors = topDonors.filter(function(r) { return (r.candidate || '').toLowerCase() === name; });
-    var myPayees = topPayees.filter(function(r) { return (r.candidate || '').toLowerCase() === name; });
-
-    if (myDonors.length || myPayees.length) {
-        html += '<div class="donors-grid">';
-        if (myDonors.length) {
-            html += '<div class="donor-block"><div class="donor-block-title">Top Contributors</div>';
-            var rank = 0;
-            myDonors.forEach(function(d) {
-                if ((d.entity || '').toLowerCase() === name) return;
-                rank++;
-                html += '<div class="d-row"><span class="d-rank">' + rank + '</span><span class="d-name">' + d.entity + '</span><span class="d-amt">' + fmt(d.total_contributed) + '</span></div>';
-            });
-            html += '</div>';
-        }
-        if (myPayees.length) {
-            html += '<div class="donor-block"><div class="donor-block-title">Top Expenditures</div>';
-            myPayees.forEach(function(d, i) {
-                html += '<div class="d-row"><span class="d-rank">' + (i + 1) + '</span><span class="d-name">' + d.entity + '</span><span class="d-amt">' + fmt(d.total_paid) + '</span></div>';
-            });
-            html += '</div>';
-        }
+    if (myDonors.length) {
+        html += '<div style="font-size:0.65em;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#19345B;padding:8px 8px 4px;">Top Donors</div>';
+        html += '<div style="max-height:220px;overflow-y:auto;">';
+        myDonors.forEach(function(d) {
+            if ((d.entity || '').toLowerCase() === name) return;
+            html += '<div class="d-row"><span class="d-name">' + d.entity + '</span><span class="d-amt">' + fmt(d.total_contributed) + '</span></div>';
+        });
         html += '</div>';
     }
+    html += '</div>';
 
+    // Expenditures card
+    html += '<div class="donor-block" style="background:' + tint + ';">';
+    html += '<div class="donor-block-header"><span class="donor-block-name" style="color:' + partyColor + ';">' + me.name + '</span>';
+    html += '<span class="donor-block-total">' + fmt(spent) + ' spent</span></div>';
+
+    var myPayees = topPayees.filter(function(r) { return (r.candidate || '').toLowerCase() === name; });
+    if (myPayees.length) {
+        html += '<div style="font-size:0.65em;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#19345B;padding:8px 8px 4px;">Top Expenditures</div>';
+        html += '<div style="max-height:220px;overflow-y:auto;">';
+        myPayees.forEach(function(d) {
+            html += '<div class="d-row"><span class="d-name">' + d.entity + '</span><span class="d-amt">' + fmt(d.total_paid) + '</span></div>';
+        });
+        html += '</div>';
+    }
+    html += '</div>';
+
+    html += '</div>';
     $('finance-summary').innerHTML = html;
 }
 
