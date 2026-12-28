@@ -107,7 +107,7 @@
         .profile-contact .sep { color: var(--text-muted); margin: 0 8px; }
 
         /* ── BIO ── */
-        .bio-text { font-size: 0.88em; line-height: 1.65; margin-top: 10px; color: var(--text-muted); }
+        .bio-text { font-size: 0.88em; line-height: 1.65; margin-top: 10px; color: #000; }
 
         /* ── VOTER REGISTRATION ── */
         .voter-reg-wrap { margin-top: 14px; }
@@ -673,12 +673,32 @@ function renderCommittees(me, profile) {
         }
 
         var html = '<p style="font-size:0.85em;font-style:italic;margin-bottom:12px;">Click the committee\'s icon or name to learn more about the work of the committee.</p>';
-        ['joint_standing', 'house_standing', 'senate_standing', 'secondary'].forEach(function(t) {
-            if (groups[t] && groups[t].length) {
-                html += '<div class="committee-col-header">' + sectionLabels[t] + '</div>';
-                html += renderGroup(groups[t]);
-            }
-        });
+
+        var hasJoint = groups.joint_standing && groups.joint_standing.length;
+        var standingTypes = ['house_standing', 'senate_standing', 'secondary'];
+        var hasStanding = standingTypes.some(function(t) { return groups[t] && groups[t].length; });
+
+        if (hasJoint && hasStanding) {
+            html += '<div class="committee-columns">';
+            html += '<div>';
+            html += '<div class="committee-col-header">' + sectionLabels.joint_standing + '</div>';
+            html += renderGroup(groups.joint_standing);
+            html += '</div><div>';
+            standingTypes.forEach(function(t) {
+                if (groups[t] && groups[t].length) {
+                    html += '<div class="committee-col-header">' + sectionLabels[t] + '</div>';
+                    html += renderGroup(groups[t]);
+                }
+            });
+            html += '</div></div>';
+        } else {
+            ['joint_standing', 'house_standing', 'senate_standing', 'secondary'].forEach(function(t) {
+                if (groups[t] && groups[t].length) {
+                    html += '<div class="committee-col-header">' + sectionLabels[t] + '</div>';
+                    html += renderGroup(groups[t]);
+                }
+            });
+        }
 
         el.innerHTML = html;
     }).catch(function() {

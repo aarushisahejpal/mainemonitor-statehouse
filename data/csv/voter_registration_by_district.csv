@@ -454,7 +454,7 @@ Senate,23,Chebeague Island,192,13,0,68,85,358
 Senate,23,Freeport,3135,145,27,1248,2079,6634
 Senate,23,Harpswell,1625,109,11,1063,1339,4147
 Senate,23,Pownal,469,52,2,364,440,1327
-Senate,23,Yarmouth,966,34,6,394,523,1923
+Senate,23,Yarmouth (partially),966,34,6,394,523,1923
 Senate,24,Arrowsic,206,10,0,54,111,381
 Senate,24,Bath,2653,202,33,1110,1727,5725
 Senate,24,Bowdoin,445,67,7,739,779,2037
@@ -471,21 +471,20 @@ Senate,25,Falmouth,4434,127,29,2232,2879,9701
 Senate,25,Gray,1691,192,49,1922,2090,5944
 Senate,25,Long Island,90,8,0,37,69,204
 Senate,25,North Yarmouth,1332,100,5,876,974,3287
-Senate,25,Yarmouth,2437,166,17,805,1355,4780
+Senate,25,Yarmouth (partially),2437,166,17,805,1355,4780
 Senate,26,Casco,684,128,17,834,860,2523
 Senate,26,Frye Island,15,2,0,15,22,54
 Senate,26,Raymond,1025,116,22,1148,1158,3469
-Senate,26,Westbrook,3248,261,30,1592,2318,7449
+Senate,26,Westbrook (partially),3248,261,30,1592,2318,7449
 Senate,26,Windham,3921,413,65,3959,4036,12394
-Senate,27,Portland,11576,614,97,2466,5237,19990
-Senate,27,Westbrook,1865,160,28,751,1356,4160
-Senate,28,Cranberry Isles,0,0,0,0,0,0
-Senate,28,Portland,15411,786,207,1775,6278,24457
+Senate,27,Portland (partially),11576,614,97,2466,5237,19990
+Senate,27,Westbrook (partially),1865,160,28,751,1356,4160
+Senate,28,Portland (partially),15411,786,207,1775,6278,24457
 Senate,29,Cape Elizabeth,4074,106,6,1228,1974,7388
-Senate,29,Scarborough,652,20,3,258,387,1320
+Senate,29,Scarborough (partially),652,20,3,258,387,1320
 Senate,29,South Portland,9093,562,82,2514,4954,17205
 Senate,30,Gorham,4498,384,49,3562,3860,12353
-Senate,30,Scarborough,5899,345,49,3864,5129,15286
+Senate,30,Scarborough (partially),5899,345,49,3864,5129,15286
 Senate,31,Buxton,1579,185,28,2025,1765,5582
 Senate,31,Old Orchard Beach,2625,142,44,1602,2263,6676
 Senate,31,Saco,5701,411,72,3142,4311,13637
@@ -686,20 +685,20 @@ House,18,Passadumkeag,40,12,2,131,75,260
 House,19,Eddington,330,76,14,692,429,1541
 House,19,Holden,579,103,14,921,646,2263
 House,19,Orrington,666,145,16,1160,790,2777
-House,20,Brewer,1648,206,38,2012,1545,5449
-House,21,Bangor,1965,123,39,1177,1526,4830
-House,22,Bangor,1513,131,54,1196,1391,4285
-House,23,Bangor,2097,150,43,1620,1827,5737
-House,24,Bangor,847,69,24,622,671,2233
-House,24,Brewer,52,11,1,62,42,168
-House,24,Orono,825,48,15,337,454,1679
+House,20,Brewer (partially),1648,206,38,2012,1545,5449
+House,21,Bangor (partially),1965,123,39,1177,1526,4830
+House,22,Bangor (partially),1513,131,54,1196,1391,4285
+House,23,Bangor (partially),2097,150,43,1620,1827,5737
+House,24,Bangor (partially),847,69,24,622,671,2233
+House,24,Brewer (partially),52,11,1,62,42,168
+House,24,Orono (partially),825,48,15,337,454,1679
 House,24,Veazie,445,44,11,386,365,1251
-House,25,Orono,1853,203,50,682,1539,4327
+House,25,Orono (partially),1853,203,50,682,1539,4327
 House,26,Bradley,279,47,18,379,279,1002
 House,26,Old Town,1661,176,116,1168,1392,4513
 House,26,Penobscot Nation Voting District,195,16,9,26,92,338
 House,27,Alton,136,23,11,234,158,562
-House,27,Bradford,78,23,7,299,212,619
+House,27,Bradford (partially),78,23,7,299,212,619
 House,27,Corinth,268,48,4,930,461,1711
 House,27,Hudson,186,36,4,416,302,944
 House,27,Milford,613,88,36,674,604,2015
@@ -739,7 +738,7 @@ House,31,Dover-Foxcroft,581,92,11,1154,794,2632
 House,31,Lake View Plt,27,4,0,76,42,149
 House,31,Medford,31,6,2,90,69,198
 House,31,Milo,322,58,10,539,472,1401
-House,32,Bradford,34,4,0,64,44,146
+House,32,Bradford (partially),34,4,0,64,44,146
 House,32,Charleston,113,14,3,451,250,831
 House,32,Dexter,465,87,15,943,616,2126
 House,32,Exeter,109,8,2,297,184,600
@@ -754,17 +753,16 @@ House,34,Glenburn,692,112,17,1257,944,3022
 House,34,Kenduskeag,151,37,3,396,257,844
 House,34,Levant,301,76,6,965,551,1899
 House,35,Carmel,318,67,13,922,610,1930
-House,35,Cranberry Isles,0,0,0,0,0,0
 House,35,Hermon,946,113,20,1962,1312,4353
 House,36,Hampden,1581,174,55,2053,1558,5421
 House,36,Newburgh,250,32,11,450,371,1114
-House,37,Frankfort,88,13,7,164,163,435
+House,37,Frankfort (partially),88,13,7,164,163,435
 House,37,Prospect,109,16,0,188,176,489
 House,37,Searsport,577,63,10,596,609,1855
 House,37,Stockton Springs,374,23,6,421,427,1251
 House,37,Winterport,653,135,24,976,749,2537
 House,38,Brooks,160,35,2,280,193,670
-House,38,Frankfort,58,14,3,112,127,314
+House,38,Frankfort (partially),58,14,3,112,127,314
 House,38,Jackson,94,18,2,146,127,387
 House,38,Knox,93,23,1,233,172,522
 House,38,Monroe,240,42,3,200,175,660
@@ -786,10 +784,10 @@ House,41,Camden,2288,110,12,608,1086,4104
 House,41,Rockport,1269,63,10,588,831,2761
 House,42,Matinicus Isle Plt,21,1,0,7,25,54
 House,42,North Haven,182,5,1,41,97,326
-House,42,Owls Head,325,19,1,292,307,944
+House,42,Owls Head (partially),325,19,1,292,307,944
 House,42,Rockland,1935,90,25,909,1417,4376
 House,43,Cushing,289,40,2,410,386,1127
-House,43,Owls Head,93,4,1,81,78,257
+House,43,Owls Head (partially),93,4,1,81,78,257
 House,43,Saint George,806,49,7,501,642,2005
 House,43,South Thomaston,417,24,6,323,398,1168
 House,43,Thomaston,694,76,9,511,561,1851
@@ -821,8 +819,8 @@ House,49,Phippsburg,602,54,11,570,557,1794
 House,49,West Bath,519,59,7,452,515,1552
 House,49,Woolwich,754,105,10,826,722,2417
 House,50,Bath,2653,202,33,1110,1727,5725
-House,51,Topsham,2568,170,20,1537,2113,6408
-House,52,Bowdoin,299,44,3,490,535,1371
+House,51,Topsham (partially),2568,170,20,1537,2113,6408
+House,52,Bowdoin (partially),299,44,3,490,535,1371
 House,52,Bowdoinham,794,64,13,648,714,2233
 House,52,Richmond,627,145,24,823,697,2316
 House,53,Chelsea,422,72,8,657,558,1717
@@ -830,7 +828,7 @@ House,53,Dresden,359,51,14,453,414,1291
 House,53,Pittston,461,76,12,818,631,1998
 House,53,Randolph,331,59,4,410,315,1119
 House,54,Farmingdale,616,80,19,642,575,1932
-House,54,Gardiner,1278,215,14,1073,1013,3593
+House,54,Gardiner (partially),1278,215,14,1073,1013,3593
 House,55,Hallowell,1052,57,11,369,477,1966
 House,55,Manchester,497,60,3,685,536,1781
 House,55,West Gardiner,629,119,19,1043,824,2634
@@ -845,9 +843,9 @@ House,58,Mount Vernon,398,65,9,446,388,1306
 House,58,New Sharon,244,49,6,412,353,1064
 House,58,Rome,239,34,4,261,255,793
 House,58,Vienna,134,34,2,123,165,458
-House,59,Augusta,1906,204,33,1621,1655,5419
-House,60,Augusta,1872,199,47,1713,1635,5466
-House,61,Sidney,692,111,15,1347,937,3102
+House,59,Augusta (partially),1906,204,33,1621,1655,5419
+House,60,Augusta (partially),1872,199,47,1713,1635,5466
+House,61,Sidney (partially),692,111,15,1347,937,3102
 House,61,Vassalboro,767,155,23,1051,871,2867
 House,62,China,710,71,12,1111,893,2797
 House,62,Palermo,248,73,7,487,334,1149
@@ -855,13 +853,13 @@ House,62,Somerville,78,24,2,159,130,393
 House,62,Windsor,330,73,14,739,520,1676
 House,63,Albion,260,42,8,627,408,1345
 House,63,Freedom,161,27,2,161,164,515
-House,63,Winslow,1170,128,25,1523,1298,4144
-House,64,Waterville,1801,74,31,734,1228,3868
-House,64,Winslow,313,24,3,249,307,896
-House,65,Waterville,1741,146,45,1119,1363,4414
+House,63,Winslow (partially),1170,128,25,1523,1298,4144
+House,64,Waterville (partially),1801,74,31,734,1228,3868
+House,64,Winslow (partially),313,24,3,249,307,896
+House,65,Waterville (partially),1741,146,45,1119,1363,4414
 House,66,Mercer,125,24,4,200,178,531
 House,66,Oakland,1044,107,17,1469,1322,3959
-House,66,Sidney,41,14,0,86,72,213
+House,66,Sidney (partially),41,14,0,86,72,213
 House,66,Smithfield,166,21,1,274,233,695
 House,66,Starks,102,16,2,149,171,440
 House,67,Benton,358,67,5,757,504,1691
@@ -923,12 +921,12 @@ House,74,Wilton,650,82,9,880,768,2389
 House,75,Chesterville,194,47,1,349,312,903
 House,75,Farmington,1351,157,19,1428,1319,4274
 House,76,Jay,925,82,15,928,847,2797
-House,76,Livermore,344,53,12,496,314,1219
+House,76,Livermore (partially),344,53,12,496,314,1219
 House,76,Livermore Falls,370,66,15,597,539,1587
 House,77,Canton,121,27,7,252,187,594
 House,77,Dixfield,253,84,6,528,537,1408
 House,77,Hartford,171,44,1,334,248,798
-House,77,Livermore,72,9,2,131,67,281
+House,77,Livermore (partially),72,9,2,131,67,281
 House,77,Mexico,401,52,8,395,512,1368
 House,77,Peru,222,38,6,321,360,947
 House,78,Bethel,593,45,8,533,784,1963
@@ -962,113 +960,113 @@ House,83,Harrison,461,77,11,656,628,1833
 House,84,Baldwin,211,43,3,531,333,1121
 House,84,Naples,681,75,20,1096,959,2831
 House,84,Sebago,365,69,6,568,424,1432
-House,84,Standish,251,45,3,374,290,963
-House,85,Standish,1586,282,28,2131,1702,5729
+House,84,Standish (partially),251,45,3,374,290,963
+House,85,Standish (partially),1586,282,28,2131,1702,5729
 House,86,Casco,684,128,17,834,860,2523
 House,86,Frye Island,15,2,0,15,22,54
-House,86,Poland,61,15,2,89,79,246
+House,86,Poland (partially),61,15,2,89,79,246
 House,86,Raymond,1025,116,22,1148,1158,3469
 House,87,Mechanic Falls,451,105,22,689,611,1878
-House,87,Poland,945,171,13,1270,1110,3509
-House,88,Auburn,1684,237,72,1816,1884,5693
-House,89,Auburn,1236,178,140,889,1220,3663
-House,90,Auburn,1423,157,64,1086,1317,4047
+House,87,Poland (partially),945,171,13,1270,1110,3509
+House,88,Auburn (partially),1684,237,72,1816,1884,5693
+House,89,Auburn (partially),1236,178,140,889,1220,3663
+House,90,Auburn (partially),1423,157,64,1086,1317,4047
 House,90,Minot,436,113,23,782,607,1961
 House,91,Leeds,353,73,9,613,480,1528
 House,91,Turner,858,130,39,1646,1240,3913
 House,91,Wayne,352,13,1,271,297,934
 House,92,Greene,612,152,36,1124,928,2852
 House,92,Sabattus,810,139,42,1282,967,3240
-House,93,Lewiston,2082,167,121,970,1537,4877
-House,94,Lewiston,1556,169,200,1080,1329,4334
-House,95,Lewiston,1464,159,221,989,1137,3970
-House,96,Lewiston,1876,255,108,1700,1661,5600
-House,97,Lisbon,1265,141,49,1750,1712,4917
-House,98,Bowdoin,146,23,4,249,244,666
+House,93,Lewiston (partially),2082,167,121,970,1537,4877
+House,94,Lewiston (partially),1556,169,200,1080,1329,4334
+House,95,Lewiston (partially),1464,159,221,989,1137,3970
+House,96,Lewiston (partially),1876,255,108,1700,1661,5600
+House,97,Lisbon (partially),1265,141,49,1750,1712,4917
+House,98,Bowdoin (partially),146,23,4,249,244,666
 House,98,Durham,901,156,20,1015,1072,3164
-House,98,Lisbon,201,21,6,232,236,696
+House,98,Lisbon (partially),201,21,6,232,236,696
 House,98,Pownal,469,52,2,364,440,1327
-House,98,Topsham,201,17,7,170,246,641
-House,99,Brunswick,907,78,9,666,766,2426
+House,98,Topsham (partially),201,17,7,170,246,641
+House,99,Brunswick (partially),907,78,9,666,766,2426
 House,99,Harpswell,1625,109,11,1063,1339,4147
-House,100,Brunswick,3567,155,20,931,2029,6702
-House,101,Brunswick,3437,205,12,1290,1989,6933
+House,100,Brunswick (partially),3567,155,20,931,2029,6702
+House,101,Brunswick (partially),3437,205,12,1290,1989,6933
 House,102,Freeport,3135,145,27,1248,2079,6634
 House,103,Yarmouth,3403,200,23,1199,1878,6703
-House,104,Gray,637,81,16,835,890,2459
+House,104,Gray (partially),637,81,16,835,890,2459
 House,104,New Gloucester,1107,220,34,1330,1286,3977
-House,105,Gray,1054,111,33,1087,1200,3485
+House,105,Gray (partially),1054,111,33,1087,1200,3485
 House,105,North Yarmouth,1332,100,5,876,974,3287
-House,106,Windham,1963,198,29,2059,2096,6345
-House,107,Windham,1958,215,36,1900,1940,6049
+House,106,Windham (partially),1963,198,29,2059,2096,6345
+House,107,Windham (partially),1958,215,36,1900,1940,6049
 House,108,Gorham,2006,189,22,1714,1904,5835
 House,109,Gorham,2492,195,27,1848,1956,6518
 House,110,Chebeague Island,192,13,0,68,85,358
 House,110,Cumberland,2830,113,16,1540,2030,6529
 House,110,Long Island,90,8,0,37,69,204
-House,111,Falmouth,3315,102,28,1722,2165,7332
-House,112,Falmouth,1119,25,1,510,714,2369
-House,112,Portland,2120,133,13,698,1144,4108
-House,113,Portland,2987,197,34,803,1558,5579
-House,114,Portland,2994,175,31,694,1454,5348
-House,115,Portland,4014,175,33,520,1526,6268
-House,116,Portland,3844,163,33,486,1422,5948
-House,117,Portland,3493,170,48,263,1287,5261
-House,118,Portland,2950,188,69,297,1438,4942
-House,119,Portland,4585,199,43,480,1686,6993
-House,120,South Portland,2385,193,29,875,1675,5157
-House,121,Cape Elizabeth,86,2,0,40,53,181
-House,121,South Portland,3124,206,28,969,1717,6044
-House,122,South Portland,3584,163,25,670,1562,6004
-House,123,Cape Elizabeth,3988,104,6,1188,1921,7207
-House,124,Scarborough,2864,137,15,1541,2104,6661
-House,125,Scarborough,2759,154,26,1715,2357,7011
-House,126,Saco,730,77,13,584,711,2115
-House,126,Scarborough,928,74,11,866,1055,2934
-House,126,Westbrook,327,32,3,209,266,837
-House,127,Westbrook,2297,184,29,867,1574,4951
-House,128,Westbrook,2489,205,26,1267,1834,5821
-House,129,Saco,2486,159,32,1185,1794,5656
-House,130,Saco,2485,175,27,1373,1806,5866
+House,111,Falmouth (partially),3315,102,28,1722,2165,7332
+House,112,Falmouth (partially),1119,25,1,510,714,2369
+House,112,Portland (partially),2120,133,13,698,1144,4108
+House,113,Portland (partially),2987,197,34,803,1558,5579
+House,114,Portland (partially),2994,175,31,694,1454,5348
+House,115,Portland (partially),4014,175,33,520,1526,6268
+House,116,Portland (partially),3844,163,33,486,1422,5948
+House,117,Portland (partially),3493,170,48,263,1287,5261
+House,118,Portland (partially),2950,188,69,297,1438,4942
+House,119,Portland (partially),4585,199,43,480,1686,6993
+House,120,South Portland (partially),2385,193,29,875,1675,5157
+House,121,Cape Elizabeth (partially),86,2,0,40,53,181
+House,121,South Portland (partially),3124,206,28,969,1717,6044
+House,122,South Portland (partially),3584,163,25,670,1562,6004
+House,123,Cape Elizabeth (partially),3988,104,6,1188,1921,7207
+House,124,Scarborough (partially),2864,137,15,1541,2104,6661
+House,125,Scarborough (partially),2759,154,26,1715,2357,7011
+House,126,Saco (partially),730,77,13,584,711,2115
+House,126,Scarborough (partially),928,74,11,866,1055,2934
+House,126,Westbrook (partially),327,32,3,209,266,837
+House,127,Westbrook (partially),2297,184,29,867,1574,4951
+House,128,Westbrook (partially),2489,205,26,1267,1834,5821
+House,129,Saco (partially),2486,159,32,1185,1794,5656
+House,130,Saco (partially),2485,175,27,1373,1806,5866
 House,131,Old Orchard Beach,2625,142,44,1602,2263,6676
-House,132,Biddeford,2310,165,71,843,1482,4871
-House,133,Biddeford,2607,191,33,1240,1644,5715
-House,134,Biddeford,893,54,13,375,573,1908
-House,134,Kennebunk,673,21,7,430,664,1795
+House,132,Biddeford (partially),2310,165,71,843,1482,4871
+House,133,Biddeford (partially),2607,191,33,1240,1644,5715
+House,134,Biddeford (partially),893,54,13,375,573,1908
+House,134,Kennebunk (partially),673,21,7,430,664,1795
 House,134,Kennebunkport,1238,64,11,834,896,3043
-House,135,Kennebunk,2816,126,19,1569,2810,7340
+House,135,Kennebunk (partially),2816,126,19,1569,2810,7340
 House,136,Alfred,596,58,10,734,802,2200
-House,136,Lyman,396,46,9,543,472,1466
-House,136,Waterboro,633,104,8,1043,829,2617
-House,137,Buxton,1283,141,21,1560,1302,4307
-House,137,Hollis,513,89,9,726,665,2002
-House,138,Buxton,296,44,7,465,463,1275
+House,136,Lyman (partially),396,46,9,543,472,1466
+House,136,Waterboro (partially),633,104,8,1043,829,2617
+House,137,Buxton (partially),1283,141,21,1560,1302,4307
+House,137,Hollis (partially),513,89,9,726,665,2002
+House,138,Buxton (partially),296,44,7,465,463,1275
 House,138,Cornish,282,52,5,370,321,1030
-House,138,Hollis,311,47,4,503,409,1274
+House,138,Hollis (partially),311,47,4,503,409,1274
 House,138,Limington,591,151,15,1005,829,2591
 House,139,Limerick,509,78,14,732,929,2262
 House,139,Parsonsfield,321,39,7,446,469,1282
-House,139,Waterboro,625,108,10,870,812,2425
+House,139,Waterboro (partially),625,108,10,870,812,2425
 House,140,Arundel,988,77,12,948,1082,3107
 House,140,Dayton,377,41,8,564,570,1560
-House,140,Lyman,457,65,12,670,637,1841
+House,140,Lyman (partially),457,65,12,670,637,1841
 House,141,Newfield,226,59,7,437,394,1123
-House,141,Sanford,760,78,8,791,960,2597
+House,141,Sanford (partially),760,78,8,791,960,2597
 House,141,Shapleigh,476,101,14,787,688,2066
-House,142,Sanford,1371,161,44,1220,1646,4442
-House,143,Sanford,1514,160,46,1589,1940,5249
+House,142,Sanford (partially),1371,161,44,1220,1646,4442
+House,143,Sanford (partially),1514,160,46,1589,1940,5249
 House,144,Acton,476,87,10,746,624,1943
 House,144,Lebanon,764,182,14,1479,1649,4088
-House,145,Wells,2358,134,17,2073,2891,7473
+House,145,Wells (partially),2358,134,17,2073,2891,7473
 House,146,Ogunquit,574,38,1,234,363,1210
-House,146,Wells,571,20,3,393,679,1666
-House,146,York,1458,79,8,942,1388,3875
-House,147,York,2649,131,19,1468,2269,6536
+House,146,Wells (partially),571,20,3,393,679,1666
+House,146,York (partially),1458,79,8,942,1388,3875
+House,147,York (partially),2649,131,19,1468,2269,6536
 House,148,Berwick,1436,115,26,1532,2112,5221
-House,148,North Berwick,310,35,4,407,418,1174
-House,149,North Berwick,675,78,11,737,877,2378
-House,149,South Berwick,1667,117,12,978,1329,4103
+House,148,North Berwick (partially),310,35,4,407,418,1174
+House,149,North Berwick (partially),675,78,11,737,877,2378
+House,149,South Berwick (partially),1667,117,12,978,1329,4103
 House,150,Eliot,1912,100,20,1287,1727,5046
-House,150,Kittery,225,15,1,123,227,591
-House,150,South Berwick,414,24,4,253,381,1076
-House,151,Kittery,3114,139,28,1251,2073,6605
+House,150,Kittery (partially),225,15,1,123,227,591
+House,150,South Berwick (partially),414,24,4,253,381,1076
+House,151,Kittery (partially),3114,139,28,1251,2073,6605
