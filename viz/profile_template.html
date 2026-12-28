@@ -626,11 +626,12 @@ function renderCommittees(me, profile) {
 
         var iconMap = {};
         var slugMap = {};
+        var typeMap = {};
         commRows.forEach(function(r) {
-            if (r.type === 'joint_standing') {
-                if (r.icon_file) iconMap[r.committee.toLowerCase()] = r.icon_file;
-                if (r.slug) slugMap[r.committee.toLowerCase()] = r.slug;
-            }
+            var key = r.committee.toLowerCase();
+            if (r.icon_file) iconMap[key] = r.icon_file;
+            if (r.slug) slugMap[key] = r.slug;
+            if (r.type) typeMap[key] = r.type;
         });
 
         var myName = me.name.trim();
@@ -648,29 +649,46 @@ function renderCommittees(me, profile) {
             return;
         }
 
-        var joint = [];
+        var groups = { joint_standing: [], house_standing: [], senate_standing: [], secondary: [] };
         myAssignments.forEach(function(a) {
             var role = a.role === 'Chair' ? ' (Chair)' : a.role === 'Ranking Member' ? ' (Ranking Member)' : '';
-            joint.push({ name: a.committee, role: role });
+            var t = typeMap[a.committee.toLowerCase()] || 'joint_standing';
+            if (!groups[t]) groups[t] = [];
+            groups[t].push({ name: a.committee, role: role });
         });
 
+        var sectionLabels = {
+            joint_standing: 'Joint Standing Committees',
+            house_standing: 'House Standing Committees',
+            senate_standing: 'Senate Standing Committees',
+            secondary: 'Other Committees'
+        };
+
+        function renderGroup(items) {
+            return '<div class="joint-row">' + items.map(function(c) {
+                var icon = iconMap[c.name.toLowerCase()];
+                var slug = slugMap[c.name.toLowerCase()];
+                var link = slug ? 'https://www.themainemonitor.org' + slug + '/' : '';
+                var iconHtml = icon
+                    ? (link
+                        ? '<a href="' + link + '" target="_blank" rel="noopener"><img class="committee-icon" src="../assets/committee-icons/' + icon + '.png" alt="" onerror="this.style.display=\'none\'"></a>'
+                        : '<img class="committee-icon" src="../assets/committee-icons/' + icon + '.png" alt="" onerror="this.style.display=\'none\'">')
+                    : '';
+                var nameHtml = link
+                    ? '<a href="' + link + '" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;border-bottom:1px solid var(--border);">' + c.name + '</a>'
+                    : c.name;
+                var label = nameHtml + (c.role ? '<br><span style="font-size:0.85em;font-weight:600;color:var(--heading);">' + c.role + '</span>' : '');
+                return '<div class="committee-item">' + iconHtml + '<span class="committee-name">' + label + '</span></div>';
+            }).join('') + '</div>';
+        }
+
         var html = '<p style="font-size:0.85em;font-style:italic;margin-bottom:12px;">Click the committee\'s icon or name to learn more about the work of the committee.</p>';
-        html += '<div class="committee-col-header">Joint Standing Committees</div>';
-        html += '<div class="joint-row">' + joint.map(function(c) {
-            var icon = iconMap[c.name.toLowerCase()];
-            var slug = slugMap[c.name.toLowerCase()];
-            var link = slug ? 'https://www.themainemonitor.org' + slug + '/' : '';
-            var iconHtml = icon
-                ? (link
-                    ? '<a href="' + link + '" target="_blank" rel="noopener"><img class="committee-icon" src="../assets/committee-icons/' + icon + '.png" alt="" onerror="this.style.display=\'none\'"></a>'
-                    : '<img class="committee-icon" src="../assets/committee-icons/' + icon + '.png" alt="" onerror="this.style.display=\'none\'">')
-                : '';
-            var nameHtml = link
-                ? '<a href="' + link + '" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;border-bottom:1px solid var(--border);">' + c.name + '</a>'
-                : c.name;
-            var label = nameHtml + (c.role ? '<br><span style="font-size:0.85em;font-weight:600;color:var(--heading);">' + c.role + '</span>' : '');
-            return '<div class="committee-item">' + iconHtml + '<span class="committee-name">' + label + '</span></div>';
-        }).join('') + '</div>';
+        ['joint_standing', 'house_standing', 'senate_standing', 'secondary'].forEach(function(t) {
+            if (groups[t] && groups[t].length) {
+                html += '<div class="committee-col-header">' + sectionLabels[t] + '</div>';
+                html += renderGroup(groups[t]);
+            }
+        });
 
         el.innerHTML = html;
     }).catch(function() {
