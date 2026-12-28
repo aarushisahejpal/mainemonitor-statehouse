@@ -107,8 +107,7 @@
         .profile-contact .sep { color: var(--text-muted); margin: 0 8px; }
 
         /* ── BIO ── */
-        .bio-text { font-size: 0.9em; line-height: 1.65; }
-        .bio-text + .section-note { margin-top: 8px; }
+        .bio-text { font-size: 0.88em; line-height: 1.65; margin-top: 10px; color: var(--text-muted); }
 
         /* ── VOTER REGISTRATION ── */
         .voter-reg-wrap { margin-top: 14px; }
@@ -378,6 +377,7 @@
             <div class="profile-subtitle" id="lawmaker-subtitle"></div>
             <div id="leadership-role" style="display:none"></div>
             <div class="profile-contact" id="contact-line"></div>
+            <p class="bio-text" id="bio-text" style="display:none"></p>
         </div>
     </div>
 
@@ -387,15 +387,6 @@
     </div>
     <div class="committee-list" id="committees">
         <span class="committee-pending">Pending — 133rd session starts January 2027</span>
-    </div>
-
-    <!-- BIO -->
-    <div class="ribbon-header-wrapper" id="bio-wrapper" style="display:none">
-        <div class="ribbon-main"><h2 class="ribbon-text">Bio</h2></div>
-    </div>
-    <div id="bio-section" style="display:none">
-        <p class="bio-text" id="bio-text"></p>
-        <p class="section-note">This bio has been compiled from party websites, candidate websites and the Maine Legislature.</p>
     </div>
 
     <!-- VOTER REGISTRATION -->
@@ -471,8 +462,8 @@
 
     <!-- ACTION LINKS -->
     <div class="action-row">
-        <a href="https://www.themainemonitor.org/statehouse-hub/" rel="noopener">Return to the State House Hub landing page --&gt;</a>
-        <a href="https://www.themainemonitor.org/guides-to-government/" rel="noopener">Visit The Monitor's Guides to Government hub --&gt;</a>
+        <a href="https://themainemonitor.org/maine-legislature/" rel="noopener">Return to the State House Hub landing page &rarr;</a>
+        <a href="https://www.themainemonitor.org/guides-to-government/" rel="noopener">Visit The Monitor's Guides to Government hub &rarr;</a>
     </div>
 
     <footer class="page-footer">
@@ -618,9 +609,9 @@ function renderHeader(me, profile, leader) {
 function renderBio(me, profile, myBio) {
     var bio = (myBio && myBio.bio) || (profile && profile.bio);
     if (!bio || !bio.trim()) return;
-    $('bio-wrapper').style.display = '';
-    $('bio-section').style.display = '';
-    $('bio-text').textContent = bio;
+    var el = $('bio-text');
+    el.textContent = bio;
+    el.style.display = 'block';
 }
 
 function renderCommittees(me, profile) {
