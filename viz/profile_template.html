@@ -629,9 +629,10 @@ function renderCommittees(me, profile) {
         var typeMap = {};
         commRows.forEach(function(r) {
             var key = r.committee.toLowerCase();
+            var chamberKey = key + '|' + (r.chamber || '').toLowerCase();
             if (r.icon_file) iconMap[key] = r.icon_file;
-            if (r.slug) slugMap[key] = r.slug;
-            if (r.type) typeMap[key] = r.type;
+            if (r.slug) { slugMap[key] = r.slug; slugMap[chamberKey] = r.slug; }
+            if (r.type) { typeMap[chamberKey] = r.type; if (!typeMap[key]) typeMap[key] = r.type; }
         });
 
         var myName = me.name.trim();
@@ -652,7 +653,8 @@ function renderCommittees(me, profile) {
         var groups = { joint_standing: [], house_standing: [], senate_standing: [], secondary: [] };
         myAssignments.forEach(function(a) {
             var role = a.role === 'Chair' ? ' (Chair)' : a.role === 'Ranking Member' ? ' (Ranking Member)' : '';
-            var t = typeMap[a.committee.toLowerCase()] || 'joint_standing';
+            var chamberKey = a.committee.toLowerCase() + '|' + CHAMBER.toLowerCase();
+            var t = typeMap[chamberKey] || typeMap[a.committee.toLowerCase()] || 'joint_standing';
             if (!groups[t]) groups[t] = [];
             groups[t].push({ name: a.committee, role: role });
         });
