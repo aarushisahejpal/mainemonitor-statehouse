@@ -538,7 +538,6 @@ async function init() {
         };
     });
 
-    setupAutocomplete();
     loadBillsWidget();
     renderCommittees();
     renderDirectory('Senate');
@@ -547,109 +546,6 @@ async function init() {
         renderDirectory(currentTab);
     });
 
-    var preselect = urlParams.get('town');
-    if (preselect) {
-        var match = allTowns.find(function(t) { return t.toLowerCase() === preselect.toLowerCase(); });
-        if (match) {
-            $('town-input').value = match;
-            showResults(match);
-        }
-    }
-}
-
-function setupAutocomplete() {
-    var input = $('town-input');
-    var list = $('ac-list');
-    var activeIdx = -1;
-    var shown = [];
-
-    input.addEventListener('input', function() {
-        var q = this.value.trim().toLowerCase();
-        list.style.display = 'none';
-        activeIdx = -1;
-        if (q.length < 2) return;
-
-        shown = allTowns.filter(function(t) {
-            return t.toLowerCase().indexOf(q) !== -1;
-        }).slice(0, 15);
-
-        if (shown.length === 0) return;
-
-        var startsWith = shown.filter(function(t) { return t.toLowerCase().indexOf(q) === 0; });
-        var rest = shown.filter(function(t) { return t.toLowerCase().indexOf(q) !== 0; });
-        shown = startsWith.concat(rest);
-
-        list.innerHTML = shown.map(function(t, i) {
-            return '<div data-idx="' + i + '">' + t + '</div>';
-        }).join('');
-        list.style.display = 'block';
-
-        list.querySelectorAll('div').forEach(function(el) {
-            el.addEventListener('mousedown', function(e) {
-                e.preventDefault();
-                input.value = this.textContent;
-                list.style.display = 'none';
-                showResults(this.textContent);
-            });
-        });
-    });
-
-    input.addEventListener('keydown', function(e) {
-        var items = list.querySelectorAll('div');
-        if (!items.length || list.style.display === 'none') return;
-
-        if (e.key === 'ArrowDown') {
-            e.preventDefault();
-            activeIdx = Math.min(activeIdx + 1, items.length - 1);
-            items.forEach(function(el, i) { el.classList.toggle('ac-active', i === activeIdx); });
-        } else if (e.key === 'ArrowUp') {
-            e.preventDefault();
-            activeIdx = Math.max(activeIdx - 1, 0);
-            items.forEach(function(el, i) { el.classList.toggle('ac-active', i === activeIdx); });
-        } else if (e.key === 'Enter') {
-            e.preventDefault();
-            if (activeIdx >= 0 && activeIdx < shown.length) {
-                input.value = shown[activeIdx];
-                list.style.display = 'none';
-                showResults(shown[activeIdx]);
-            }
-        }
-    });
-
-    input.addEventListener('blur', function() {
-        setTimeout(function() { list.style.display = 'none'; }, 150);
-    });
-}
-
-function showResults(town) {
-    var d = townToDistricts[town];
-    if (!d) return;
-
-    var wrapper = $('results');
-    var grid = $('results-grid');
-    wrapper.style.display = 'block';
-    $('results-label').textContent = 'Lawmakers representing ' + town + ':';
-
-    var cards = [];
-    d.senate.forEach(function(dist) {
-        var lm = allCrosswalk.find(function(c) { return c.chamber === 'Senate' && parseInt(c.district) === dist; });
-        cards.push(makeCard(lm, 'Senate', dist));
-    });
-    d.house.forEach(function(dist) {
-        var lm = allCrosswalk.find(function(c) { return c.chamber === 'House' && parseInt(c.district) === dist; });
-        cards.push(makeCard(lm, 'House', dist));
-    });
-
-    grid.innerHTML = cards.join('');
-
-    var total = d.senate.length + d.house.length;
-    var note = $('multi-note');
-    if (d.house.length > 1) {
-        note.style.display = 'block';
-        note.textContent = town + ' spans ' + d.house.length + ' House districts. If you\'re not sure which is yours, check with your town clerk.';
-    } else {
-        note.style.display = 'none';
-    }
 }
 
 function makeCard(lm, chamber, dist) {
