@@ -360,6 +360,7 @@
     <!-- PROFILE HEADER -->
     <div class="profile-header" id="profile-header">
         <img id="photo" class="profile-photo" style="display:none" alt="">
+        <div id="photo-placeholder" class="profile-photo" style="display:none;background:var(--rule);border-radius:10px;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;font-size:0.75em;color:var(--text-muted);width:140px;height:170px;"><span>Photo not<br>provided</span></div>
         <div class="profile-info">
             <h1 class="profile-name" id="lawmaker-name">Loading...</h1>
             <div class="profile-subtitle" id="lawmaker-subtitle"></div>
@@ -575,7 +576,9 @@ function renderHeader(me, profile, leader) {
         img.src = photoUrl;
         img.alt = me.name;
         img.style.display = 'block';
-        img.onerror = function() { img.style.display = 'none'; };
+        img.onerror = function() { img.style.display = 'none'; $('photo-placeholder').style.display = 'flex'; };
+    } else {
+        $('photo-placeholder').style.display = 'flex';
     }
 
     var email = profile && profile.email;
