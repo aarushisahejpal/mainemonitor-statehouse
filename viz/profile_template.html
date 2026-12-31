@@ -442,11 +442,13 @@
         <div id="finance-summary"></div>
     </div>
 
-    <!-- FINANCIAL DISCLOSURES -->
+    <!-- FINANCIAL DISCLOSURES — hidden until post-launch -->
+    <!--
     <div class="ribbon-header-wrapper">
         <div class="ribbon-main"><h2 class="ribbon-text">Financial Disclosures</h2></div>
     </div>
     <p class="section-note">Disclosure filings will be available when the 133rd Legislature is seated.</p>
+    -->
 
     <!-- ACTION LINKS -->
     <div class="action-row">
@@ -716,7 +718,7 @@ async function loadVoterReg() {
 
     var towns = townData.filter(function(r) {
         return r.chamber === CHAMBER && parseInt(r.district) === DISTRICT;
-    }).sort(function(a, b) { return parseInt(b.total || 0) - parseInt(a.total || 0); });
+    }).sort(function(a, b) { return (a.town || '').localeCompare(b.town || ''); });
 
     if (!summary || towns.length === 0) return;
 
@@ -856,9 +858,69 @@ async function loadVotes(me) {
     var rcMap = {};
     rollcalls.forEach(function(rc) { rcMap[rc.paper + '-' + rc.chamber + '-' + rc.number] = rc; });
 
+    function plainEnglishMotion(raw) {
+        if (!raw) return '';
+        var m = raw.trim();
+        var upper = m.toUpperCase();
+        if (upper === 'ACC MAJ OTP AS AMENDED REP' || upper === 'ACC MAJ OTP-AM REPORT' || upper === 'ACC OF OTP-AM REPORT' || upper === 'ACC OTP-AM REPORT' || upper === 'ACCEPTANCE OF THE OTP-AM REPORT' || upper === 'ACC MAJ OTP-AM REP')
+            return 'Accept Majority Ought to Pass as Amended Report';
+        if (upper === 'ACC MAJ OUGHT NOT TO PASS REP')
+            return 'Accept Majority Ought Not to Pass Report';
+        if (upper === 'ACC MAJ OUGHT TO PASS REP')
+            return 'Accept Majority Ought to Pass Report';
+        if (upper === 'ACC MIN OTP AS AMENDED REP')
+            return 'Accept Minority Ought to Pass as Amended Report';
+        if (upper === 'ACC MIN OUGHT NOT TO PASS REP')
+            return 'Accept Minority Ought Not to Pass Report';
+        if (upper === 'ACC MAJORITY REPORT')
+            return 'Accept Majority Report';
+        if (upper === 'ACC OUGHT TO PASS AS AMEND REP')
+            return 'Accept Ought to Pass as Amended Report';
+        if (/^ACC REP(?:ORT)?\s*["']?A["']?\s*OTP-AM/i.test(m) || /^ACC REPORT\s*["']?A["']?\s*OTP/i.test(m) || /^REPORT\s*["']?A["']?\s*OTP/i.test(m))
+            return 'Accept Report "A" Ought to Pass as Amended';
+        if (/^ACC REPORT\s*["']?A["']?\s*OUGHT TO PASS/i.test(m))
+            return 'Accept Report "A" Ought to Pass';
+        if (/^ACC REPORT\s*["']?A["']?\s*ONTP/i.test(m))
+            return 'Accept Report "A" Ought Not to Pass';
+        if (/^ACC REPORT\s*["']?B["']?\s*OTP/i.test(m))
+            return 'Accept Report "B" Ought to Pass';
+        if (/^ACC REPORT\s*["']?B["']?\s*ONTP/i.test(m))
+            return 'Accept Report "B" Ought Not to Pass';
+        if (/^ACC REPORT\s*["']?C["']?\s*OTP/i.test(m))
+            return 'Accept Report "C" Ought to Pass as Amended';
+        if (/^ACC\s+(MAJ\s+)?OTP-AM\s+BY\s+CA/i.test(m) || /^AC\s+OTP-AM\s+BY\s+CA/i.test(m) || /^ACC\s+OTP-AM\s+BY\s+CA/i.test(m))
+            return 'Accept Ought to Pass as Amended';
+        if (/^ACC\s+MIN\s+OTP-AM\s+BY\s+CA/i.test(m) || /^ACC\s+MIN\s+REPORT\s+OTP-AM/i.test(m))
+            return 'Accept Minority Ought to Pass as Amended';
+        if (/^ADOPT\s+[A-Z]{2,3}-?\d+/i.test(m))
+            return 'Adopt Amendment';
+        if (/^INDEF\s+PP/i.test(m))
+            return 'Indefinitely Postpone';
+        if (/^HA\s*["']?A["']?\s+BE\s+INDEF\s+PP/i.test(m))
+            return 'Indefinitely Postpone Amendment';
+        if (/^RECON\s+OF\s+MAJ/i.test(m))
+            return 'Reconsider Majority Report';
+        if (/^DISPENSE\s+THE\s+READING/i.test(m))
+            return 'Dispense with the Reading';
+        if (/^SUSPEND(SION OF)?\s+HOUSE\s+RULE/i.test(m))
+            return 'Suspend House Rule';
+        if (upper === 'ENACTMENT' || upper === 'FINAL ENACTMENT')
+            return 'Enactment';
+        if (upper === 'ENACTMENT - EMER')
+            return 'Enactment (Emergency)';
+        if (upper === 'ENACTMENT - BOND ISSUE')
+            return 'Enactment (Bond Issue)';
+        if (upper === 'ENACTMENT - MANDATE')
+            return 'Enactment (Mandate)';
+        if (upper === 'RECONSIDERATION-VETO')
+            return 'Reconsider Veto';
+        var titleCase = m.replace(/\w\S*/g, function(t) { return t.charAt(0).toUpperCase() + t.substr(1).toLowerCase(); });
+        return titleCase;
+    }
+
     allVoteRows = myVotes.map(function(v) {
         var rc = rcMap[v.paper + '-' + v.rc_chamber + '-' + v.rc_number] || {};
-        return { date: v.rc_date, ld: v.ld, paper: v.paper, motion: rc.motion || '', outcome: rc.outcome || '', vote: v.vote };
+        return { date: v.rc_date, ld: v.ld, paper: v.paper, motion: plainEnglishMotion(rc.motion), outcome: rc.outcome || '', vote: v.vote };
     }).sort(function(a, b) { return (b.date || '').localeCompare(a.date || ''); });
 
     var vAbbrev = CHAMBER === 'Senate' ? 'Sen.' : 'Rep.';
