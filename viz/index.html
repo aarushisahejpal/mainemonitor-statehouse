@@ -435,10 +435,9 @@
     <div class="ribbon-header-wrapper">
         <div class="ribbon-main"><h2 class="ribbon-text">Find Your Lawmaker</h2></div>
     </div>
-    <p style="font-size: 0.88em; color: var(--text-muted); margin-bottom: 14px; text-align: center;">
-        Enter your address to find your state senator and representative.
-    </p>
-    <iframe id="district-search-frame" src="district-search/" style="width:100%;border:none;min-height:500px;overflow:hidden;" loading="lazy"></iframe>
+    <div style="width:100%;max-width:1080px;margin:0 auto;overflow:hidden;">
+        <iframe id="mm-district-search" src="district-search/" title="Find your Maine lawmakers by address" loading="lazy" scrolling="no" frameborder="0" style="width:100%;border:none;display:block;height:500px;transition:height 0.2s ease;"></iframe>
+    </div>
 
     <!-- BILLS FILED -->
     <div class="ribbon-header-wrapper">
@@ -777,6 +776,13 @@ function renderDirectory(chamber) {
 }
 
 init();
+
+window.addEventListener("message", function(e) {
+    if (e.data && e.data.type === "mm-district-search:height") {
+        var f = document.getElementById("mm-district-search");
+        if (f) f.style.setProperty("height", e.data.height + "px", "important");
+    }
+});
 </script>
 </body>
 </html>
