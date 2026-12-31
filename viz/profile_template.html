@@ -1001,9 +1001,10 @@ async function loadFinance(me) {
 
     // Contributions card
     html += '<div class="donor-block" style="background:' + tint + ';">';
+    html += '<div style="font-size:0.65em;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:' + partyColor + ';padding:0 0 6px;">Contributions</div>';
     html += '<div class="donor-block-header"><span class="donor-block-name" style="color:' + partyColor + ';">' + me.name;
     if (financeType === 'MCEA') html += ' <span class="mcea-badge">MCEA</span>';
-    html += '</span><span class="donor-block-total">' + fmt(raised) + ' total</span></div>';
+    html += '</span><span class="donor-block-total">' + fmt(raised) + ' raised</span></div>';
 
     var myDonors = topDonors.filter(function(r) { return (r.candidate || '').toLowerCase() === name; });
     if (myDonors.length) {
@@ -1019,6 +1020,7 @@ async function loadFinance(me) {
 
     // Expenditures card
     html += '<div class="donor-block" style="background:' + tint + ';">';
+    html += '<div style="font-size:0.65em;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:' + partyColor + ';padding:0 0 6px;">Expenditures</div>';
     html += '<div class="donor-block-header"><span class="donor-block-name" style="color:' + partyColor + ';">' + me.name + '</span>';
     html += '<span class="donor-block-total">' + fmt(spent) + ' spent</span></div>';
 

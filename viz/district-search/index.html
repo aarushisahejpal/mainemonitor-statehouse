@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>District Search — The Maine Monitor</title>
+
+<!-- Set the color scheme before paint (mirrors the finance pages): ?theme= wins,
+     otherwise follow the OS. Avoids a flash of light mode. -->
+<script>
+  (function(){
+    var p = new URLSearchParams(location.search).get('theme');
+    var dark = p === 'dark' ? true : p === 'light' ? false
+             : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.setAttribute('data-scheme', dark ? 'dark' : 'light');
+  })();
+</script>
+
+<!-- Brand fonts: Inter (body) + Lora (headlines) — same as the campaign-finance pages -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<!-- Leaflet (map) -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<!-- Turf (point-in-polygon + union/difference for the Maine mask) -->
+<script src="https://unpkg.com/@turf/turf@7/turf.min.js"></script>
+
+<style>
+  :root {
+    --blue: #2c6fbb;      /* Democrat */
+    --red: #c0392b;       /* Republican */
+    --gray: #6b6b6b;      /* Unenrolled */
+    --purple: #8e44ad;    /* Independent */
+    --accent: #8989f1;    /* Maine Monitor periwinkle */
+    --accent-dark: #6b6bd9;
+    --mm-orange: #F15A29; /* Maine Monitor orange — section rules on the finance pages */
+    --navy: #19345B;      /* Section-header ink on the finance pages */
+    --text: #1a1a1a;
+    --text-secondary: #4a4a4a;   /* darker grays — legible for older readers */
+    --text-muted: #6e6e6e;
+    --border: #e5e5e5;
+    --bg: #fff;                  /* page background */
+    --surface: #fff;             /* input + dropdown surface */
+    --bg-hover: #fafafc;
+    --bg-card: #f9f9fb;
+    --office-tint: rgba(240,90,41,.07);   /* faint wash on the office shown on the map */
+  }
+
+  /* Dark mode: mirrors the finance pages (data-scheme set by the JS below,
+     from ?theme= or the OS preference). Headers flip navy → light blue. */
+  :root[data-scheme="dark"] {
+    --accent-dark: #9a9af0;
+    --navy: #9fc5e8;
+    --text: #e0e0e0;
+    --text-secondary: #b3b3b3;
+    --text-muted: #9a9a9a;
+    --border: #333;
+    --bg: #1c1c1c;
+    --surface: #1e1e1e;
+    --bg-hover: #2a2a2a;
+    --bg-card: #1e1e1e;
+    --office-tint: rgba(240,90,41,.14);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* Larger base type for an older readership — every rem below scales off this. */
+  html { font-size: 17px; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 20px 80px; }
+
+  /* ── SEARCH ── */
+  /* No page header — this embeds on themainemonitor.org, which supplies its own. */
+  /* A short instruction sits above the bar; the page opens as just these two. */
+  .intro { max-width: 540px; margin: 60px auto 22px; text-align: center; }
+  .search-intro {
+    font-size: 1.2rem; line-height: 1.45; color: var(--text-secondary);
+    text-wrap: balance;
+  }
+  /* One rounded pill: ink border, icon button flush to the field. */
+  .search-wrap { position: relative; max-width: 620px; margin: 0 auto; }
+  .search { display: flex; align-items: stretch; }
+
+  /* Autocomplete dropdown, anchored under the pill. */
+  #suggestions {
+    position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 1200;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    box-shadow: 0 10px 28px rgba(0,0,0,.12); overflow: hidden; display: none;
+    text-align: left;
+  }
+  #suggestions.open { display: block; }
+  .sugg {
+    padding: 12px 18px; font-size: 0.98rem; line-height: 1.35; color: var(--text);
+    cursor: pointer; border-bottom: 1px solid var(--border);
+  }
+  .sugg:last-child { border-bottom: 0; }
+  .sugg:hover, .sugg.active { background: var(--bg-hover); }
+  #address {
+    flex: 1 1 auto; min-width: 0; min-height: 52px;
+    padding: 12px 22px; font-size: 1rem; font-family: inherit;
+    color: var(--text); background: var(--surface);
+    border: 2px solid var(--text); border-right: 0;
+    border-radius: 28px 0 0 28px;
+    transition: background .12s;
+  }
+  #address::placeholder { color: var(--text-muted); }
+  #address:focus { outline: 0; background: var(--bg-hover); }
+  #lookup {
+    flex: 0 0 auto; width: 60px; min-height: 52px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--bg); background: var(--text); border: 2px solid var(--text);
+    border-radius: 0 28px 28px 0; cursor: pointer;
+    transition: opacity .12s;
+  }
+  #lookup:hover { opacity: .9; }
+  #lookup:disabled { opacity: .6; cursor: default; }
+
+  /* Page footer: data-source note + partnership credit, under one thin rule.
+     Understated, matching the finance pages' footer voice. */
+  .pagefoot {
+    max-width: 620px; margin: 44px auto 0; padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .sources { font-size: 0.8rem; line-height: 1.7; color: var(--text); }
+  .credit { font-size: 0.8rem; line-height: 1.7; color: var(--text); }
+  .sources + .credit { margin-top: 12px; }
+  .pagefoot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  #lookup .icon-search { width: 22px; height: 22px; display: block; }
+  #lookup .spinner {
+    display: none; width: 18px; height: 18px; border-radius: 50%;
+    border: 2px solid rgba(128,128,128,.35); border-top-color: currentColor;
+    animation: spin .6s linear infinite;
+  }
+  #lookup.is-loading .icon-search { display: none; }
+  #lookup.is-loading .spinner { display: block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── LEDE: the answer, written as a sentence ── */
+  /* Nothing but the search bar shows until a lookup succeeds. */
+  #result_box { display: none; margin: 30px auto 0; max-width: 900px; text-align: center; }
+  #results { display: none; }
+  .lede-addr {
+    font-size: 0.76rem; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  /* Districts on one headerless, borderless line, generously spaced */
+  .dist-line {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 1.25rem; line-height: 1.5; margin-top: 10px;
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 8px 40px;
+  }
+  .dist-item { white-space: nowrap; font-weight: 700; color: var(--text); }
+  /* Not-found: quiet and plain, not an alarming red error box. */
+  .notice { max-width: 520px; margin: 0 auto; text-align: center; }
+  .notice-lead { font-size: 1.05rem; color: var(--text); }
+  .notice-hint { margin-top: 4px; font-size: 0.9rem; color: var(--text-muted); text-wrap: balance; }
+
+  /* ── STACKED: candidate list on top, map underneath (both desktop + mobile) ── */
+  .page-flex {
+    display: flex; flex-direction: column; gap: 32px; margin-top: 36px;
+  }
+  .map-col, .rep-col { width: 100%; min-width: 0; }
+  /* The list is a two-up grid of section cards on desktop; sections flow
+     row-major, so DOM order sets the pairs (see renderRepresentatives). */
+  #rep_box {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 18px; align-items: stretch; margin-top: 14px;   /* equal-height cards per row → even gaps */
+  }
+  /* No base tiles — plain background behind the districts/counties. */
+  #map { height: 540px; width: 100%; border-radius: 4px; border: 1px solid var(--border); background: #e9e9ef; }
+  :root[data-scheme="dark"] #map { background: #141414; }
+  .leaflet-container { font: inherit; }
+  /* Keep keyboard focus visible; only suppress the mouse-click ring. */
+  :focus:not(:focus-visible) { outline: none; }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--accent-dark); outline-offset: 2px;
+  }
+  /* Bigger zoom buttons — easier targets on touch and for older readers */
+  .leaflet-control-zoom a {
+    width: 38px !important; height: 38px !important;
+    line-height: 38px !important; font-size: 20px !important;
+  }
+  /* Dark-mode Leaflet chrome (controls + attribution) */
+  :root[data-scheme="dark"] .leaflet-control-zoom a {
+    background: #2a2a2a; color: #e0e0e0; border-color: #444;
+  }
+  :root[data-scheme="dark"] .leaflet-control-zoom a:hover { background: #333; }
+  :root[data-scheme="dark"] .leaflet-control-attribution {
+    background: rgba(28,28,28,.8) !important; color: #9a9a9a !important;
+  }
+  :root[data-scheme="dark"] .leaflet-control-attribution a { color: #9fc5e8 !important; }
+
+  /* Editorial tabs above the map — replaces the default Leaflet layer widget */
+  .map-tabs {
+    display: flex; gap: 24px;
+    border-bottom: 1px solid var(--border); margin-bottom: 12px;
+  }
+  .map-tabs button {
+    background: none; border: none; cursor: pointer; font-family: inherit;
+    font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.3px;
+    color: var(--text-muted); padding: 6px 2px 12px;
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+    transition: color .12s, border-color .12s;
+  }
+  .map-tabs button:hover { color: var(--text); }
+  .map-tabs button.active { color: var(--text); border-bottom-color: var(--accent); }
+
+  /* Section header — Lora + fading rule, matching the finance pages */
+  .ribbon { display: flex; align-items: baseline; gap: 14px; margin-bottom: 2px; }
+  .ribbon-text {
+    font-family: 'Lora', serif; font-size: 1.65rem; font-weight: 700;
+    color: var(--navy); line-height: 1.2; white-space: nowrap;
+  }
+  .ribbon::after {
+    content: ''; flex: 1; height: 2px;
+    background: linear-gradient(to right, var(--mm-orange), transparent); margin-top: 4px;
+  }
+
+  /* ── REPRESENTATIVES: each office is its own clearly-bounded section card ── */
+  /* George's font flip: the office/race is the serif heading; names go sans. */
+  .rep-kicker {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 1.05rem; font-weight: 700; text-transform: none; letter-spacing: 0;
+    color: var(--navy); margin: 6px 0 6px;
+  }
+  .rep-hint { color: var(--text-muted); font-size: 0.9rem; padding: 22px 2px; }
+  /* Each office's candidates are one card, so a reader scrolling sees exactly
+     where a section starts and ends. */
+  .rep-group {
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 18px 12px; background: var(--bg);
+  }
+  /* One row rhythm everywhere; no trailing hairline against a card's / office's
+     bottom padding. */
+  .rep-group .rep-row:last-child,
+  .county-race .rep-row:last-child { border-bottom: 0; }
+  .rep-row {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
+    padding: 10px 2px; border-bottom: 1px solid var(--border);
+    text-decoration: none; color: inherit;
+  }
+  .rep-name {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1rem; font-weight: 600; line-height: 1.3;
+  }
+  /* Name + party badge share a flex line so the circle centers to the name. */
+  .rep-headline { display: flex; align-items: center; gap: 8px; }
+  /* Party badge: a filled circle holding the party letter (D/R/I/U). */
+  .rep-party {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 1.4rem; height: 1.4rem; border-radius: 50%;
+    font-size: 0.78rem; font-weight: 700; line-height: 1;
+    color: #fff; background: var(--gray); flex: 0 0 auto;
+  }
+  /* Small status tag to the right of the party badge ("Write-in", "Dropped
+     out"). Muted, regular weight — a label, not emphasis. */
+  .rep-writein, .rep-tag {
+    font-size: 0.74rem; font-weight: 400; color: var(--text-muted);
+    white-space: nowrap; flex: 0 0 auto;
+  }
+  /* County box holds several offices. Each office is a compact block: an
+     uppercase sub-label (same language as the section kickers) over tight
+     candidate rows, with a hairline between offices so the many races in a
+     county read as an orderly list rather than a wall of text. */
+  .county-race { padding-top: 10px; margin-top: 10px; border-top: 1px solid var(--border); }
+  .county-race:first-child { padding-top: 2px; margin-top: 2px; border-top: 0; }
+  .county-office {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 0.95rem; font-weight: 700; text-transform: none; letter-spacing: 0;
+    color: var(--text); margin: 0 0 4px;
+  }
+  /* Race header carries the one voter-guide link: label left, link right. */
+  .rep-kicker-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
+  .race-link {
+    font-size: 0.8rem; font-weight: 600; color: var(--accent-dark);
+    text-transform: none; letter-spacing: 0; white-space: nowrap; flex: 0 0 auto;
+    text-decoration: underline; text-underline-offset: 3px;  /* reads as a link, even on touch */
+  }
+  .rep-row.is-empty .rep-name { color: var(--text-muted); font-weight: 400; font-style: italic; }
+
+  @media (max-width: 820px) {
+    #rep_box { grid-template-columns: 1fr; }   /* one section per row on phones */
+    #map { height: 380px; }
+    .lede-districts { font-size: 1.15rem; }
+    .map-tabs { gap: 16px; }
+    .rep-row { flex-wrap: wrap; row-gap: 4px; }
+    /* Stack the office label over its Voter-guide link so the district number
+       stays whole on small phones (George's iPhone SE catch). */
+    .rep-kicker-row { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 3px; }
+    /* Let the section heading shrink/wrap so it never overflows a narrow phone. */
+    .ribbon-text { font-size: 1.3rem; white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="intro">
+    <p class="search-intro">Type in your address to find who represents you.</p>
+  </div>
+
+  <div class="search-wrap">
+    <div class="search">
+      <input type="text" id="address" placeholder="123 Main St, Portland, ME 04101"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             enterkeyhint="search" role="combobox" aria-autocomplete="list"
+             aria-expanded="false" aria-controls="suggestions" />
+      <button id="lookup" aria-label="Search">
+        <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/>
+        </svg>
+        <span class="spinner" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div id="suggestions" role="listbox" aria-label="Address suggestions"></div>
+  </div>
+
+  <div id="result_box"></div>
+
+  <div class="page-flex" id="results">
+    <div class="rep-col">
+      <!-- Heading language pending Kate/Stephanie approval — placeholder for now. -->
+      <div class="ribbon"><span class="ribbon-text">Your Lawmakers</span></div>
+      <div id="rep_box"></div>
+    </div>
+    <div class="map-col">
+      <div class="map-tabs" id="map_tabs">
+        <button data-layer="congressional" class="active">U.S. House</button>
+        <button data-layer="state_senate">State Senate</button>
+        <button data-layer="state_house">State House</button>
+        <button data-layer="county">County</button>
+      </div>
+      <div id="map"></div>
+    </div>
+  </div>
+
+  <footer class="pagefoot">
+    <p class="sources">District boundaries sourced from the Maine GeoLibrary, based on the redistricting that followed the 2020 Census: <a href="https://maine.hub.arcgis.com/datasets/0e4a31b61b714ba08a3e9b3c2b752d77_3" target="_blank" rel="noopener">U.S. House</a>, <a href="https://maine.hub.arcgis.com/datasets/maine::maine-voting-districts-2021-state-senate" target="_blank" rel="noopener">State Senate</a> and <a href="https://maine.hub.arcgis.com/datasets/maine::maine-voting-districts-2021-state-house" target="_blank" rel="noopener">State House</a>, plus <a href="https://mainegeolibrary-maine.hub.arcgis.com/datasets/0d9bf16c70294d31a54de55b6d012b57_0" target="_blank" rel="noopener">county commissioner districts</a> (with <a href="https://www.arcgis.com/home/item.html?id=ffc9f8a54a4c4240ac89bc63781d7b95" target="_blank" rel="noopener">Franklin County’s 2024 update</a>). County boundaries are from the <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html" target="_blank" rel="noopener">U.S. Census Bureau</a>. Addresses are based on streets registered with <a href="https://www.openstreetmap.org" target="_blank" rel="noopener">OpenStreetMap</a>.</p>
+    <p class="credit">Developed in partnership with Ela Jalil and Aarushi Sahejpal of the Investigative Reporting Workshop, a nonprofit newsroom based at American University.</p>
+  </footer>
+
+</div>
+
+<script>
+// ─────────────────────────────────────────────────────────────────────────────
+// VERSION A — Voter Guide. Rep rows link out to the voter-guide pages.
+// Version B (Statehouse hub) is a fork: point RESULT_LINK at the state-house
+// pages and change RESULT_ACTION_LABEL. Nothing else needs to change.
+// ─────────────────────────────────────────────────────────────────────────────
+const RESULT_ACTION_LABEL = "Voter guide →";
+
+// Where each rep row links. Each function receives (district, rep) and returns a
+// URL, or null for "no page yet" (row renders plain, non-clickable).
+//
+// Version A → the Maine Monitor voter-guide (election) pages, per district.
+// Version B swaps these for the state-house district pages:
+//   state_senate → MM + "maine-state-senate-district-" + d + "/"
+//   state_house  → MM + "maine-state-house-district-"  + d + "/"
+const MM = "https://themainemonitor.org/";
+const RESULT_LINK = {
+  governor:      (d, r) => MM + "governor-elections/",                  // statewide race
+  us_senate:     (d, r) => MM + "us-senate-elections/",                 // statewide race
+  congressional: (d, r) => d === "1" ? MM + "1st-congressional-elections/"
+                         : d === "2" ? MM + "2nd-congressional-elections/" : null,
+  state_senate:  (d, r) => MM + "senate-district-" + d + "-elections/",
+  state_house:   (d, r) => MM + "house-district-"  + d + "-elections/",
+  county:        (name)  => MM + String(name).toLowerCase().replace(/ /g, "-") + "-voter-guide/",
+};
+
+// Party code → display label + brand color (matches the finance pages).
+const PARTY = {
+  D: { label: "Democrat",    abbr: "D",  color: "var(--blue)" },
+  R: { label: "Republican",  abbr: "R",  color: "var(--red)" },
+  I: { label: "Independent", abbr: "I",  color: "var(--gray)" },
+  U: { label: "Unenrolled",  abbr: "U",  color: "var(--gray)" },
+};
+
+// ── Config: the boundary layers ─────────────────────────────────────────────
+// `field` is the GeoJSON property that names each area — a district number for
+// the voting layers, the county name for the county layer.
+const DISTRICT_FIELD = "DISTRICT";                       // default field for the voting layers
+const LAYERS = [
+  { key:"congressional", file:"Maine_Voting_Districts_2021_US_Congress.geojson",
+    field:"DISTRICT", label:"U.S. House District", border:"#2471a3" },
+  { key:"state_senate", file:"Maine_Voting_Districts_2021_State_Senate.geojson",
+    field:"DISTRICT", label:"State Senate District", border:"#6c3483" },
+  { key:"state_house", file:"Maine_Voting_Districts_2021_House.geojson",
+    field:"DISTRICT", label:"State House District", border:"#a04000" },
+  { key:"county", file:"Maine_Counties.geojson",
+    field:"NAME", label:"County", border:"#3e6b4f", isName:true },
+];
+
+const HIGHLIGHT_FILL = "#D04416";      // deeper Maine Monitor orange — neutral, non-partisan
+const HIGHLIGHT_BORDER = "#9c320d";
+const DEFAULT_FILL = "#d9d9d9";
+
+// ── Map setup ────────────────────────────────────────────────────────────────
+// No third-party base tiles: districts/counties sit on a plain background (no
+// tile attribution, nothing loaded from CARTO). We still add ONE tile layer —
+// a transparent 1×1 tile — because Leaflet expects a base layer to initialise
+// its projection cleanly; a truly layerless map throws during fitBounds.
+// zoomSnap 0.25 lets fitBounds pick a fractional zoom, so Maine fills the frame.
+// scrollWheelZoom off: scrolling the article past the embed must not zoom the
+// map. On phones, one-finger drag is off too (so the map can't hijack page
+// scrolling) — pinch-zoom and the +/- buttons still work.
+const map = L.map("map", { minZoom: 6, zoomSnap: 0.25, scrollWheelZoom: false,
+  attributionControl: false }).setView([45.25, -69.0], 6);
+if (L.Browser.mobile) map.dragging.disable();
+
+// data-scheme (set in <head> from ?theme= or the OS) drives the mask/marker colors.
+let isDark = document.documentElement.getAttribute("data-scheme") === "dark";
+const BLANK_TILE = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+const basemapLayer = L.tileLayer(BLANK_TILE, { maxZoom: 30 }).addTo(map);
+
+let marker = null;
+let maskLayer = null;
+let maineOutlineLayer = null;
+let maineBoundary = null;
+let maineBounds = null;
+let activeLayerKey = "congressional";
+const drawn = {};
+const highlighted = {};
+const geojsonCache = {};
+
+async function loadGeojson(file) {
+  if (geojsonCache[file]) return geojsonCache[file];
+  const resp = await fetch(file);
+  if (!resp.ok) throw new Error("Could not load " + file);
+  geojsonCache[file] = await resp.json();
+  return geojsonCache[file];
+}
+
+// Current officeholders, keyed by (layer, district). Loaded once at startup.
+let REPS = null;
+const repsReady = fetch("reps.json")
+  .then(r => r.ok ? r.json() : Promise.reject(new Error("reps.json " + r.status)))
+  .then(j => { REPS = j; })
+  .catch(err => { console.error("Could not load reps.json:", err); });
+
+// Gray-mask everything outside Maine and fit the view to the state on load.
+async function initMaineView() {
+  try {
+    const gj = await loadGeojson(LAYERS[0].file);
+    maineBoundary = turf.union(gj);
+    const world = turf.bboxPolygon([-100, 10, -40, 60]);
+    const mask = turf.difference(turf.featureCollection([world, maineBoundary]));
+
+    maskLayer = L.geoJSON(mask, { style: { fillColor: isDark ? "#141414" : "#e9e9ef", fillOpacity: 0.85, stroke: false }, interactive: false }).addTo(map);
+    maineOutlineLayer = L.geoJSON(maineBoundary, { style: { fill: false, color: isDark ? "#555" : "#999", weight: 1.5 }, interactive: false }).addTo(map);
+
+    maineBounds = L.geoJSON(maineBoundary).getBounds();
+    map.fitBounds(maineBounds, { padding: [2,2] });
+    map.setMaxBounds(maineBounds.pad(0.4));
+  } catch (err) {
+    console.error("Could not build Maine mask:", err);
+  }
+}
+initMaineView();
+
+// Address dot: inverts so it stays visible on either basemap.
+function markerStyle(){
+  return { radius: 6, weight: 2,
+    color: isDark ? "#1a1a1a" : "#fff",
+    fillColor: isDark ? "#fff" : "#1a1a1a", fillOpacity: 1 };
+}
+// Live theme switching (only when following the OS, i.e. no explicit ?theme=).
+function applyScheme(dark){
+  isDark = dark;
+  document.documentElement.setAttribute("data-scheme", dark ? "dark" : "light");
+  if (maskLayer) maskLayer.setStyle({ fillColor: dark ? "#141414" : "#e9e9ef" });
+  if (maineOutlineLayer) maineOutlineLayer.setStyle({ color: dark ? "#555" : "#999" });
+  if (marker) marker.setStyle(markerStyle());
+}
+(function(){
+  const q = new URLSearchParams(location.search).get("theme");
+  if (q === "dark" || q === "light") return;   // explicit param wins; don't follow the OS
+  window.matchMedia("(prefers-color-scheme: dark)")
+        .addEventListener("change", e => applyScheme(e.matches));
+})();
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c])); }
+
+function styleFor(cfg, districtValue, highlightValue) {
+  const isHighlighted = highlightValue != null && String(districtValue) === String(highlightValue);
+  if (isHighlighted) {
+    return { fillColor: HIGHLIGHT_FILL, fillOpacity: 0.62, color: HIGHLIGHT_BORDER, weight: 3 };
+  }
+  return { fillColor: DEFAULT_FILL, fillOpacity: 0.25, color: cfg.border, weight: 1 };
+}
+
+function buildLayer(cfg, gj){
+  if (drawn[cfg.key]) return drawn[cfg.key];
+  const field = cfg.field || DISTRICT_FIELD;
+  drawn[cfg.key] = L.geoJSON(gj, {
+    style: f => styleFor(cfg, f.properties[field], highlighted[cfg.key]),
+    onEachFeature: (f, lyr) => {
+      lyr.on("mouseover", () => lyr.setStyle({ weight: 4 }));
+      lyr.on("mouseout", () =>
+        lyr.setStyle(styleFor(cfg, lyr.feature.properties[field], highlighted[cfg.key])));
+    }
+  });
+  return drawn[cfg.key];
+}
+
+function refreshLayerStyle(cfg){
+  const layer = drawn[cfg.key];
+  if (!layer) return;
+  const field = cfg.field || DISTRICT_FIELD;
+  layer.eachLayer(lyr =>
+    lyr.setStyle(styleFor(cfg, lyr.feature.properties[field], highlighted[cfg.key])));
+}
+
+// ── Map tabs: show exactly one district layer at a time ─────────────────────
+async function showLayer(key){
+  activeLayerKey = key;
+  document.querySelectorAll("#map_tabs button[data-layer]").forEach(b =>
+    b.classList.toggle("active", b.dataset.layer === key));
+  const cfg = LAYERS.find(c => c.key === key);
+  const gj = await loadGeojson(cfg.file);
+  buildLayer(cfg, gj);
+  for (const c of LAYERS) {
+    if (drawn[c.key] && c.key !== key && map.hasLayer(drawn[c.key])) map.removeLayer(drawn[c.key]);
+  }
+  if (!map.hasLayer(drawn[key])) drawn[key].addTo(map);
+  if (marker) marker.bringToFront();
+  syncRepHighlight();
+}
+document.querySelectorAll("#map_tabs button[data-layer]").forEach(b =>
+  b.addEventListener("click", () => showLayer(b.dataset.layer).then(frameActiveDistrict)));
+
+// ── Geocode (Nominatim, with a Maine E911 fallback) ─────────────────────────
+// Apartment / unit designators trip up Nominatim (which geocodes to the street,
+// not the unit), so strip them. Handles "Apt 3", "Apt. 3", "Apartment 3",
+// "Unit 5", "Unit #5", "Ste 2", "Suite 2", and a bare "#4B" — common in autofill.
+function stripUnit(s){
+  return s
+    .replace(/,?\s*(?:apt\.?|apartment|unit|ste\.?|suite)\s*#?\s*[\w-]+/gi, "")
+    .replace(/,?\s*#\s*[\w-]+/g, "")
+    .replace(/\s+,/g, ",").replace(/,\s*,/g, ",").replace(/\s{2,}/g, " ").trim();
+}
+
+// A street registered with the state can be missing from OpenStreetMap, or
+// carry a different suffix there ("Bachelder Road" vs "Drive"), so when
+// Nominatim finds nothing we fall back to Maine's authoritative E911 address
+// points. The street suffix is dropped from the match for that reason.
+const E911_URL = "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/Maine_E911_Addresses_Feature/FeatureServer/0/query";
+const STREET_SUFFIX = /\b(rd|road|dr|drive|st|street|ave|avenue|ln|lane|way|ct|court|blvd|boulevard|ter|terrace|pl|place|cir|circle|hwy|highway|pkwy|parkway|loop|trl|trail|ext|extension)\.?\b/ig;
+const sqlEsc = s => String(s).replace(/'/g, "''");
+
+async function geocodeE911(address){
+  const raw = address.replace(/,?\s*\bmaine\b/ig, "").replace(/,?\s*\bME\b/g, "");
+  const zip = (raw.match(/\b(\d{5})\b/) || [])[1] || "";
+  const parts = raw.split(",").map(s => s.trim()).filter(Boolean);
+  const m = (parts[0] || "").match(/^(\d+[A-Za-z]?)\s+(.+)$/);
+  if (!m) return null;                                   // no house number — nothing to match on
+  const street = m[2].replace(STREET_SUFFIX, "").replace(/\s{2,}/g, " ").trim();
+  if (!street) return null;
+  const town = parts[1] ? parts[1].replace(/\b\d{5}\b/g, "").trim() : "";
+  const where = [
+    "ADDNUMFULL='" + sqlEsc(m[1]) + "'",
+    "UPPER(ST_FULLNAME) LIKE '%" + sqlEsc(street.toUpperCase()) + "%'",
+    town ? "UPPER(TOWN)='" + sqlEsc(town.toUpperCase()) + "'" : "",
+    zip  ? "ZIPCODE='" + sqlEsc(zip) + "'" : "",
+  ].filter(Boolean).join(" AND ");
+  try {
+    const resp = await fetch(E911_URL + "?f=json&outSR=4326&returnGeometry=true&resultRecordCount=5"
+      + "&outFields=" + encodeURIComponent("ADDNUMFULL,ST_FULLNAME,TOWN,ZIPCODE")
+      + "&where=" + encodeURIComponent(where));
+    if (!resp.ok) return null;
+    const f = ((await resp.json()).features || [])[0];
+    if (!f || !f.geometry) return null;
+    const a = f.attributes || {};
+    const short = [[a.ADDNUMFULL, a.ST_FULLNAME].filter(Boolean).join(" "), a.TOWN,
+                   ["ME", a.ZIPCODE].filter(Boolean).join(" ")].filter(Boolean).join(", ");
+    return { lat: f.geometry.y, lon: f.geometry.x, display_name: short };
+  } catch (err) { console.error("E911 fallback unavailable:", err); return null; }
+}
+
+async function geocode(address){
+  address = stripUnit(address);
+  if (!/maine|,\s*me\b/i.test(address)) address = address + ", Maine";
+  const url = "https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&addressdetails=1&q="
+            + encodeURIComponent(address);
+  let data = [];
+  try {
+    const resp = await fetch(url, { headers:{ "Accept":"application/json" } });
+    if (resp.ok) data = await resp.json();
+  } catch (err) { console.error("Geocoder unavailable:", err); }
+  if (!data.length) return geocodeE911(address);
+  // Read the answer back as a short "street, town, ME zip" line rather than
+  // Nominatim's full seven-clause display_name.
+  const a = data[0].address || {};
+  const street = [a.house_number, a.road].filter(Boolean).join(" ");
+  const town = a.city || a.town || a.village || a.hamlet || "";
+  const zip = ["ME", a.postcode].filter(Boolean).join(" ");
+  const short = [street, town, zip].filter(Boolean).join(", ");
+  return { lat:+data[0].lat, lon:+data[0].lon,
+           display_name: short || data[0].display_name };
+}
+
+function districtAt(gj, lon, lat, field){
+  field = field || DISTRICT_FIELD;
+  const pt = turf.point([lon, lat]);
+  for (const f of gj.features) {
+    if (turf.booleanPointInPolygon(pt, f)) return String(f.properties[field]);
+  }
+  return null;
+}
+
+// County commissioners are elected by district within each county, so a voter
+// only has the commissioner race for their own district on the ballot.
+// Boundaries: Maine GeoLibrary 2021 commissioner districts, with Franklin
+// County swapped for its 2024 redraw. Only the voter's county is tested.
+const COMMISSIONER_FILE = "Maine_County_Commissioner_Districts.geojson";
+function commissionerDistrictAt(gj, lon, lat, county){
+  const pt = turf.point([lon, lat]);
+  for (const f of gj.features) {
+    if (f.properties.COUNTY === county && turf.booleanPointInPolygon(pt, f)) return String(f.properties.DISTRICT);
+  }
+  return null;
+}
+
+// Bounds of the matched area (of the given layer) so we can frame it.
+function districtBounds(gj, districtValue, field){
+  if (districtValue == null) return null;
+  field = field || DISTRICT_FIELD;
+  const feats = gj.features.filter(f =>
+    String(f.properties[field]) === String(districtValue));
+  if (!feats.length) return null;
+  return L.geoJSON({ type: "FeatureCollection", features: feats }).getBounds();
+}
+
+// Frame the active tab's matched district: fitBounds so a small district fills
+// the view (visible) and a large one sits at a lower zoom (not over-zoomed).
+// maxZoom caps how far we go so a tiny district doesn't imply street precision.
+function frameActiveDistrict(reveal){
+  const cfg = LAYERS.find(l => l.key === activeLayerKey);
+  const gj = cfg && geojsonCache[cfg.file];
+  const b = gj && districtBounds(gj, highlighted[activeLayerKey], cfg && cfg.field);
+  if (!(b && b.isValid())) return;
+  // maxZoom is the cap, not the target: fitBounds only zooms as far as needed to
+  // fit the district, so a large district still sits low while a tiny one is now
+  // allowed to zoom in far enough to be legible (a dot-sized district used to
+  // bottom out at 13 and read as a speck).
+  if (reveal && maineBounds) {
+    map.fitBounds(maineBounds, { animate: false });                        // start wide: all of Maine
+    map.flyToBounds(b, { padding: [30, 30], maxZoom: 15, duration: 1.3 }); // then glide into the district
+  } else {
+    map.fitBounds(b, { padding: [30, 30], maxZoom: 15, animate: true, duration: 0.8 });
+  }
+}
+
+// ── District readout: the districts + county, spaced across one line ─────────
+function renderResult(displayName, values) {
+  const found = LAYERS.filter(c => values[c.key] != null);
+  const body = found.length
+    ? found.map(c => {
+        const v = esc(values[c.key]);
+        // County value already reads "Cumberland County" — don't prefix a label.
+        const text = c.isName ? `<b>${v}</b>` : `${esc(c.label)} <b>${v}</b>`;
+        return `<span class="dist-item">${text}</span>`;
+      }).join("")
+    : `<span class="dist-item">No Maine districts matched this address.</span>`;
+  document.getElementById("result_box").innerHTML = `
+    <div class="lede-addr">${esc(displayName)}</div>
+    <div class="dist-line">${body}</div>`;
+}
+
+function renderNotFound(address){
+  document.getElementById("results").style.display = "none";
+  const box = document.getElementById("result_box");
+  box.style.display = "block";
+  // Pre-fill the contact email with what they typed, so a reader can report a
+  // genuine miss in one click.
+  const mail = "mailto:contact@themainemonitor.org"
+    + "?subject=" + encodeURIComponent("Address lookup issue")
+    + "&body=" + encodeURIComponent("Address entered: " + address);
+  box.innerHTML =
+    `<div class="notice">
+       <p class="notice-lead">We couldn’t find that address.</p>
+       <p class="notice-hint">Please check the spelling of the address. If you live on a new street, please note there may be a delay when new streets are registered and appear in public databases; in that case, please search a nearby address.</p>
+       <p class="notice-hint">If you believe you are seeing this message in error, please email the address you entered to <a href="${esc(mail)}">contact@themainemonitor.org</a>.</p>
+     </div>`;
+}
+
+// ── Representatives: ruled list rows ────────────────────────────────────────
+function repsFor(layer, district){
+  if (!REPS) return [];
+  if (layer === "governor" || layer === "us_senate") return REPS[layer] || [];   // statewide — no district
+  if (district == null) return [];
+  return (REPS[layer] && REPS[layer][String(district)]) || [];
+}
+
+// One candidate row: just name + party badge. The voter-guide link lives once on
+// the race header above (one link per race, not one per candidate), so rows are
+// plain, non-clickable text.
+function repRow(rep){
+  const party = PARTY[rep.party] || { label: rep.party || "Unknown", color: "var(--gray)" };
+  const letter = esc(party.abbr || (rep.party || "?").toUpperCase().slice(0, 1));
+  // Status tags after the party badge: write-ins (rep.writeIn) and candidates
+  // who have dropped out but remain on the printed ballot (rep.droppedOut).
+  const writein = [
+    rep.writeIn ? `<span class="rep-tag">Write-in</span>` : "",
+    rep.droppedOut ? `<span class="rep-tag">Dropped out</span>` : "",
+  ].join("");
+  return `<div class="rep-row"><div><div class="rep-headline"><span class="rep-name">${esc(rep.name)}</span><span class="rep-party" style="background:${party.color}" title="${esc(party.label)}" aria-label="${esc(party.label)}">${letter}</span>${writein}</div></div></div>`;
+}
+
+// One race as its own titled section: a header naming the office (and district)
+// with a single voter-guide link, then everyone running in it — so it reads as
+// who is up against whom. Grouped so the active map tab can highlight the race.
+function raceSection(layer, raceLabel, district, opts){
+  opts = opts || {};
+  const heading = district != null ? `${raceLabel} · District ${district}` : raceLabel;
+  const href = (RESULT_LINK[layer] || (() => null))(district, null);
+  const link = href
+    ? `<a class="race-link" href="${esc(href)}" target="_blank" rel="noopener">${RESULT_ACTION_LABEL}</a>`
+    : "";
+  const reps = repsFor(layer, district);
+  // A placeholder race (e.g. Governor before candidates are entered) shows just
+  // its header + voter-guide link; other empty races flag the gap explicitly.
+  const rows = reps.length
+    ? reps.map(repRow).join("")
+    : (opts.placeholder ? ""
+       : `<div class="rep-row is-empty"><div><span class="rep-name">No candidate listed</span></div></div>`);
+  return `<div class="rep-group" data-office="${esc(layer)}">
+      <div class="rep-kicker rep-kicker-row"><span>${esc(heading)}</span>${link}</div>
+      ${rows}
+    </div>`;
+}
+
+// County: one section per county holding several offices (Sheriff, DA, Judge of
+// Probate, County Commissioner, …); one county voter-guide link covers them all.
+function countySection(countyName, commissionerDistrict){
+  if (!countyName) return "";
+  // Keep only the commissioner race for the voter's own district. If the
+  // district couldn't be resolved, list every seat (each is labeled by district).
+  const all = (REPS.county && REPS.county[countyName]) || [];
+  const races = all.filter(r =>
+    r.office !== "County Commissioner" || commissionerDistrict == null ||
+    String(r.district) === String(commissionerDistrict));
+  // Seats are staggered: if this county has commissioner races but none in the
+  // voter's district, say so rather than leaving them wondering.
+  const offCycle = commissionerDistrict != null &&
+    all.some(r => r.office === "County Commissioner") &&
+    !races.some(r => r.office === "County Commissioner");
+  const offCycleNote = offCycle
+    ? `<div class="county-race"><div class="county-office">County Commissioner · District ${esc(commissionerDistrict)}</div><div class="rep-row is-empty"><div><span class="rep-name">No commissioner race in your district this year</span></div></div></div>`
+    : "";
+  const href = RESULT_LINK.county(countyName);
+  const link = `<a class="race-link" href="${esc(href)}" target="_blank" rel="noopener">${RESULT_ACTION_LABEL}</a>`;
+  const body = races.length
+    ? races.map(r => {
+        const label = r.office + (r.district ? " · District " + r.district : "");
+        return `<div class="county-race"><div class="county-office">${esc(label)}</div>${r.candidates.map(repRow).join("")}</div>`;
+      }).join("") + offCycleNote
+    : `<div class="rep-row is-empty"><div><span class="rep-name">See the county voter guide for candidates</span></div></div>`;
+  return `<div class="rep-group" data-office="county">
+      <div class="rep-kicker rep-kicker-row"><span>County · ${esc(countyName)}</span>${link}</div>
+      ${body}
+    </div>`;
+}
+
+function renderRepresentatives(values){
+  // Order sets the two-up grid (row-major): row1 House|Senate, row2 Gov|US House,
+  // row3 US Senate|County. Governor shows header + link now, candidates later.
+  document.getElementById("rep_box").innerHTML = [
+    raceSection("state_house",   "State House",  values.state_house),
+    raceSection("state_senate",  "State Senate", values.state_senate),
+    raceSection("governor", "Governor", null, { placeholder: true }),
+    raceSection("congressional", "U.S. House",   values.congressional),
+    raceSection("us_senate",     "U.S. Senate",  null),
+    countySection(values.county, values.commissioner),
+  ].join("");
+  syncRepHighlight();
+}
+
+// Highlight the candidate group whose office is showing on the map (the active
+// tab). us_senate has no tab, so it simply never lights up.
+function syncRepHighlight(){
+  document.querySelectorAll("#rep_box .rep-group").forEach(g =>
+    g.classList.toggle("active-office", g.dataset.office === activeLayerKey));
+}
+
+// ── Lookup ──────────────────────────────────────────────────────────────────
+// preGeo: when the user picks an autocomplete suggestion we already have its
+// coordinate, so skip a second geocode and map exactly what they chose.
+async function runLookup(preGeo){
+  const btn = document.getElementById("lookup");
+  const address = document.getElementById("address").value.trim();
+  if (!address) return;
+
+  btn.disabled = true; btn.classList.add("is-loading");
+  try {
+    const geo = preGeo || await geocode(address);
+    if (!geo) { renderNotFound(address); return; }
+
+    const values = {};
+    for (const cfg of LAYERS) {
+      const gj = await loadGeojson(cfg.file);
+      values[cfg.key] = districtAt(gj, geo.lon, geo.lat, cfg.field);
+      highlighted[cfg.key] = values[cfg.key];
+      buildLayer(cfg, gj);
+      refreshLayerStyle(cfg);
+    }
+    // Which commissioner district (within the county) the address falls in.
+    // If this can't load, the county box falls back to listing every seat.
+    values.commissioner = null;
+    if (values.county) {
+      try {
+        values.commissioner = commissionerDistrictAt(await loadGeojson(COMMISSIONER_FILE), geo.lon, geo.lat, values.county);
+      } catch (err) { console.error("Could not load commissioner districts:", err); }
+    }
+    // Reveal the readout + results now, then size the map (it was display:none
+    // until this first successful search, so Leaflet needs invalidateSize).
+    document.getElementById("result_box").style.display = "block";
+    document.getElementById("results").style.display = "flex";
+    map.invalidateSize();
+
+    await showLayer(activeLayerKey);
+    await repsReady;
+    renderResult(geo.display_name, values);
+    renderRepresentatives(values);
+
+    if (marker) map.removeLayer(marker);
+    marker = L.circleMarker([geo.lat, geo.lon], markerStyle()).addTo(map);
+
+    // Reveal: start on all of Maine, then glide into the active tab's district.
+    frameActiveDistrict(true);
+  } catch (err) {
+    document.getElementById("result_box").innerHTML =
+      `<div class="notice"><p class="notice-lead">Something went wrong.</p><p class="notice-hint">${esc(err.message)}</p></div>`;
+  } finally {
+    btn.disabled = false; btn.classList.remove("is-loading");
+  }
+}
+
+// ── Address autocomplete ─────────────────────────────────────────────────────
+// Suggestions come from the same geocoder as the lookup (Nominatim), biased to
+// Maine, so what you pick is exactly what gets mapped — this removes the fuzzy
+// "augusta" vs "20 Myrtle St, Augusta" ambiguity and typos. Debounced, with
+// in-flight requests aborted, to stay light on the geocoder.
+const addressEl = document.getElementById("address");
+const suggBox = document.getElementById("suggestions");
+const MAINE_VIEWBOX = "-71.15,42.9,-66.85,47.5";   // lon1,lat1,lon2,lat2
+let suggItems = [], suggActive = -1, suggTimer = null, suggController = null;
+
+function closeSuggestions(){
+  suggBox.classList.remove("open");
+  suggBox.innerHTML = "";
+  suggItems = []; suggActive = -1;
+  addressEl.setAttribute("aria-expanded", "false");
+  addressEl.removeAttribute("aria-activedescendant");
+}
+
+function renderSuggestions(items){
+  suggItems = items; suggActive = -1;
+  if (!items.length) { closeSuggestions(); return; }
+  suggBox.innerHTML = items.map((s, i) =>
+    `<div class="sugg" role="option" id="sugg-${i}" data-i="${i}">${esc(s.display)}</div>`).join("");
+  suggBox.classList.add("open");
+  addressEl.setAttribute("aria-expanded", "true");
+  // mousedown (not click) so selection fires before the input's blur closes us.
+  suggBox.querySelectorAll(".sugg").forEach(el =>
+    el.addEventListener("mousedown", e => { e.preventDefault(); selectSuggestion(suggItems[+el.dataset.i]); }));
+}
+
+function setActive(i){
+  const els = suggBox.querySelectorAll(".sugg");
+  if (!els.length) return;
+  els.forEach(el => el.classList.remove("active"));
+  suggActive = (i + els.length) % els.length;
+  const el = els[suggActive];
+  el.classList.add("active");
+  el.scrollIntoView({ block: "nearest" });
+  addressEl.setAttribute("aria-activedescendant", el.id);
+}
+
+function selectSuggestion(s){
+  if (!s) return;
+  addressEl.value = s.display;
+  closeSuggestions();
+  runLookup({ lat: s.lat, lon: s.lon, display_name: s.display });
+}
+
+async function fetchSuggestions(q){
+  if (suggController) suggController.abort();
+  suggController = new AbortController();
+  // Over-fetch a little (8) so we still have ~5 left after dropping duplicates.
+  const url = "https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=8"
+            + "&countrycodes=us&viewbox=" + MAINE_VIEWBOX + "&bounded=1&q=" + encodeURIComponent(q);
+  const resp = await fetch(url, { headers: { Accept: "application/json" }, signal: suggController.signal });
+  if (!resp.ok) {
+    // Surface throttling/blocking instead of silently showing no matches — a 429
+    // means the OpenStreetMap geocoder is rate-limiting this IP for a moment.
+    console.warn("Address suggestions unavailable — Nominatim returned HTTP " + resp.status +
+                 (resp.status === 429 ? " (rate limited; wait a few seconds)" : ""));
+    return [];
+  }
+  const data = await resp.json();
+  // Nominatim can return the same place more than once (different OSM records at
+  // the same address); collapse by the display string so the list has no dupes.
+  const seen = new Set(), out = [];
+  for (const d of data) {
+    const a = d.address || {};
+    const street = [a.house_number, a.road].filter(Boolean).join(" ");
+    const town = a.city || a.town || a.village || a.hamlet || a.county || "";
+    const zip = ["ME", a.postcode].filter(Boolean).join(" ");
+    const display = [street, town, zip].filter(Boolean).join(", ") || d.display_name;
+    const key = display.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ display, lat: +d.lat, lon: +d.lon });
+    if (out.length >= 5) break;
+  }
+  return out;
+}
+
+addressEl.addEventListener("input", () => {
+  const q = addressEl.value.trim();
+  clearTimeout(suggTimer);
+  if (q.length < 4) { closeSuggestions(); return; }
+  suggTimer = setTimeout(async () => {
+    try { renderSuggestions(await fetchSuggestions(q)); }
+    catch (e) { if (e.name !== "AbortError") { console.warn("Address suggestions error:", e); closeSuggestions(); } }
+  }, 350);
+});
+
+addressEl.addEventListener("keydown", e => {
+  const open = suggBox.classList.contains("open");
+  if (e.key === "ArrowDown" && open) { e.preventDefault(); setActive(suggActive + 1); }
+  else if (e.key === "ArrowUp" && open) { e.preventDefault(); setActive(suggActive - 1); }
+  else if (e.key === "Enter") {
+    e.preventDefault();
+    // Kill any pending/in-flight suggestion work so it can't race the lookup or
+    // pop the dropdown open over the results a beat later.
+    clearTimeout(suggTimer);
+    if (suggController) suggController.abort();
+    if (open && suggActive >= 0) selectSuggestion(suggItems[suggActive]);
+    else if (open && suggItems.length) selectSuggestion(suggItems[0]);  // matches shown but none arrowed-to → take the top one (skips a second geocode)
+    else { closeSuggestions(); runLookup(); }
+  } else if (e.key === "Escape") { closeSuggestions(); }
+});
+
+addressEl.addEventListener("blur", () => setTimeout(closeSuggestions, 120));
+document.getElementById("lookup").addEventListener("click", () => {
+  clearTimeout(suggTimer);
+  if (suggController) suggController.abort();
+  if (suggBox.classList.contains("open") && suggItems.length) { selectSuggestion(suggItems[0]); return; }
+  closeSuggestions(); runLookup();
+});
+
+// ── Embed height reporting ───────────────────────────────────────────────────
+// When this page runs inside an iframe, post its content height to the parent
+// so a host page (e.g. WordPress) can auto-resize the iframe as the tool grows
+// from just the search bar to the full map + candidate list. Harmless when not
+// embedded. The parent listens for { type: "mm-district-search:height" }.
+(function(){
+  if (window.parent === window) return;               // not embedded — nothing to do
+  let last = 0;
+  function postHeight(){
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    if (h === last) return;                            // only post on change
+    last = h;
+    window.parent.postMessage({ type: "mm-district-search:height", height: h }, "*");
+  }
+  window.addEventListener("load", postHeight);
+  window.addEventListener("resize", postHeight);
+  if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+  setTimeout(postHeight, 300);                         // catch async map/results renders
+})();
+</script>
+</body>
+</html>

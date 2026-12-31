@@ -1,0 +1,2847 @@
+{
+  "governor": [
+    {
+      "name": "Hannah Pingree",
+      "party": "D"
+    },
+    {
+      "name": "Robert Charles",
+      "party": "R"
+    },
+    {
+      "name": "Richard Bennett",
+      "party": "I"
+    },
+    {
+      "name": "John Glowa",
+      "party": "I",
+      "writeIn": true
+    },
+    {
+      "name": "Randy Wilcox",
+      "party": "R",
+      "writeIn": true
+    }
+  ],
+  "us_senate": [
+    {
+      "name": "Susan Collins",
+      "party": "R"
+    },
+    {
+      "name": "Troy Jackson",
+      "party": "D"
+    },
+    {
+      "name": "Brent Andrews",
+      "party": "I",
+      "writeIn": true
+    },
+    {
+      "name": "Sigrid Ann Olson",
+      "party": "D",
+      "writeIn": true
+    },
+    {
+      "name": "Gina Oswald",
+      "party": "I",
+      "writeIn": true
+    },
+    {
+      "name": "Joseph Steinberger",
+      "party": "I",
+      "writeIn": true
+    },
+    {
+      "name": "Michael Turcotte",
+      "party": "I",
+      "writeIn": true
+    },
+    {
+      "name": "Ashley Webb",
+      "party": "D",
+      "writeIn": true
+    }
+  ],
+  "congressional": {
+    "1": [
+      {
+        "name": "Chellie Pingree",
+        "party": "D"
+      },
+      {
+        "name": "Ronald Russell",
+        "party": "R"
+      }
+    ],
+    "2": [
+      {
+        "name": "Matt Dunlap",
+        "party": "D"
+      },
+      {
+        "name": "Paul LePage",
+        "party": "R"
+      },
+      {
+        "name": "Gregory Ward",
+        "party": "I",
+        "writeIn": true
+      }
+    ]
+  },
+  "state_senate": {
+    "1": [
+      {
+        "name": "Lucien Daigle",
+        "party": "R"
+      },
+      {
+        "name": "Vaughn McLaughlin",
+        "party": "D"
+      }
+    ],
+    "2": [
+      {
+        "name": "Harold Stewart III",
+        "party": "R"
+      },
+      {
+        "name": "Janel Underwood-Charette",
+        "party": "D"
+      }
+    ],
+    "3": [
+      {
+        "name": "Ester Franklin",
+        "party": "D"
+      },
+      {
+        "name": "Joel Stetkis",
+        "party": "R"
+      }
+    ],
+    "4": [
+      {
+        "name": "Chad Perkins",
+        "party": "R"
+      },
+      {
+        "name": "Lisa Kalp",
+        "party": "D"
+      }
+    ],
+    "5": [
+      {
+        "name": "Elizabeth Caruso",
+        "party": "R"
+      },
+      {
+        "name": "Robert Sullebarger",
+        "party": "D"
+      }
+    ],
+    "6": [
+      {
+        "name": "Aaron Dana",
+        "party": "I"
+      },
+      {
+        "name": "Billy Bob Faulkingham",
+        "party": "R"
+      }
+    ],
+    "7": [
+      {
+        "name": "Cheryl Hewes",
+        "party": "R"
+      },
+      {
+        "name": "Nicole Grohoski",
+        "party": "D"
+      }
+    ],
+    "8": [
+      {
+        "name": "Leo Kenney",
+        "party": "R"
+      },
+      {
+        "name": "Michael Tipping",
+        "party": "D"
+      }
+    ],
+    "9": [
+      {
+        "name": "Amy Roeder",
+        "party": "D"
+      },
+      {
+        "name": "Stephen Carey",
+        "party": "I"
+      }
+    ],
+    "10": [
+      {
+        "name": "David Haggan",
+        "party": "R"
+      },
+      {
+        "name": "Jaric T. Fontaine",
+        "party": "D"
+      }
+    ],
+    "11": [
+      {
+        "name": "Glenn Curry",
+        "party": "D"
+      },
+      {
+        "name": "Ryan Otis",
+        "party": "R"
+      }
+    ],
+    "12": [
+      {
+        "name": "Ann Matlack",
+        "party": "D"
+      },
+      {
+        "name": "Nicole Kalloch",
+        "party": "I"
+      }
+    ],
+    "13": [
+      {
+        "name": "Cameron Reny",
+        "party": "D"
+      },
+      {
+        "name": "Edwin Mitchell",
+        "party": "I"
+      }
+    ],
+    "14": [
+      {
+        "name": "Craig Hickman",
+        "party": "D"
+      },
+      {
+        "name": "Steven McGee",
+        "party": "R"
+      }
+    ],
+    "15": [
+      {
+        "name": "Amanda Heath",
+        "party": "D"
+      },
+      {
+        "name": "Kati McCormick",
+        "party": "R"
+      }
+    ],
+    "16": [
+      {
+        "name": "Patric Moore",
+        "party": "D"
+      },
+      {
+        "name": "Scott Cyrway",
+        "party": "R"
+      }
+    ],
+    "17": [
+      {
+        "name": "Jo-Jean Keller",
+        "party": "D"
+      },
+      {
+        "name": "Richard Mason",
+        "party": "R"
+      }
+    ],
+    "18": [
+      {
+        "name": "Elizabeth Bosworth",
+        "party": "D"
+      },
+      {
+        "name": "John Andrews",
+        "party": "R"
+      }
+    ],
+    "19": [
+      {
+        "name": "David Duguay",
+        "party": "I"
+      },
+      {
+        "name": "Joseph Martin",
+        "party": "R"
+      },
+      {
+        "name": "Peter Southam",
+        "party": "D"
+      }
+    ],
+    "20": [
+      {
+        "name": "Bruce Bickford",
+        "party": "R"
+      },
+      {
+        "name": "Michael Scott",
+        "party": "D"
+      }
+    ],
+    "21": [
+      {
+        "name": "Eryn Soule",
+        "party": "I"
+      },
+      {
+        "name": "Shanna Cox",
+        "party": "D"
+      }
+    ],
+    "22": [
+      {
+        "name": "Kimberly Pomerleau",
+        "party": "R"
+      },
+      {
+        "name": "Nathan Burnett",
+        "party": "D"
+      }
+    ],
+    "23": [
+      {
+        "name": "Bernard Porter",
+        "party": "R"
+      },
+      {
+        "name": "Matthea Daughtry",
+        "party": "D"
+      }
+    ],
+    "24": [
+      {
+        "name": "Denise Tepler",
+        "party": "D"
+      }
+    ],
+    "25": [
+      {
+        "name": "Teresa Pierce",
+        "party": "D"
+      }
+    ],
+    "26": [
+      {
+        "name": "Kenneth Cianchette",
+        "party": "R"
+      },
+      {
+        "name": "Timothy Nangle",
+        "party": "D"
+      }
+    ],
+    "27": [
+      {
+        "name": "Jill Duson",
+        "party": "D"
+      }
+    ],
+    "28": [
+      {
+        "name": "Rachel Talbot Ross",
+        "party": "D"
+      }
+    ],
+    "29": [
+      {
+        "name": "Anne Carney",
+        "party": "D"
+      },
+      {
+        "name": "Vincent Maietta",
+        "party": "R"
+      }
+    ],
+    "30": [
+      {
+        "name": "Thad Moody",
+        "party": "R"
+      },
+      {
+        "name": "Sophia Warren",
+        "party": "D"
+      }
+    ],
+    "31": [
+      {
+        "name": "Donna Bailey",
+        "party": "D"
+      },
+      {
+        "name": "Scott Eccleston",
+        "party": "R"
+      }
+    ],
+    "32": [
+      {
+        "name": "Henry Ingwersen",
+        "party": "D"
+      },
+      {
+        "name": "Jason Litalien",
+        "party": "I"
+      }
+    ],
+    "33": [
+      {
+        "name": "Mark Vigliotta",
+        "party": "D"
+      },
+      {
+        "name": "Matthew Harrington",
+        "party": "R"
+      }
+    ],
+    "34": [
+      {
+        "name": "Daniel Sayre",
+        "party": "D"
+      },
+      {
+        "name": "Jonathan Fallon",
+        "party": "R"
+      }
+    ],
+    "35": [
+      {
+        "name": "Julie Rakic",
+        "party": "R"
+      },
+      {
+        "name": "Michele Meyer",
+        "party": "D"
+      }
+    ]
+  },
+  "state_house": {
+    "1": [
+      {
+        "name": "Austin Theriault",
+        "party": "R"
+      },
+      {
+        "name": "Jennifer Levesque",
+        "party": "D"
+      }
+    ],
+    "2": [
+      {
+        "name": "Roger Albert",
+        "party": "R"
+      },
+      {
+        "name": "Roland Martin",
+        "party": "D"
+      }
+    ],
+    "3": [
+      {
+        "name": "David McCrea",
+        "party": "D"
+      },
+      {
+        "name": "Susan Bernard",
+        "party": "R"
+      }
+    ],
+    "4": [
+      {
+        "name": "Timothy Guerrette",
+        "party": "R"
+      }
+    ],
+    "5": [
+      {
+        "name": "Douglas Carlisle Jr.",
+        "party": "R"
+      },
+      {
+        "name": "Lori Kenneson",
+        "party": "D"
+      }
+    ],
+    "6": [
+      {
+        "name": "Donald Ardell",
+        "party": "R"
+      },
+      {
+        "name": "Melanie Tompkins",
+        "party": "D"
+      }
+    ],
+    "7": [
+      {
+        "name": "Jantzen Craine",
+        "party": "R"
+      },
+      {
+        "name": "Matthew Rush",
+        "party": "D"
+      }
+    ],
+    "8": [
+      {
+        "name": "Tracy Quint",
+        "party": "R"
+      }
+    ],
+    "9": [
+      {
+        "name": "Arthur Mingo",
+        "party": "R"
+      },
+      {
+        "name": "Nicole Richards",
+        "party": "D"
+      }
+    ],
+    "10": [
+      {
+        "name": "Genevieve Lemire",
+        "party": "D"
+      },
+      {
+        "name": "William Tuell",
+        "party": "R"
+      }
+    ],
+    "11": [
+      {
+        "name": "Keith Newman",
+        "party": "D"
+      },
+      {
+        "name": "Tiffany Strout",
+        "party": "R"
+      }
+    ],
+    "12": [
+      {
+        "name": "Roy Gott",
+        "party": "I"
+      },
+      {
+        "name": "Thomas Hart",
+        "party": "R"
+      }
+    ],
+    "13": [
+      {
+        "name": "Michael Cunningham II",
+        "party": "D"
+      },
+      {
+        "name": "Russell White",
+        "party": "R"
+      }
+    ],
+    "14": [
+      {
+        "name": "Gary Friedmann",
+        "party": "D"
+      }
+    ],
+    "15": [
+      {
+        "name": "Holly Eaton",
+        "party": "D"
+      },
+      {
+        "name": "Clifford Noyes",
+        "party": "I"
+      }
+    ],
+    "16": [
+      {
+        "name": "Eric White",
+        "party": "R"
+      },
+      {
+        "name": "Nina Milliken",
+        "party": "D"
+      }
+    ],
+    "17": [
+      {
+        "name": "Ronald Russell",
+        "party": "D"
+      },
+      {
+        "name": "Steven Bishop",
+        "party": "R"
+      }
+    ],
+    "18": [
+      {
+        "name": "Jonathan Goble",
+        "party": "D"
+      },
+      {
+        "name": "Mathew Mcintyre",
+        "party": "R"
+      }
+    ],
+    "19": [
+      {
+        "name": "David Ulrich",
+        "party": "D"
+      },
+      {
+        "name": "Richard Campbell",
+        "party": "R"
+      }
+    ],
+    "20": [
+      {
+        "name": "Dani O'Halloran",
+        "party": "D"
+      },
+      {
+        "name": "Patrick Jude",
+        "party": "R"
+      }
+    ],
+    "21": [
+      {
+        "name": "Ambureen Rana",
+        "party": "D"
+      },
+      {
+        "name": "Frank Casella",
+        "party": "R"
+      }
+    ],
+    "22": [
+      {
+        "name": "Laura Supica",
+        "party": "D"
+      }
+    ],
+    "23": [
+      {
+        "name": "Brian Ames",
+        "party": "R"
+      },
+      {
+        "name": "Victoria Kornfield",
+        "party": "D"
+      }
+    ],
+    "24": [
+      {
+        "name": "Sean Faircloth",
+        "party": "D"
+      },
+      {
+        "name": "Daniel LaPointe",
+        "party": "R",
+        "writeIn": true
+      }
+    ],
+    "25": [
+      {
+        "name": "Anthony Weaver",
+        "party": "R"
+      },
+      {
+        "name": "Laurie Osher",
+        "party": "D"
+      }
+    ],
+    "26": [
+      {
+        "name": "Adam Shaw",
+        "party": "I"
+      },
+      {
+        "name": "James Dill",
+        "party": "D"
+      }
+    ],
+    "27": [
+      {
+        "name": "David Giles",
+        "party": "R"
+      },
+      {
+        "name": "Devan Arnold",
+        "party": "D"
+      }
+    ],
+    "28": [
+      {
+        "name": "Gordon Street",
+        "party": "D"
+      },
+      {
+        "name": "Irene Gifford",
+        "party": "R"
+      }
+    ],
+    "29": [
+      {
+        "name": "Nancy Theriault",
+        "party": "R"
+      },
+      {
+        "name": "Nancy McDowell",
+        "party": "D"
+      }
+    ],
+    "30": [
+      {
+        "name": "James White",
+        "party": "R"
+      },
+      {
+        "name": "John Contreni Jr.",
+        "party": "D"
+      }
+    ],
+    "31": [
+      {
+        "name": "Andrew Torbett",
+        "party": "R"
+      },
+      {
+        "name": "Eric Boothroyd",
+        "party": "D"
+      }
+    ],
+    "32": [
+      {
+        "name": "Shawn Lancaster",
+        "party": "R"
+      }
+    ],
+    "33": [
+      {
+        "name": "Kenneth Fredette",
+        "party": "R"
+      },
+      {
+        "name": "Michael Brayson",
+        "party": "D"
+      }
+    ],
+    "34": [
+      {
+        "name": "James McClymer",
+        "party": "D"
+      },
+      {
+        "name": "Stacey Guerin",
+        "party": "R"
+      }
+    ],
+    "35": [
+      {
+        "name": "Debora Farnham",
+        "party": "D"
+      },
+      {
+        "name": "James Thorne",
+        "party": "R"
+      }
+    ],
+    "36": [
+      {
+        "name": "Clifton Foster III",
+        "party": "D"
+      },
+      {
+        "name": "Kimberly Haggan",
+        "party": "R"
+      }
+    ],
+    "37": [
+      {
+        "name": "Alan Orcutt",
+        "party": "D"
+      },
+      {
+        "name": "Reagan Paul",
+        "party": "R"
+      }
+    ],
+    "38": [
+      {
+        "name": "Benjamin Hymes",
+        "party": "R"
+      },
+      {
+        "name": "Kayla Miller",
+        "party": "D"
+      }
+    ],
+    "39": [
+      {
+        "name": "Madison Cook",
+        "party": "D"
+      },
+      {
+        "name": "Michael Nicholson",
+        "party": "R"
+      }
+    ],
+    "40": [
+      {
+        "name": "Michael Ray",
+        "party": "D"
+      },
+      {
+        "name": "Joseph McLaughlin",
+        "party": "R"
+      }
+    ],
+    "41": [
+      {
+        "name": "Cory Raymond",
+        "party": "R"
+      },
+      {
+        "name": "Joshua Gerritsen",
+        "party": "D"
+      }
+    ],
+    "42": [
+      {
+        "name": "Melissa Byer",
+        "party": "R"
+      },
+      {
+        "name": "Valli Geiger",
+        "party": "D"
+      }
+    ],
+    "43": [
+      {
+        "name": "Christopher Austin",
+        "party": "R"
+      },
+      {
+        "name": "Rhiannon Hampson",
+        "party": "D"
+      }
+    ],
+    "44": [
+      {
+        "name": "Ray Thombs",
+        "party": "R"
+      },
+      {
+        "name": "Shawn Saindon",
+        "party": "I"
+      }
+    ],
+    "45": [
+      {
+        "name": "Clinton Collamore",
+        "party": "I"
+      },
+      {
+        "name": "Rebecca Stephens",
+        "party": "R"
+      }
+    ],
+    "46": [
+      {
+        "name": "Jennifer Mayher",
+        "party": "D"
+      },
+      {
+        "name": "Kristine Poland",
+        "party": "I"
+      }
+    ],
+    "47": [
+      {
+        "name": "Chester Grover III",
+        "party": "R"
+      },
+      {
+        "name": "Wayne Farrin",
+        "party": "D"
+      }
+    ],
+    "48": [
+      {
+        "name": "Charlotte Nutt",
+        "party": "D"
+      },
+      {
+        "name": "Erik Hobson",
+        "party": "R"
+      }
+    ],
+    "49": [
+      {
+        "name": "Suzanne Andresen",
+        "party": "R"
+      },
+      {
+        "name": "Trent Vellella",
+        "party": "D"
+      }
+    ],
+    "50": [
+      {
+        "name": "David Sinclair",
+        "party": "D"
+      },
+      {
+        "name": "Jedediah Rice II",
+        "party": "R"
+      }
+    ],
+    "51": [
+      {
+        "name": "Annalyse Sarvinas",
+        "party": "R"
+      },
+      {
+        "name": "Rafael Macias",
+        "party": "D"
+      }
+    ],
+    "52": [
+      {
+        "name": "David Guilmette",
+        "party": "R"
+      },
+      {
+        "name": "Sally Cluchey",
+        "party": "D"
+      }
+    ],
+    "53": [
+      {
+        "name": "Michael Lemelin",
+        "party": "R"
+      },
+      {
+        "name": "Richard Goldman",
+        "party": "D"
+      }
+    ],
+    "54": [
+      {
+        "name": "Karen Montell",
+        "party": "D"
+      },
+      {
+        "name": "Michelle Tucker",
+        "party": "R"
+      }
+    ],
+    "55": [
+      {
+        "name": "Charles Hippler IV",
+        "party": "R"
+      },
+      {
+        "name": "Maureen AuCoin",
+        "party": "D"
+      }
+    ],
+    "56": [
+      {
+        "name": "Randall Greenwood",
+        "party": "R"
+      },
+      {
+        "name": "Robin Upton-Sukeforth",
+        "party": "D"
+      }
+    ],
+    "57": [
+      {
+        "name": "David Potvin",
+        "party": "R"
+      },
+      {
+        "name": "Tavis Hasenfus",
+        "party": "D"
+      }
+    ],
+    "58": [
+      {
+        "name": "Dexter Bridges",
+        "party": "R"
+      },
+      {
+        "name": "Sharon Frost",
+        "party": "I"
+      }
+    ],
+    "59": [
+      {
+        "name": "John Reny",
+        "party": "R"
+      },
+      {
+        "name": "Katrina Couch Ray-Saulis",
+        "party": "D"
+      }
+    ],
+    "60": [
+      {
+        "name": "William Bridgeo",
+        "party": "D"
+      },
+      {
+        "name": "Wyatt Beaulieu",
+        "party": "R"
+      }
+    ],
+    "61": [
+      {
+        "name": "Alicia Collins",
+        "party": "R"
+      },
+      {
+        "name": "Robin Crawley",
+        "party": "D"
+      }
+    ],
+    "62": [
+      {
+        "name": "Katrina Smith",
+        "party": "R"
+      },
+      {
+        "name": "Pamela Swift",
+        "party": "D"
+      }
+    ],
+    "63": [
+      {
+        "name": "Paul Flynn",
+        "party": "R"
+      },
+      {
+        "name": "Taylor West",
+        "party": "D"
+      }
+    ],
+    "64": [
+      {
+        "name": "Flavia DeBrito",
+        "party": "D"
+      },
+      {
+        "name": "Shawn Packard",
+        "party": "R"
+      }
+    ],
+    "65": [
+      {
+        "name": "Cassie Julia",
+        "party": "D"
+      },
+      {
+        "name": "Jeremy McArthur",
+        "party": "R"
+      }
+    ],
+    "66": [
+      {
+        "name": "Michael Perkins",
+        "party": "R"
+      }
+    ],
+    "67": [
+      {
+        "name": "Matthew Townsend",
+        "party": "D"
+      },
+      {
+        "name": "Shawn Dixon",
+        "party": "R"
+      }
+    ],
+    "68": [
+      {
+        "name": "Amanda Collamore",
+        "party": "R"
+      },
+      {
+        "name": "Zachary Lejonhud",
+        "party": "I"
+      }
+    ],
+    "69": [
+      {
+        "name": "Dean Cray",
+        "party": "R"
+      },
+      {
+        "name": "Jessica Blanchard",
+        "party": "D"
+      }
+    ],
+    "70": [
+      {
+        "name": "Jennifer Poirier",
+        "party": "R"
+      },
+      {
+        "name": "Joseph Almand",
+        "party": "D"
+      }
+    ],
+    "71": [
+      {
+        "name": "John Ducharme III",
+        "party": "R"
+      }
+    ],
+    "72": [
+      {
+        "name": "Cynthia Soma-Hernandez",
+        "party": "D"
+      },
+      {
+        "name": "Douglas Thomas",
+        "party": "R"
+      }
+    ],
+    "73": [
+      {
+        "name": "Daniel Simonds",
+        "party": "D"
+      },
+      {
+        "name": "Michael Soboleski",
+        "party": "R"
+      }
+    ],
+    "74": [
+      {
+        "name": "Marc Edwards",
+        "party": "D"
+      },
+      {
+        "name": "Russell Black",
+        "party": "R"
+      }
+    ],
+    "75": [
+      {
+        "name": "Scott Landry",
+        "party": "D"
+      },
+      {
+        "name": "Randall Gauvin",
+        "party": "R"
+      }
+    ],
+    "76": [
+      {
+        "name": "Sheila A. Lyman",
+        "party": "R"
+      },
+      {
+        "name": "Trevor Doiron",
+        "party": "D"
+      }
+    ],
+    "77": [
+      {
+        "name": "Arlie Hetrick Jr.",
+        "party": "D"
+      },
+      {
+        "name": "Tammy Schmersal-Burgess",
+        "party": "R"
+      }
+    ],
+    "78": [
+      {
+        "name": "Rachel Henderson",
+        "party": "R"
+      },
+      {
+        "name": "Woodleigh Hughes",
+        "party": "D"
+      }
+    ],
+    "79": [
+      {
+        "name": "Brianna Lueck",
+        "party": "D"
+      },
+      {
+        "name": "Michael Lance",
+        "party": "R"
+      }
+    ],
+    "80": [
+      {
+        "name": "Azalea Cormier",
+        "party": "I"
+      },
+      {
+        "name": "Ernest Fitts IV",
+        "party": "R"
+      }
+    ],
+    "81": [
+      {
+        "name": "Christopher Easton",
+        "party": "D"
+      },
+      {
+        "name": "Peter Wood",
+        "party": "R"
+      }
+    ],
+    "82": [
+      {
+        "name": "Caleb Ness",
+        "party": "R"
+      },
+      {
+        "name": "Christopher Lewey",
+        "party": "D"
+      }
+    ],
+    "83": [
+      {
+        "name": "Marygrace Cimino",
+        "party": "R"
+      },
+      {
+        "name": "Timothy Becker",
+        "party": "D"
+      }
+    ],
+    "84": [
+      {
+        "name": "Cassandra Dove",
+        "party": "D"
+      },
+      {
+        "name": "Mark Walker",
+        "party": "R"
+      }
+    ],
+    "85": [
+      {
+        "name": "Adrienne Paul",
+        "party": "R"
+      },
+      {
+        "name": "Paul Welch",
+        "party": "D"
+      }
+    ],
+    "86": [
+      {
+        "name": "Abigail Geer",
+        "party": "D"
+      },
+      {
+        "name": "Rolf Olsen Jr.",
+        "party": "R"
+      }
+    ],
+    "87": [
+      {
+        "name": "David Boyer Jr.",
+        "party": "R"
+      }
+    ],
+    "88": [
+      {
+        "name": "Dana Staples",
+        "party": "D"
+      },
+      {
+        "name": "Quentin Chapman",
+        "party": "R"
+      }
+    ],
+    "89": [
+      {
+        "name": "Adam Lee",
+        "party": "D"
+      },
+      {
+        "name": "James Berube",
+        "party": "R"
+      }
+    ],
+    "90": [
+      {
+        "name": "James Sorcek",
+        "party": "R"
+      },
+      {
+        "name": "Pamela Hart",
+        "party": "D"
+      }
+    ],
+    "91": [
+      {
+        "name": "Jeffrey Timberlake",
+        "party": "R"
+      }
+    ],
+    "92": [
+      {
+        "name": "Scott Girardin",
+        "party": "I"
+      },
+      {
+        "name": "Stephen Wood",
+        "party": "R"
+      }
+    ],
+    "93": [
+      {
+        "name": "Julia McCabe",
+        "party": "D"
+      },
+      {
+        "name": "Susan Longchamps",
+        "party": "R"
+      }
+    ],
+    "94": [
+      {
+        "name": "Janet Beaudoin",
+        "party": "R"
+      },
+      {
+        "name": "Scott Harriman",
+        "party": "D"
+      }
+    ],
+    "95": [
+      {
+        "name": "Bret Martel",
+        "party": "R"
+      },
+      {
+        "name": "Kiernan Majerus-Collins",
+        "party": "D"
+      }
+    ],
+    "96": [
+      {
+        "name": "Kerryl Clement",
+        "party": "R"
+      },
+      {
+        "name": "Luke Jensen",
+        "party": "D"
+      }
+    ],
+    "97": [
+      {
+        "name": "Dale Crafts",
+        "party": "R"
+      }
+    ],
+    "98": [
+      {
+        "name": "Kilton Webb",
+        "party": "D"
+      },
+      {
+        "name": "William St. Michel",
+        "party": "R"
+      }
+    ],
+    "99": [
+      {
+        "name": "Braeden Webber",
+        "party": "R"
+      },
+      {
+        "name": "Cheryl Golek",
+        "party": "D"
+      }
+    ],
+    "100": [
+      {
+        "name": "Brett Barrett",
+        "party": "R"
+      },
+      {
+        "name": "Daniel  Ankeles",
+        "party": "D"
+      }
+    ],
+    "101": [
+      {
+        "name": "Poppy Arford",
+        "party": "D"
+      },
+      {
+        "name": "Ravi Jackson",
+        "party": "R"
+      }
+    ],
+    "102": [
+      {
+        "name": "Henry Lawrence III",
+        "party": "R"
+      },
+      {
+        "name": "Maura Pillsbury",
+        "party": "D"
+      }
+    ],
+    "103": [
+      {
+        "name": "Karin Orenstein",
+        "party": "D"
+      }
+    ],
+    "104": [
+      {
+        "name": "Samuel Pfeifle",
+        "party": "I"
+      },
+      {
+        "name": "Melissa Winslow",
+        "party": "R"
+      }
+    ],
+    "105": [
+      {
+        "name": "Anne Graham",
+        "party": "D"
+      }
+    ],
+    "106": [
+      {
+        "name": "Barbara Bagshaw",
+        "party": "R"
+      },
+      {
+        "name": "Bradley Youngs",
+        "party": "D"
+      }
+    ],
+    "107": [
+      {
+        "name": "Joseph Campbell",
+        "party": "D"
+      },
+      {
+        "name": "Mark Cooper",
+        "party": "R"
+      }
+    ],
+    "108": [
+      {
+        "name": "Kelly Dearborn",
+        "party": "R"
+      },
+      {
+        "name": "Parnell Terry",
+        "party": "D"
+      }
+    ],
+    "109": [
+      {
+        "name": "Diana Kushnar",
+        "party": "R"
+      },
+      {
+        "name": "Seven Siegel",
+        "party": "D"
+      }
+    ],
+    "110": [
+      {
+        "name": "Christina Rue Cork Mitchell",
+        "party": "D"
+      },
+      {
+        "name": "Jason Copp",
+        "party": "R"
+      }
+    ],
+    "111": [
+      {
+        "name": "Amy Kuhn",
+        "party": "D"
+      }
+    ],
+    "112": [
+      {
+        "name": "Lauren Jones",
+        "party": "R"
+      },
+      {
+        "name": "Sean Mahoney",
+        "party": "D"
+      }
+    ],
+    "113": [
+      {
+        "name": "Grayson Lookner",
+        "party": "D"
+      }
+    ],
+    "114": [
+      {
+        "name": "April Fournier",
+        "party": "D"
+      }
+    ],
+    "115": [
+      {
+        "name": "Andrew Zarro",
+        "party": "D"
+      }
+    ],
+    "116": [
+      {
+        "name": "Samuel Zager",
+        "party": "D"
+      }
+    ],
+    "117": [
+      {
+        "name": "Matthew Moonen",
+        "party": "D"
+      }
+    ],
+    "118": [
+      {
+        "name": "Yusuf Yusuf",
+        "party": "D"
+      }
+    ],
+    "119": [
+      {
+        "name": "Jacob Wakem",
+        "party": "R"
+      },
+      {
+        "name": "Michael Dixon",
+        "party": "D"
+      }
+    ],
+    "120": [
+      {
+        "name": "Jason Shedlock",
+        "party": "D"
+      }
+    ],
+    "121": [
+      {
+        "name": "Lucy Perkins",
+        "party": "D"
+      },
+      {
+        "name": "Meagan Smith",
+        "party": "R"
+      }
+    ],
+    "122": [
+      {
+        "name": "Matthew Beck",
+        "party": "D"
+      }
+    ],
+    "123": [
+      {
+        "name": "Michelle Boyer",
+        "party": "D"
+      }
+    ],
+    "124": [
+      {
+        "name": "Eric Nathanson",
+        "party": "D"
+      },
+      {
+        "name": "Mary Lindstrom",
+        "party": "I"
+      },
+      {
+        "name": "Scott Doherty",
+        "party": "R"
+      }
+    ],
+    "125": [
+      {
+        "name": "Kelly Murphy",
+        "party": "D"
+      }
+    ],
+    "126": [
+      {
+        "name": "Andrew Gattine",
+        "party": "D"
+      },
+      {
+        "name": "Ethan Mongue",
+        "party": "R"
+      }
+    ],
+    "127": [
+      {
+        "name": "Morgan Rielly",
+        "party": "D"
+      }
+    ],
+    "128": [
+      {
+        "name": "Lawrence McWilliams",
+        "party": "I"
+      },
+      {
+        "name": "Suzanne Salisbury",
+        "party": "D"
+      }
+    ],
+    "129": [
+      {
+        "name": "Marshall Archer",
+        "party": "D"
+      }
+    ],
+    "130": [
+      {
+        "name": "Lynn Copeland",
+        "party": "D"
+      },
+      {
+        "name": "Todd Davis",
+        "party": "I"
+      }
+    ],
+    "131": [
+      {
+        "name": "Kenneth Blow",
+        "party": "I"
+      },
+      {
+        "name": "Robert Kelly",
+        "party": "D"
+      }
+    ],
+    "132": [
+      {
+        "name": "Ryan Fecteau",
+        "party": "D"
+      }
+    ],
+    "133": [
+      {
+        "name": "Marc Malon II",
+        "party": "D"
+      },
+      {
+        "name": "Marc Lessard",
+        "party": "I"
+      }
+    ],
+    "134": [
+      {
+        "name": "Allen Daggett",
+        "party": "I"
+      },
+      {
+        "name": "Traci Gere",
+        "party": "D"
+      }
+    ],
+    "135": [
+      {
+        "name": "Lisa Pratt",
+        "party": "D"
+      },
+      {
+        "name": "Scott Craig",
+        "party": "I"
+      }
+    ],
+    "136": [
+      {
+        "name": "John Eder",
+        "party": "R"
+      },
+      {
+        "name": "Michelle Conners",
+        "party": "D"
+      }
+    ],
+    "137": [
+      {
+        "name": "Charles Tilburg",
+        "party": "D"
+      },
+      {
+        "name": "Nathan Carlow",
+        "party": "R"
+      }
+    ],
+    "138": [
+      {
+        "name": "Jonathan Kinney",
+        "party": "R"
+      },
+      {
+        "name": "Oliver McAvoy",
+        "party": "D"
+      }
+    ],
+    "139": [
+      {
+        "name": "Dean LePage",
+        "party": "D"
+      },
+      {
+        "name": "Jamie Newton",
+        "party": "R"
+      }
+    ],
+    "140": [
+      {
+        "name": "Kirstan Watson",
+        "party": "D"
+      },
+      {
+        "name": "Wayne Parry",
+        "party": "R"
+      }
+    ],
+    "141": [
+      {
+        "name": "David Mongeau II",
+        "party": "I"
+      },
+      {
+        "name": "Marc Boisse",
+        "party": "R"
+      },
+      {
+        "name": "Rebecca Flood Andrews",
+        "party": "D"
+      }
+    ],
+    "142": [
+      {
+        "name": "Ayn Hanselmann",
+        "party": "D"
+      },
+      {
+        "name": "Domingo Torres",
+        "party": "R"
+      }
+    ],
+    "143": [
+      {
+        "name": "John Henkelman",
+        "party": "D"
+      },
+      {
+        "name": "Melissa Simpson",
+        "party": "R"
+      }
+    ],
+    "144": [
+      {
+        "name": "Corinna Cole",
+        "party": "I"
+      },
+      {
+        "name": "Karen Gerrish",
+        "party": "R"
+      }
+    ],
+    "145": [
+      {
+        "name": "Caleb Chase",
+        "party": "R"
+      },
+      {
+        "name": "Kristin Davis",
+        "party": "D"
+      }
+    ],
+    "146": [
+      {
+        "name": "Bradley Moulton",
+        "party": "R"
+      },
+      {
+        "name": "Walter Runte Jr.",
+        "party": "D"
+      }
+    ],
+    "147": [
+      {
+        "name": "Holly Sargent",
+        "party": "D"
+      }
+    ],
+    "148": [
+      {
+        "name": "Marissa Tasker",
+        "party": "D"
+      },
+      {
+        "name": "Thomas Lavigne",
+        "party": "R"
+      }
+    ],
+    "149": [
+      {
+        "name": "Mallory Cook",
+        "party": "D"
+      },
+      {
+        "name": "Timothy Towne",
+        "party": "R"
+      }
+    ],
+    "150": [
+      {
+        "name": "Alexandros Orestis",
+        "party": "D"
+      },
+      {
+        "name": "Mark  Zimmer",
+        "party": "R"
+      }
+    ],
+    "151": [
+      {
+        "name": "Kristi Mathieson",
+        "party": "D"
+      },
+      {
+        "name": "Suzanne Johnson",
+        "party": "R"
+      }
+    ]
+  },
+  "county": {
+    "Androscoggin County": [
+      {
+        "office": "Sheriff",
+        "candidates": [
+          {
+            "name": "Eric Samson",
+            "party": "D"
+          },
+          {
+            "name": "Kevin Nichols",
+            "party": "I"
+          }
+        ]
+      },
+      {
+        "office": "District Attorney",
+        "candidates": [
+          {
+            "name": "Neil McLean Jr.",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "Judge of Probate",
+        "candidates": [
+          {
+            "name": "Michael Dubois",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "County Commissioner",
+        "district": "2",
+        "candidates": [
+          {
+            "name": "Roland Poirier",
+            "party": "D"
+          }
+        ]
+      },
+      {
+        "office": "County Commissioner",
+        "district": "3",
+        "candidates": [
+          {
+            "name": "Glenn Chateauvert",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "County Commissioner",
+        "district": "5",
+        "candidates": [
+          {
+            "name": "Gordon Bell",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "County Commissioner",
+        "district": "7",
+        "candidates": [
+          {
+            "name": "Coreene Baumann",
+            "party": "R"
+          },
+          {
+            "name": "Lisa Cesare",
+            "party": "D"
+          }
+        ]
+      }
+    ],
+    "Aroostook County": [
+      {
+        "office": "District Attorney",
+        "candidates": [
+          {
+            "name": "Kari Wells-Puckett",
+            "party": "D"
+          }
+        ]
+      },
+      {
+        "office": "Register of Deeds (North)",
+        "candidates": [
+          {
+            "name": "Amy Ouellette",
+            "party": "D"
+          }
+        ]
+      },
+      {
+        "office": "Register of Deeds (South)",
+        "candidates": [
+          {
+            "name": "Melissa Richardson",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "Treasurer",
+        "candidates": [
+          {
+            "name": "Leigh Smith",
+            "party": "R",
+            "writeIn": true
+          }
+        ]
+      },
+      {
+        "office": "County Commissioner",
+        "district": "1",
+        "candidates": [
+          {
+            "name": "William Dobbins",
+            "party": "R"
+          },
+          {
+            "name": "Diane Langworthy",
+            "party": "D",
+            "writeIn": true
+          }
+        ]
+      }
+    ],
+    "Cumberland County": [
+      {
+        "office": "Sheriff",
+        "candidates": [
+          {
+            "name": "Kevin Joyce",
+            "party": "D"
+          }
+        ]
+      },
+      {
+        "office": "District Attorney",
+        "candidates": [
+          {
+            "name": "Stephanie Anderson",
+            "party": "I"
+          },
+          {
+            "name": "Jacqueline Sartoris",
+            "party": "D"
+          }
+        ]
+      },
+      {
+        "office": "Judge of Probate",
+        "candidates": [
+          {
+            "name": "Paul Aranson",
+            "party": "D"
+          }
+        ]
+      },
+      {
+        "office": "County Commissioner",
+        "district": "3",
+        "candidates": [
+          {
+            "name": "Amy Leshure",
+            "party": "D"
+          },
+          {
+            "name": "Robert Vail",
+            "party": "I"
+          }
+        ]
+      },
+      {
+        "office": "County Commissioner",
+        "district": "4",
+        "candidates": [
+          {
+            "name": "Patricia Smith",
+            "party": "D"
+          }
+        ]
+      },
+      {
+        "office": "County Commissioner",
+        "district": "5",
+        "candidates": [
+          {
+            "name": "Marpheen Chann",
+            "party": "D"
+          }
+        ]
+      }
+    ],
+    "Franklin County": [
+      {
+        "office": "District Attorney",
+        "candidates": [
+          {
+            "name": "Neil McLean Jr.",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "Judge of Probate",
+        "candidates": [
+          {
+            "name": "Margot Joly",
+            "party": "D"
+          }
+        ]
+      },
+      {
+        "office": "Register of Deeds",
+        "candidates": [
+          {
+            "name": "Susan Black",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "Treasurer",
+        "candidates": [
+          {
+            "name": "Pamela Prodan",
+            "party": "D"
+          },
+          {
+            "name": "Susan Pratt",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "County Commissioner",
+        "district": "4",
+        "candidates": [
+          {
+            "name": "Earl Ireland",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "County Commissioner",
+        "district": "5",
+        "candidates": [
+          {
+            "name": "Jeffrey Gilbert",
+            "party": "R"
+          },
+          {
+            "name": "Gary McGrane",
+            "party": "D"
+          }
+        ]
+      }
+    ],
+    "Hancock County": [
+      {
+        "office": "Sheriff",
+        "candidates": [
+          {
+            "name": "Corey Bagley",
+            "party": "R"
+          },
+          {
+            "name": "Dakota Dupuis",
+            "party": "D"
+          }
+        ]
+      },
+      {
+        "office": "District Attorney",
+        "candidates": [
+          {
+            "name": "Robert Granger",
+            "party": "I"
+          },
+          {
+            "name": "Steven Juskewitch",
+            "party": "I"
+          }
+        ]
+      },
+      {
+        "office": "Judge of Probate",
+        "candidates": [
+          {
+            "name": "Matthew Foster",
+            "party": "R"
+          },
+          {
+            "name": "Brian Thomas",
+            "party": "D"
+          }
+        ]
+      },
+      {
+        "office": "Register of Deeds",
+        "candidates": [
+          {
+            "name": "Julie Curtis",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "Treasurer",
+        "candidates": [
+          {
+            "name": "Monica Cease",
+            "party": "D"
+          }
+        ]
+      },
+      {
+        "office": "County Commissioner",
+        "district": "2",
+        "candidates": [
+          {
+            "name": "John Wombacher",
+            "party": "D"
+          }
+        ]
+      }
+    ],
+    "Kennebec County": [
+      {
+        "office": "District Attorney",
+        "candidates": [
+          {
+            "name": "Maeghan Maloney",
+            "party": "D"
+          }
+        ]
+      },
+      {
+        "office": "Register of Deeds",
+        "candidates": [
+          {
+            "name": "Matthew Boucher",
+            "party": "R"
+          },
+          {
+            "name": "Kevin Lamoreau",
+            "party": "D"
+          }
+        ]
+      },
+      {
+        "office": "Treasurer",
+        "candidates": [
+          {
+            "name": "Joanne Mason",
+            "party": "D"
+          },
+          {
+            "name": "Monte Sylvester",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "County Commissioner",
+        "district": "2",
+        "candidates": [
+          {
+            "name": "Noel Madore",
+            "party": "D"
+          },
+          {
+            "name": "Joseph Pietroski",
+            "party": "R"
+          }
+        ]
+      }
+    ],
+    "Knox County": [
+      {
+        "office": "Sheriff",
+        "candidates": [
+          {
+            "name": "Patrick Polky",
+            "party": "D"
+          },
+          {
+            "name": "Albert Joy",
+            "party": "I"
+          }
+        ]
+      },
+      {
+        "office": "District Attorney",
+        "candidates": [
+          {
+            "name": "Natasha Irving",
+            "party": "D"
+          }
+        ]
+      },
+      {
+        "office": "Judge of Probate",
+        "candidates": [
+          {
+            "name": "Carol Emery",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "County Commissioner",
+        "district": "1",
+        "candidates": [
+          {
+            "name": "Edward Glaser",
+            "party": "D"
+          }
+        ]
+      }
+    ],
+    "Lincoln County": [
+      {
+        "office": "Sheriff",
+        "candidates": [
+          {
+            "name": "Todd Brackett",
+            "party": "D"
+          }
+        ]
+      },
+      {
+        "office": "District Attorney",
+        "candidates": [
+          {
+            "name": "Natasha Irving",
+            "party": "D"
+          }
+        ]
+      },
+      {
+        "office": "Register of Probate",
+        "candidates": [
+          {
+            "name": "Catherine Moore",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "Register of Deeds",
+        "candidates": [
+          {
+            "name": "Rebecca Wotton",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "Treasurer",
+        "candidates": [
+          {
+            "name": "Michelle Kane",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "County Commissioner",
+        "district": "2",
+        "candidates": [
+          {
+            "name": "Walter Voskian",
+            "party": "D"
+          }
+        ]
+      }
+    ],
+    "Oxford County": [
+      {
+        "office": "Sheriff",
+        "candidates": [
+          {
+            "name": "Timothy Holland",
+            "party": "D"
+          },
+          {
+            "name": "Justin Brown",
+            "party": "I"
+          },
+          {
+            "name": "Christopher Wainwright",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "District Attorney",
+        "candidates": [
+          {
+            "name": "Neil McLean Jr.",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "Register of Deeds",
+        "candidates": [
+          {
+            "name": "Cherri Crockett",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "Treasurer",
+        "candidates": [
+          {
+            "name": "Christopher Davis",
+            "party": "R"
+          },
+          {
+            "name": "Savannah Sessions",
+            "party": "I"
+          }
+        ]
+      },
+      {
+        "office": "County Commissioner",
+        "district": "3",
+        "candidates": [
+          {
+            "name": "Lloyd Herrick",
+            "party": "R"
+          },
+          {
+            "name": "Janet Jamison",
+            "party": "D"
+          }
+        ]
+      }
+    ],
+    "Penobscot County": [
+      {
+        "office": "Sheriff",
+        "candidates": [
+          {
+            "name": "Troy Morton",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "District Attorney",
+        "candidates": [
+          {
+            "name": "Chelsea Lynds",
+            "party": "D"
+          }
+        ]
+      },
+      {
+        "office": "Judge of Probate",
+        "candidates": [
+          {
+            "name": "Beth Seaney",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "Register of Deeds",
+        "candidates": [
+          {
+            "name": "Susan Bulay",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "Treasurer",
+        "candidates": [
+          {
+            "name": "Glenn Mower",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "County Commissioner",
+        "district": "3",
+        "candidates": [
+          {
+            "name": "David Marshall",
+            "party": "R"
+          }
+        ]
+      }
+    ],
+    "Piscataquis County": [
+      {
+        "office": "Sheriff",
+        "candidates": [
+          {
+            "name": "Guy Dow",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "District Attorney",
+        "candidates": [
+          {
+            "name": "Chelsea Lynds",
+            "party": "D"
+          }
+        ]
+      },
+      {
+        "office": "Register of Probate",
+        "candidates": [
+          {
+            "name": "Corey Pearson",
+            "party": "I"
+          }
+        ]
+      },
+      {
+        "office": "Register of Deeds",
+        "candidates": [
+          {
+            "name": "Gail Clark",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "Treasurer",
+        "candidates": [
+          {
+            "name": "Johanna Turner",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "County Commissioner",
+        "district": "1",
+        "candidates": [
+          {
+            "name": "Paul Davis Sr.",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "County Commissioner",
+        "district": "3",
+        "candidates": [
+          {
+            "name": "Adam Coover",
+            "party": "R"
+          }
+        ]
+      }
+    ],
+    "Somerset County": [
+      {
+        "office": "Sheriff",
+        "candidates": [
+          {
+            "name": "Dale Lancaster",
+            "party": "I"
+          }
+        ]
+      },
+      {
+        "office": "District Attorney",
+        "candidates": [
+          {
+            "name": "Maeghan Maloney",
+            "party": "D"
+          }
+        ]
+      },
+      {
+        "office": "Register of Deeds",
+        "candidates": [
+          {
+            "name": "Tanya Belanger",
+            "party": "I"
+          }
+        ]
+      },
+      {
+        "office": "Treasurer",
+        "candidates": [
+          {
+            "name": "Tracey Rotondi",
+            "party": "I"
+          }
+        ]
+      },
+      {
+        "office": "County Commissioner",
+        "district": "2",
+        "candidates": [
+          {
+            "name": "Donald Skillings",
+            "party": "I"
+          }
+        ]
+      },
+      {
+        "office": "County Commissioner",
+        "district": "3",
+        "candidates": [
+          {
+            "name": "Scott Seekins",
+            "party": "I",
+            "writeIn": true
+          },
+          {
+            "name": "Stanley Short Jr.",
+            "party": "I",
+            "writeIn": true
+          }
+        ]
+      },
+      {
+        "office": "County Commissioner",
+        "district": "4",
+        "candidates": [
+          {
+            "name": "John Alsop",
+            "party": "I"
+          },
+          {
+            "name": "Cyprien Johnson",
+            "party": "I"
+          }
+        ]
+      },
+      {
+        "office": "County Commissioner",
+        "district": "5",
+        "candidates": [
+          {
+            "name": "Larry Dunphy",
+            "party": "I"
+          }
+        ]
+      }
+    ],
+    "Waldo County": [
+      {
+        "office": "Sheriff",
+        "candidates": [
+          {
+            "name": "Jason Trundy",
+            "party": "D"
+          }
+        ]
+      },
+      {
+        "office": "District Attorney",
+        "candidates": [
+          {
+            "name": "Natasha Irving",
+            "party": "D"
+          }
+        ]
+      },
+      {
+        "office": "Register of Deeds",
+        "candidates": [
+          {
+            "name": "Stacy Grant",
+            "party": "D"
+          }
+        ]
+      },
+      {
+        "office": "Treasurer",
+        "candidates": [
+          {
+            "name": "Owen Smith",
+            "party": "D",
+            "writeIn": true
+          }
+        ]
+      },
+      {
+        "office": "County Commissioner",
+        "district": "1",
+        "candidates": [
+          {
+            "name": "Breanna Pinkham Bebb",
+            "party": "D"
+          },
+          {
+            "name": "Alphonzo Wagner III",
+            "party": "R"
+          }
+        ]
+      }
+    ],
+    "Washington County": [
+      {
+        "office": "Sheriff",
+        "candidates": [
+          {
+            "name": "Michael Crabtree",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "District Attorney",
+        "candidates": [
+          {
+            "name": "Robert Granger",
+            "party": "I"
+          },
+          {
+            "name": "Steven Juskewitch",
+            "party": "I"
+          }
+        ]
+      },
+      {
+        "office": "Judge of Probate",
+        "candidates": [
+          {
+            "name": "Dennis Mahar",
+            "party": "D"
+          }
+        ]
+      },
+      {
+        "office": "Register of Probate",
+        "candidates": [
+          {
+            "name": "Darlene Perry",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "Register of Deeds",
+        "candidates": [
+          {
+            "name": "Tammy Gay",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "County Commissioner",
+        "district": "3",
+        "candidates": [
+          {
+            "name": "Courtney Hammond",
+            "party": "R"
+          }
+        ]
+      }
+    ],
+    "York County": [
+      {
+        "office": "Sheriff",
+        "candidates": [
+          {
+            "name": "David Corbett",
+            "party": "R"
+          },
+          {
+            "name": "William King Jr.",
+            "party": "D"
+          },
+          {
+            "name": "Brian Pellerin",
+            "party": "I",
+            "droppedOut": true
+          }
+        ]
+      },
+      {
+        "office": "District Attorney",
+        "candidates": [
+          {
+            "name": "Kathryn Slattery",
+            "party": "D"
+          }
+        ]
+      },
+      {
+        "office": "Register of Deeds",
+        "candidates": [
+          {
+            "name": "Wendy Caiazzo",
+            "party": "I"
+          }
+        ]
+      },
+      {
+        "office": "Treasurer",
+        "candidates": [
+          {
+            "name": "Bobby Mills",
+            "party": "D"
+          }
+        ]
+      },
+      {
+        "office": "County Commissioner",
+        "district": "1",
+        "candidates": [
+          {
+            "name": "Robert Andrews",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "County Commissioner",
+        "district": "2",
+        "candidates": [
+          {
+            "name": "Doris Ortiz",
+            "party": "D"
+          }
+        ]
+      },
+      {
+        "office": "County Commissioner",
+        "district": "3",
+        "candidates": [
+          {
+            "name": "Justin Chenette",
+            "party": "D"
+          }
+        ]
+      }
+    ],
+    "Sagadahoc County": [
+      {
+        "office": "District Attorney",
+        "candidates": [
+          {
+            "name": "Natasha Irving",
+            "party": "D"
+          }
+        ]
+      },
+      {
+        "office": "Register of Probate",
+        "candidates": [
+          {
+            "name": "Donald Lawson-Stopps",
+            "party": "D"
+          }
+        ]
+      },
+      {
+        "office": "Register of Deeds",
+        "candidates": [
+          {
+            "name": "Lynn Moore",
+            "party": "R"
+          }
+        ]
+      },
+      {
+        "office": "Treasurer",
+        "candidates": [
+          {
+            "name": "Gail Eaton",
+            "party": "D"
+          }
+        ]
+      },
+      {
+        "office": "County Commissioner",
+        "district": "2",
+        "candidates": [
+          {
+            "name": "Stephen August",
+            "party": "D"
+          }
+        ]
+      }
+    ]
+  }
+}

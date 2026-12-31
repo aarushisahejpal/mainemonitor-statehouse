@@ -436,17 +436,9 @@
         <div class="ribbon-main"><h2 class="ribbon-text">Find Your Lawmaker</h2></div>
     </div>
     <p style="font-size: 0.88em; color: var(--text-muted); margin-bottom: 14px; text-align: center;">
-        Enter your Maine town or city to see who represents you in the State House.
+        Enter your address to find your state senator and representative.
     </p>
-    <div class="search-box">
-        <input type="text" id="town-input" placeholder="Type your town (e.g. Portland, Bangor, Caribou)..." autocomplete="off">
-        <div class="autocomplete-list" id="ac-list"></div>
-    </div>
-    <div class="results-wrapper" id="results">
-        <div class="results-label" id="results-label"></div>
-        <div class="results-grid" id="results-grid"></div>
-        <div class="multi-district-note" id="multi-note" style="display:none"></div>
-    </div>
+    <iframe id="district-search-frame" src="district-search/" style="width:100%;border:none;min-height:500px;overflow:hidden;" loading="lazy"></iframe>
 
     <!-- BILLS FILED -->
     <div class="ribbon-header-wrapper">
